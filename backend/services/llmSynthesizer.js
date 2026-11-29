@@ -16,8 +16,10 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 
 const GEMINI_MODELS = [
   process.env.GEMINI_MODEL,
-  'gemini-2.0-flash',
-  'gemini-1.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
+  'gemini-3.5-flash',
+  'gemini-flash-latest',
 ].filter(Boolean);
 
 const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
@@ -25,17 +27,24 @@ const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 const GENERATION = { temperature: 0.2, topK: 40, topP: 0.95, maxOutputTokens: 1024 };
 
-let provider = null;       // 'gemini' | 'groq' | null
+let primaryProvider = null;       // 'gemini' | 'groq' | null
+let hasGemini = false;
+let hasGroq = false;
 let genAI = null;
 let activeGeminiModel = null;
 let lastError = null;
 
 export function getLLMInfo() {
-  return { provider, model: provider === 'groq' ? GROQ_MODEL : activeGeminiModel, lastError };
+  return {
+    provider: primaryProvider,
+    model: primaryProvider === 'groq' ? GROQ_MODEL : activeGeminiModel,
+    fallbackAvailable: primaryProvider === 'groq' ? hasGemini : hasGroq,
+    lastError,
+  };
 }
 
 export function isLLMAvailable() {
-  return provider !== null;
+  return primaryProvider !== null;
 }
 
 /**
@@ -43,35 +52,49 @@ export function isLLMAvailable() {
  */
 export function initLLM() {
   const wanted = (process.env.LLM_PROVIDER || '').toLowerCase();
-  const hasGemini = !!process.env.GEMINI_API_KEY?.trim();
-  const hasGroq = !!process.env.GROQ_API_KEY?.trim();
+  hasGemini = !!process.env.GEMINI_API_KEY?.trim();
+  hasGroq = !!process.env.GROQ_API_KEY?.trim();
 
-  if (wanted === 'groq' || (!wanted && !hasGemini && hasGroq)) {
-    if (!hasGroq) { console.warn('⚠️ LLM_PROVIDER=groq but GROQ_API_KEY is missing. Using structural fallback mode.'); return; }
-    provider = 'groq';
-    console.log(`✅ Groq LLM configured (${GROQ_MODEL}).`);
-    return;
+  if (hasGemini) {
+    try {
+      genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY.trim());
+      activeGeminiModel = GEMINI_MODELS[0];
+    } catch (err) {
+      console.error('❌ Failed to initialize Gemini:', err);
+      hasGemini = false;
+    }
   }
 
-  if (!hasGemini) {
-    console.warn('⚠️ No GEMINI_API_KEY / GROQ_API_KEY found. LLM Synthesizer will use structural fallback mode.');
-    return;
+  if (wanted === 'groq') {
+    if (hasGroq) {
+      primaryProvider = 'groq';
+      console.log(`✅ Groq LLM configured as primary (${GROQ_MODEL})${hasGemini ? ' with Gemini backup' : ''}.`);
+    } else {
+      console.warn('⚠️ LLM_PROVIDER=groq requested but GROQ_API_KEY is missing.');
+      if (hasGemini) {
+        primaryProvider = 'gemini';
+        console.log(`✅ Defaulting to Google Gemini (${activeGeminiModel}).`);
+      }
+    }
+  } else {
+    if (hasGemini) {
+      primaryProvider = 'gemini';
+      console.log(`✅ Google Gemini LLM configured as primary (${activeGeminiModel})${hasGroq ? ' with Groq backup' : ''}.`);
+    } else if (hasGroq) {
+      primaryProvider = 'groq';
+      console.log(`✅ Groq LLM configured as primary (${GROQ_MODEL}).`);
+    }
   }
 
-  try {
-    genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY.trim());
-    activeGeminiModel = GEMINI_MODELS[0];
-    provider = 'gemini';
-    console.log(`✅ Google Gemini LLM configured (${activeGeminiModel}).`);
-  } catch (error) {
-    console.error('❌ Failed to initialize Gemini:', error);
+  if (!primaryProvider) {
+    console.warn('⚠️ No active LLM provider found (GEMINI_API_KEY or GROQ_API_KEY). Using structural fallback mode.');
   }
 }
 
 async function callGemini(prompt) {
   let lastErr;
   const tried = [];
-  const order = [activeGeminiModel, ...GEMINI_MODELS.filter((m) => m !== activeGeminiModel)];
+  const order = [activeGeminiModel, ...GEMINI_MODELS.filter((m) => m !== activeGeminiModel)].filter(Boolean);
   for (const name of order) {
     tried.push(name);
     try {
@@ -86,8 +109,9 @@ async function callGemini(prompt) {
     } catch (err) {
       lastErr = err;
       const msg = String(err?.message || err);
-      const notFound = /404|not found|no longer available|is not supported/i.test(msg);
-      if (!notFound) throw err; // network/auth/quota errors: do not cycle models
+      const retryable = /404|not found|no longer available|is not supported|503|service unavailable|high demand|429|rate limit|quota|fetch failed/i.test(msg);
+      if (!retryable) throw err; // Auth errors or client format errors: do not cycle
+      console.warn(`⚠️ Gemini model ${name} failed (${msg.slice(0, 100)}...). Cycling to next model...`);
     }
   }
   throw new Error(`No Gemini model available (tried ${tried.join(', ')}): ${lastErr?.message}`);
@@ -109,16 +133,51 @@ async function callGroq(prompt) {
   return data.choices?.[0]?.message?.content ?? '';
 }
 
-/** Single entry point for every LLM call in the app. Throws on failure. */
+/** Single entry point for every LLM call in the app. Automatic failover between Gemini & Groq. */
 export async function generateText(prompt) {
-  if (!provider) throw new Error('LLM not configured');
-  try {
-    const text = provider === 'groq' ? await callGroq(prompt) : await callGemini(prompt);
-    lastError = null;
-    return text;
-  } catch (err) {
-    lastError = String(err?.message || err).slice(0, 300);
-    throw err;
+  if (!primaryProvider) throw new Error('LLM not configured');
+
+  if (primaryProvider === 'gemini') {
+    try {
+      const text = await callGemini(prompt);
+      lastError = null;
+      return text;
+    } catch (err) {
+      if (hasGroq) {
+        console.warn(`⚠️ Gemini failed (${err.message}). Failing over to Groq (${GROQ_MODEL})...`);
+        try {
+          const text = await callGroq(prompt);
+          lastError = null;
+          return text;
+        } catch (groqErr) {
+          lastError = `Gemini: ${err.message}; Groq: ${groqErr.message}`;
+          throw new Error(lastError);
+        }
+      }
+      lastError = String(err?.message || err).slice(0, 300);
+      throw err;
+    }
+  } else {
+    // Primary is Groq
+    try {
+      const text = await callGroq(prompt);
+      lastError = null;
+      return text;
+    } catch (err) {
+      if (hasGemini) {
+        console.warn(`⚠️ Groq failed (${err.message}). Failing over to Gemini (${activeGeminiModel})...`);
+        try {
+          const text = await callGemini(prompt);
+          lastError = null;
+          return text;
+        } catch (geminiErr) {
+          lastError = `Groq: ${err.message}; Gemini: ${geminiErr.message}`;
+          throw new Error(lastError);
+        }
+      }
+      lastError = String(err?.message || err).slice(0, 300);
+      throw err;
+    }
   }
 }
 
@@ -135,7 +194,7 @@ const LANG_NAMES = { en: 'English', hi: 'Hindi', mr: 'Marathi' };
  * @param {Object} farmerContext optional { variety, pruningType, daysAfterPruning, region }
  */
 export async function synthesizeResponse(userQuery, retrievedChunks, language, conversationContext = [], cnnResult = null, farmerContext = {}) {
-  if (!provider) {
+  if (!primaryProvider) {
     return structuredFallback(retrievedChunks, cnnResult, language);
   }
 
@@ -211,7 +270,7 @@ Farmer: ${userQuery}
  * Uses the LLM when available, otherwise returns null (caller applies a rule-based rewrite).
  */
 export async function rewriteFollowUp(query, conversationContext = []) {
-  if (!provider || conversationContext.length === 0) return null;
+  if (!primaryProvider || conversationContext.length === 0) return null;
   const history = conversationContext
     .slice(-4)
     .map((t) => `${t.role === 'farmer' ? 'Farmer' : 'Assistant'}: ${String(t.canonical).slice(0, 300)}`)
@@ -342,7 +401,7 @@ export async function translateTexts(texts = [], targetLanguage = 'en') {
   const cleaned = (texts || []).map((t) => (typeof t === 'string' ? t.trim() : '')).filter(Boolean);
 
   if (cleaned.length === 0) return [];
-  if (!provider) return cleaned;
+  if (!primaryProvider) return cleaned;
 
   const prompt = `You are a professional agricultural translator for Indian grape farmers (Maharashtra / Nashik belt).
 

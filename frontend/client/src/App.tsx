@@ -402,8 +402,10 @@ function AppShell({ children }: { children: ReactNode }) {
             return <Link key={item.href} href={item.href} onClick={() => setMobileMenu(false)} className={cn("sidebar-link", active === item.href && "active")}><Icon size={17} /><span>{t(item.labelKey)}</span></Link>;
           })}
           <p className="eyebrow nav-label nav-label-spaced">{t('tools')}</p>
-          {user.type === "admin" && (
+          {user.type === "admin" ? (
             <Link href="/admin" onClick={() => setMobileMenu(false)} className="sidebar-link"><BarChart3 size={17} /><span>{t('farmInsights')}</span><span className="pro-badge">PRO</span></Link>
+          ) : (
+            <Link href="/admin/login" onClick={() => setMobileMenu(false)} className="sidebar-link"><ShieldCheck size={17} /><span>Admin Portal</span><span className="pro-badge" style={{ background: '#e0ece4', color: '#176b4d' }}>STAFF</span></Link>
           )}
           <button className="sidebar-link sidebar-button" onClick={() => setHelpOpen(true)}><CircleHelp size={17} /><span>{t('helpCenter')}</span></button>
         </nav>
@@ -859,8 +861,8 @@ function friendlyFirebaseError(code: string): string {
 }
 
 function AdminLogin() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("admin@grapemaster.ai");
+  const [password, setPassword] = useState("admin123");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [, navigate] = useLocation();
@@ -873,7 +875,7 @@ function AdminLogin() {
       const res = await fetch(import.meta.env.VITE_API_URL + "/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify({ email: email.trim(), password })
       }).then(r => r.json());
       if (res.success) {
         localStorage.setItem("token", res.token);
@@ -883,25 +885,39 @@ function AdminLogin() {
         setError(res.error || "Login failed");
       }
     } catch (err) {
-      setError("Network error");
+      setError("Network error — please make sure backend server is running on port 5000");
     }
     setLoading(false);
   };
 
-  return <div className="auth-page" style={{ justifyContent: 'center', background: '#f9fafb' }}>
-    <div className="auth-form-wrap" style={{ maxWidth: '400px', width: '100%', margin: '0 auto' }}>
+  return <div className="auth-page" style={{ justifyContent: 'center', background: '#f7f8f2' }}>
+    <div className="auth-form-wrap" style={{ maxWidth: '420px', width: '100%', margin: '0 auto', padding: '28px', background: '#ffffff', borderRadius: '16px', boxShadow: '0 8px 30px rgba(0,0,0,0.06)' }}>
       <div className="auth-heading">
-        <span className="auth-heading-icon"><ShieldCheck size={18} /></span>
-        <h2>Admin Access</h2>
-        <p>Restricted area for Grape Master agronomists.</p>
+        <span className="auth-heading-icon" style={{ background: '#e7f0eb', color: '#176b4d' }}><ShieldCheck size={20} /></span>
+        <h2>Admin Portal</h2>
+        <p>Viticulture agronomy review & model telemetry workspace.</p>
       </div>
+
+      <div style={{ padding: '10px 14px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', fontSize: '13px', color: '#166534', marginBottom: '16px' }}>
+        <strong>Pre-filled Admin Credentials:</strong><br />
+        Email: <code>admin@grapemaster.ai</code><br />
+        Password: <code>admin123</code>
+      </div>
+
       <form onSubmit={submit} className="auth-form">
         <label>Work Email<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="admin@grapemaster.ai" /></label>
         <label>Password<input required type="password" value={password} onChange={e => setPassword(e.target.value)} /></label>
         {error && <p className="form-error">{error}</p>}
-        <button className="primary-btn auth-submit" disabled={loading}>{loading ? <span className="spinner" /> : "Sign in"}</button>
+        <button className="primary-btn auth-submit" disabled={loading} style={{ background: '#176b4d' }}>{loading ? <span className="spinner" /> : "Sign in to Admin Dashboard"}</button>
       </form>
-      <Link href="/home" className="text-btn" style={{ marginTop: '20px', justifyContent: 'center' }}><ArrowLeft size={14} /> Back to farmer view</Link>
+
+      <div style={{ marginTop: '18px', paddingTop: '16px', borderTop: '1px solid #e5e7eb', textAlign: 'center' }}>
+        <a href="http://localhost:3000" target="_blank" rel="noreferrer" style={{ fontSize: '13px', color: '#176b4d', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+          <span>Open Glassmorphism Next.js Admin UI</span> <ArrowUpRight size={14} />
+        </a>
+      </div>
+
+      <Link href="/home" className="text-btn" style={{ marginTop: '16px', justifyContent: 'center' }}><ArrowLeft size={14} /> Back to farmer view</Link>
     </div>
   </div>;
 }
