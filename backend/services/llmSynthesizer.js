@@ -26,6 +26,9 @@ const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 const GENERATION = { temperature: 0.2, topK: 40, topP: 0.95, maxOutputTokens: 1024 };
+const LLM_TIMEOUT_MS = parseInt(process.env.LLM_TIMEOUT_MS || '15000', 10);
+const LLM_CB_THRESHOLD = parseInt(process.env.LLM_CB_THRESHOLD || '3', 10);
+const LLM_CB_COOLDOWN_MS = parseInt(process.env.LLM_CB_COOLDOWN_MS || '60000', 10);
 
 let primaryProvider = null;       // 'gemini' | 'groq' | null
 let hasGemini = false;
@@ -34,11 +37,66 @@ let genAI = null;
 let activeGeminiModel = null;
 let lastError = null;
 
+const circuitState = {
+  gemini: { failures: 0, openUntil: 0 },
+  groq: { failures: 0, openUntil: 0 },
+};
+
+function isCircuitOpen(provider) {
+  const s = circuitState[provider];
+  return Boolean(s && s.openUntil > Date.now());
+}
+
+function recordSuccess(provider) {
+  if (circuitState[provider]) {
+    circuitState[provider].failures = 0;
+    circuitState[provider].openUntil = 0;
+  }
+}
+
+function recordFailure(provider) {
+  const s = circuitState[provider];
+  if (!s) return;
+  s.failures += 1;
+  if (s.failures >= LLM_CB_THRESHOLD) {
+    s.openUntil = Date.now() + LLM_CB_COOLDOWN_MS;
+    console.warn(`⚡ Circuit breaker OPEN for ${provider} for ${LLM_CB_COOLDOWN_MS / 1000}s after ${s.failures} failures.`);
+  }
+}
+
+function withTimeout(promise, ms, label) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+async function withRetry(fn, { retries = 1, baseDelayMs = 400 } = {}) {
+  let err;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fn();
+    } catch (e) {
+      err = e;
+      const msg = String(e?.message || e);
+      const nonRetryable = /401|403|invalid api key|unauthorized|forbidden/i.test(msg);
+      if (nonRetryable || attempt === retries) throw e;
+      await new Promise((r) => setTimeout(r, baseDelayMs * Math.pow(2, attempt)));
+    }
+  }
+  throw err;
+}
+
 export function getLLMInfo() {
   return {
     provider: primaryProvider,
     model: primaryProvider === 'groq' ? GROQ_MODEL : activeGeminiModel,
     fallbackAvailable: primaryProvider === 'groq' ? hasGemini : hasGroq,
+    circuit: {
+      geminiOpen: isCircuitOpen('gemini'),
+      groqOpen: isCircuitOpen('groq'),
+    },
     lastError,
   };
 }
@@ -99,7 +157,7 @@ async function callGemini(prompt) {
     tried.push(name);
     try {
       const model = genAI.getGenerativeModel({ model: name, generationConfig: GENERATION });
-      const result = await model.generateContent(prompt);
+      const result = await withTimeout(model.generateContent(prompt), LLM_TIMEOUT_MS, `Gemini(${name})`);
       const text = (await result.response).text();
       if (name !== activeGeminiModel) {
         console.warn(`ℹ️ Gemini model switched ${activeGeminiModel} -> ${name}`);
@@ -120,6 +178,7 @@ async function callGemini(prompt) {
 async function callGroq(prompt) {
   const res = await fetch(GROQ_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY.trim()}` },
     body: JSON.stringify({
       model: GROQ_MODEL,
@@ -133,51 +192,47 @@ async function callGroq(prompt) {
   return data.choices?.[0]?.message?.content ?? '';
 }
 
+async function invokeProvider(provider, prompt) {
+  if (isCircuitOpen(provider)) {
+    throw new Error(`${provider} circuit breaker is open`);
+  }
+  try {
+    const text = await withRetry(
+      () => (provider === 'gemini' ? callGemini(prompt) : callGroq(prompt)),
+      { retries: 1, baseDelayMs: 400 }
+    );
+    recordSuccess(provider);
+    return text;
+  } catch (err) {
+    recordFailure(provider);
+    throw err;
+  }
+}
+
 /** Single entry point for every LLM call in the app. Automatic failover between Gemini & Groq. */
 export async function generateText(prompt) {
   if (!primaryProvider) throw new Error('LLM not configured');
 
-  if (primaryProvider === 'gemini') {
-    try {
-      const text = await callGemini(prompt);
-      lastError = null;
-      return text;
-    } catch (err) {
-      if (hasGroq) {
-        console.warn(`⚠️ Gemini failed (${err.message}). Failing over to Groq (${GROQ_MODEL})...`);
-        try {
-          const text = await callGroq(prompt);
-          lastError = null;
-          return text;
-        } catch (groqErr) {
-          lastError = `Gemini: ${err.message}; Groq: ${groqErr.message}`;
-          throw new Error(lastError);
-        }
+  const secondary = primaryProvider === 'gemini' ? (hasGroq ? 'groq' : null) : (hasGemini ? 'gemini' : null);
+
+  try {
+    const text = await invokeProvider(primaryProvider, prompt);
+    lastError = null;
+    return text;
+  } catch (err) {
+    if (secondary) {
+      console.warn(`⚠️ ${primaryProvider} failed (${err.message}). Failing over to ${secondary}...`);
+      try {
+        const text = await invokeProvider(secondary, prompt);
+        lastError = null;
+        return text;
+      } catch (secErr) {
+        lastError = `${primaryProvider}: ${err.message}; ${secondary}: ${secErr.message}`;
+        throw new Error(lastError);
       }
-      lastError = String(err?.message || err).slice(0, 300);
-      throw err;
     }
-  } else {
-    // Primary is Groq
-    try {
-      const text = await callGroq(prompt);
-      lastError = null;
-      return text;
-    } catch (err) {
-      if (hasGemini) {
-        console.warn(`⚠️ Groq failed (${err.message}). Failing over to Gemini (${activeGeminiModel})...`);
-        try {
-          const text = await callGemini(prompt);
-          lastError = null;
-          return text;
-        } catch (geminiErr) {
-          lastError = `Groq: ${err.message}; Gemini: ${geminiErr.message}`;
-          throw new Error(lastError);
-        }
-      }
-      lastError = String(err?.message || err).slice(0, 300);
-      throw err;
-    }
+    lastError = String(err?.message || err).slice(0, 300);
+    throw err;
   }
 }
 
