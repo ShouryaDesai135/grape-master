@@ -17,6 +17,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { v4 as uuidv4 } from 'uuid';
+import sharp from 'sharp';
 
 // Database & Services
 import {
@@ -28,6 +29,7 @@ import {
   createConversation,
   insertMessage,
   getMessagesByConversation,
+  getMessageById,
   updateConversationContext,
   updateConversationLanguage,
   updateFarmerPreferences,
@@ -102,7 +104,6 @@ const upload = multer({
     else cb(new Error('Only image files are allowed.'));
   },
 });
-app.use('/uploads', express.static(UPLOADS_DIR));
 
 // ═══════════════════════════════════════════════════════════════
 // HEALTH & READINESS PROBES (PDF §9 & §10)
@@ -419,6 +420,47 @@ app.post('/api/feedback', authenticateFarmer, (req, res) => {
   }
 
   res.json({ success: true });
+});
+
+// Authenticated private image access with EXIF/GPS metadata stripping
+app.get('/api/images/:messageId', authenticateAny, async (req, res) => {
+  const msg = getMessageById(req.params.messageId);
+  if (!msg || !msg.image_path) {
+    return res.status(404).json({ success: false, error: 'No image for this message' });
+  }
+
+  if (req.user.type === 'farmer') {
+    const convo = getConversationById(msg.conversation_id);
+    if (!convo || convo.farmer_id !== req.user.id) {
+      return res.status(403).json({ success: false, error: 'Forbidden' });
+    }
+  } else if (req.user.type !== 'admin') {
+    return res.status(403).json({ success: false, error: 'Forbidden' });
+  }
+
+  const resolvedPath = path.resolve(msg.image_path);
+  const resolvedUploadsDir = path.resolve(UPLOADS_DIR);
+  if (!resolvedPath.startsWith(resolvedUploadsDir + path.sep) && resolvedPath !== resolvedUploadsDir) {
+    return res.status(403).json({ success: false, error: 'Invalid image path' });
+  }
+
+  if (!fs.existsSync(resolvedPath)) {
+    return res.status(404).json({ success: false, error: 'Image file not found' });
+  }
+
+  try {
+    // .rotate() normalizes orientation; omitting .withMetadata() strips EXIF/IPTC/XMP/GPS tags
+    const stripped = await sharp(resolvedPath)
+      .rotate()
+      .jpeg({ quality: 85 })
+      .toBuffer();
+    res.set('Content-Type', 'image/jpeg');
+    res.set('Cache-Control', 'private, max-age=3600');
+    res.send(stripped);
+  } catch (err) {
+    console.error('❌ Image processing error:', err.message);
+    res.status(500).json({ success: false, error: 'Could not process image' });
+  }
 });
 
 // ═══════════════════════════════════════════════════════════════

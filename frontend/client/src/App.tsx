@@ -45,7 +45,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { verifyFirebaseToken, getConversations, getConversationMessages, sendChatMessage, submitFeedback, getAdminMetrics, getReviewQueue, submitReviewAction, translateTexts, updateConversationLanguage, updateLanguagePreference, getAdminFarmers, exportRetrainingDataset, triggerAdminRetrain } from "./lib/api";
+import { verifyFirebaseToken, getConversations, getConversationMessages, sendChatMessage, submitFeedback, getAdminMetrics, getReviewQueue, submitReviewAction, translateTexts, updateConversationLanguage, updateLanguagePreference, getAdminFarmers, exportRetrainingDataset, triggerAdminRetrain, fetchImageUrl } from "./lib/api";
 import { signInWithGoogle, signInWithEmail, signUpWithEmail } from "./lib/firebase";
 import { translations, LANG_OPTIONS, LANG_DISPLAY, type LangCode } from "./lib/i18n";
 
@@ -520,7 +520,7 @@ function ChatPage({ id: routeId }: { id?: string }) {
   useEffect(() => { setId(routeId); }, [routeId]);
 
   const isNew = id === "new" || !id;
-  const [messages, setMessages] = useState<Array<{ id?: string; role: "user" | "bot"; text: string; imageUrl?: string; confidence?: number; flagged?: boolean }>>([]);
+  const [messages, setMessages] = useState<Array<{ id?: string; role: "user" | "bot"; text: string; imageUrl?: string; hasImage?: boolean; confidence?: number; flagged?: boolean }>>([]);
   const [draft, setDraft] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [attachmentName, setAttachmentName] = useState<string | null>(null);
@@ -540,7 +540,7 @@ function ChatPage({ id: routeId }: { id?: string }) {
             id: m.id,
             role: (m.sender === "user" || m.sender === "farmer") ? "user" : "bot",
             text: m.content || m.text,
-            imageUrl: m.image_path ? (m.image_path.startsWith('http') ? m.image_path : `http://localhost:5000${m.image_path.replace(/\\/g, '/')}`) : undefined,
+            hasImage: Boolean(m.image_path),
             confidence: m.final_confidence ? Math.round(m.final_confidence * 100) : (m.confidence ? Math.round(m.confidence * 100) : undefined),
             flagged: !!(m.is_flagged || m.flagged)
           })));
@@ -652,9 +652,32 @@ function ChatPage({ id: routeId }: { id?: string }) {
 
 function ScissorsIcon() { return <span className="scissors-icon">✂</span>; }
 
-function MessageBubble({ message, feedback, setFeedback }: { message: { role: "user" | "bot"; text: string; imageUrl?: string; confidence?: number; flagged?: boolean }; feedback: number | null; setFeedback: (value: number | null) => void }) {
+function MessageBubble({ message, feedback, setFeedback }: { message: { id?: string; role: "user" | "bot"; text: string; imageUrl?: string; hasImage?: boolean; confidence?: number; flagged?: boolean }; feedback: number | null; setFeedback: (value: number | null) => void }) {
   const { t } = useContext(LanguageContext);
-  if (message.role === "user") return <div className="message-row user-row"><div className="user-message">{message.imageUrl && <img src={message.imageUrl} alt="Uploaded" className="message-image" style={{ maxWidth: '200px', borderRadius: '8px', marginBottom: '8px' }} />}<p>{message.text}</p><small>{t('justNow')}</small></div></div>;
+  const [authImageUrl, setAuthImageUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!message.imageUrl && message.hasImage && message.id) {
+      let active = true;
+      let createdUrl: string | null = null;
+      fetchImageUrl(message.id).then((url) => {
+        if (!active) {
+          if (url) URL.revokeObjectURL(url);
+          return;
+        }
+        createdUrl = url;
+        setAuthImageUrl(url);
+      });
+      return () => {
+        active = false;
+        if (createdUrl) URL.revokeObjectURL(createdUrl);
+      };
+    }
+  }, [message.id, message.hasImage, message.imageUrl]);
+
+  const resolvedImageUrl = message.imageUrl || authImageUrl;
+
+  if (message.role === "user") return <div className="message-row user-row"><div className="user-message">{resolvedImageUrl && <img src={resolvedImageUrl} alt="Uploaded" className="message-image" style={{ maxWidth: '200px', borderRadius: '8px', marginBottom: '8px' }} />}<p>{message.text}</p><small>{t('justNow')}</small></div></div>;
   return <div className="message-row bot-row"><div className="bot-avatar"><Bot size={17} /></div><div className="bot-message"><p>{message.text}</p>{message.flagged && <div className="flagged-note"><ShieldCheck size={14} /> {t('flaggedNote')}</div>}{message.confidence && <div className="message-bottom"><span className={cn("confidence-badge", message.confidence >= 80 ? "high" : "medium")}>{message.confidence}% {t('confidenceBadge')}</span><span className="feedback-actions"><button className={feedback === 1 ? "selected" : ""} onClick={() => setFeedback(feedback === 1 ? null : 1)}><ThumbsUp size={14} /> {t('helpful')}</button><button className={feedback === -1 ? "selected negative" : ""} onClick={() => setFeedback(feedback === -1 ? null : -1)}><ThumbsDown size={14} /> {t('notQuite')}</button></span></div>}</div></div>;
 }
 
@@ -1014,14 +1037,13 @@ function ReviewPage() {
   const [loading, setLoading] = useState(true);
   const [langFilter, setLangFilter] = useState("all");
   const [queue, setQueue] = useState<any[]>([]);
+  const [reviewImageUrl, setReviewImageUrl] = useState<string | null>(null);
 
   const loadQueue = () => {
     setLoading(true);
-    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:5000";
     getReviewQueue()
       .then(res => {
         const items = (res.queue || []).map((q: any) => {
-          const fileName = q.image_path ? String(q.image_path).split(/[\\/]/).pop() : null;
           return {
             id: q.id,
             title: q.user_query ? q.user_query.slice(0, 34) + (q.user_query.length > 34 ? "…" : "") : "Flagged query",
@@ -1031,7 +1053,8 @@ function ReviewPage() {
             langCode: q.language || "en",
             lang: q.language === "hi" ? "Hindi" : q.language === "mr" ? "Marathi" : "English",
             time: q.created_at ? new Date(q.created_at).toLocaleDateString() : "Recent",
-            imageUrl: fileName ? `${apiBase}/uploads/${fileName}` : null,
+            hasImage: Boolean(q.image_path && q.farmer_message_id),
+            imageMessageId: q.farmer_message_id || null,
             cnnPrediction: q.cnn_prediction || null,
             farmerName: q.farmer_name || "Farmer",
             region: q.farmer_region || null,
@@ -1065,6 +1088,25 @@ function ReviewPage() {
 
   const item = filteredQueue[selected] || null;
 
+  useEffect(() => {
+    setReviewImageUrl(null);
+    if (!item?.hasImage || !item?.imageMessageId) return;
+    let active = true;
+    let createdUrl: string | null = null;
+    fetchImageUrl(item.imageMessageId).then((url) => {
+      if (!active) {
+        if (url) URL.revokeObjectURL(url);
+        return;
+      }
+      createdUrl = url;
+      setReviewImageUrl(url);
+    });
+    return () => {
+      active = false;
+      if (createdUrl) URL.revokeObjectURL(createdUrl);
+    };
+  }, [item?.imageMessageId, item?.hasImage]);
+
   return <AdminLayout title="Review queue" subtitle="Approve or refine low-confidence responses from live SQLite." pendingCount={queue.length} onRefresh={loadQueue} loading={loading}>
     <div className="review-layout">
       <section className="admin-panel queue-panel">
@@ -1085,8 +1127,8 @@ function ReviewPage() {
           filteredQueue.map((entry, index) => (
             <button key={entry.id} className={cn("queue-item", selected === index && "selected")} onClick={() => setSelected(index)}>
               <span className="queue-item-top">
-                <span className="review-mini-icon">{entry.imageUrl ? <Camera size={14} /> : <ShieldCheck size={15} />}</span>
-                <small>{entry.lang}{entry.imageUrl ? " · Photo" : ""}</small>
+                <span className="review-mini-icon">{entry.hasImage ? <Camera size={14} /> : <ShieldCheck size={15} />}</span>
+                <small>{entry.lang}{entry.hasImage ? " · Photo" : ""}</small>
                 <span className="queue-time">{entry.time}</span>
               </span>
               <strong>{entry.title}</strong>
@@ -1110,12 +1152,12 @@ function ReviewPage() {
               </div>
               <span className="flag-chip"><span /> Low confidence</span>
             </div>
-            {item.imageUrl && (
+            {item.hasImage && reviewImageUrl && (
               <div className="detail-block">
                 <span className="detail-label">Uploaded crop photo {item.cnnPrediction ? `· Vision scan: ${String(item.cnnPrediction).replace(/_/g, " ")}` : ""}</span>
-                <a href={item.imageUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 10 }}>
+                <a href={reviewImageUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 10 }}>
                   <img
-                    src={item.imageUrl}
+                    src={reviewImageUrl}
                     alt="Farmer uploaded crop"
                     style={{ maxHeight: 200, maxWidth: '100%', borderRadius: 10, border: '1px solid #dce5da', objectFit: 'cover' }}
                   />

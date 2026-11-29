@@ -468,6 +468,18 @@ export function getPendingReviews(limit = 50) {
           LIMIT 1
         )
       ) as image_path,
+      CASE
+        WHEN m.image_path IS NOT NULL THEN m.id
+        ELSE (
+          SELECT id FROM messages
+          WHERE conversation_id = m.conversation_id
+            AND sender = 'farmer'
+            AND created_at <= m.created_at
+            AND image_path IS NOT NULL
+          ORDER BY created_at DESC
+          LIMIT 1
+        )
+      END as farmer_message_id,
       m.cnn_prediction,
       m.cnn_alternatives,
       m.final_confidence,
@@ -807,6 +819,18 @@ export function exportRetrainingDataset() {
           LIMIT 1
         )
       ) as image_path,
+      CASE
+        WHEN m.image_path IS NOT NULL THEN m.id
+        ELSE (
+          SELECT id FROM messages
+          WHERE conversation_id = m.conversation_id
+            AND sender = 'farmer'
+            AND created_at <= m.created_at
+            AND image_path IS NOT NULL
+          ORDER BY created_at DESC
+          LIMIT 1
+        )
+      END as farmer_message_id,
       m.content as bot_response,
       c.language,
       m.cnn_prediction,

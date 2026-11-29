@@ -135,3 +135,12 @@ export async function triggerAdminRetrain() {
   const res = await api.post('/api/admin/retrain');
   return res.data;
 }
+
+export async function fetchImageUrl(messageId: string): Promise<string | null> {
+  try {
+    const res = await api.get(`/api/images/${messageId}`, { responseType: 'blob' });
+    return URL.createObjectURL(res.data as Blob);
+  } catch {
+    return null;
+  }
+}
