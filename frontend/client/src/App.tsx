@@ -1017,18 +1017,26 @@ function ReviewPage() {
 
   const loadQueue = () => {
     setLoading(true);
+    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:5000";
     getReviewQueue()
       .then(res => {
-        const items = (res.queue || []).map((q: any) => ({
-          id: q.id,
-          title: q.user_query ? q.user_query.slice(0, 34) + (q.user_query.length > 34 ? "…" : "") : "Flagged query",
-          query: q.user_query || "-",
-          response: q.bot_response || "-",
-          confidence: Math.round((q.confidence_score ?? q.final_confidence ?? 0) * 100) + "%",
-          langCode: q.language || "en",
-          lang: q.language === "hi" ? "Hindi" : q.language === "mr" ? "Marathi" : "English",
-          time: q.created_at ? new Date(q.created_at).toLocaleDateString() : "Recent",
-        }));
+        const items = (res.queue || []).map((q: any) => {
+          const fileName = q.image_path ? String(q.image_path).split(/[\\/]/).pop() : null;
+          return {
+            id: q.id,
+            title: q.user_query ? q.user_query.slice(0, 34) + (q.user_query.length > 34 ? "…" : "") : "Flagged query",
+            query: q.user_query || "-",
+            response: q.bot_response || "-",
+            confidence: Math.round((q.confidence_score ?? q.final_confidence ?? 0) * 100) + "%",
+            langCode: q.language || "en",
+            lang: q.language === "hi" ? "Hindi" : q.language === "mr" ? "Marathi" : "English",
+            time: q.created_at ? new Date(q.created_at).toLocaleDateString() : "Recent",
+            imageUrl: fileName ? `${apiBase}/uploads/${fileName}` : null,
+            cnnPrediction: q.cnn_prediction || null,
+            farmerName: q.farmer_name || "Farmer",
+            region: q.farmer_region || null,
+          };
+        });
         setQueue(items);
       })
       .catch(err => console.warn("Failed to load review queue:", err))
@@ -1076,7 +1084,11 @@ function ReviewPage() {
         ) : (
           filteredQueue.map((entry, index) => (
             <button key={entry.id} className={cn("queue-item", selected === index && "selected")} onClick={() => setSelected(index)}>
-              <span className="queue-item-top"><span className="review-mini-icon"><ShieldCheck size={15} /></span><small>{entry.lang}</small><span className="queue-time">{entry.time}</span></span>
+              <span className="queue-item-top">
+                <span className="review-mini-icon">{entry.imageUrl ? <Camera size={14} /> : <ShieldCheck size={15} />}</span>
+                <small>{entry.lang}{entry.imageUrl ? " · Photo" : ""}</small>
+                <span className="queue-time">{entry.time}</span>
+              </span>
               <strong>{entry.title}</strong>
               <span className="queue-item-bottom"><span className="low-confidence">{entry.confidence} confidence</span><ChevronRight size={15} /></span>
             </button>
@@ -1091,7 +1103,25 @@ function ReviewPage() {
           </div>
         ) : (
           <>
-            <div className="detail-heading"><div><p className="eyebrow">Review item {selected + 1} of {filteredQueue.length}</p><h2>{item.title}</h2></div><span className="flag-chip"><span /> Low confidence</span></div>
+            <div className="detail-heading">
+              <div>
+                <p className="eyebrow">Review item {selected + 1} of {filteredQueue.length} · {item.farmerName}{item.region ? ` (${item.region})` : ""}</p>
+                <h2>{item.title}</h2>
+              </div>
+              <span className="flag-chip"><span /> Low confidence</span>
+            </div>
+            {item.imageUrl && (
+              <div className="detail-block">
+                <span className="detail-label">Uploaded crop photo {item.cnnPrediction ? `· Vision scan: ${String(item.cnnPrediction).replace(/_/g, " ")}` : ""}</span>
+                <a href={item.imageUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginTop: 10 }}>
+                  <img
+                    src={item.imageUrl}
+                    alt="Farmer uploaded crop"
+                    style={{ maxHeight: 200, maxWidth: '100%', borderRadius: 10, border: '1px solid #dce5da', objectFit: 'cover' }}
+                  />
+                </a>
+              </div>
+            )}
             <div className="detail-block"><span className="detail-label">Original question · {item.lang}</span><p>{item.query}</p></div>
             <div className="detail-block system-response"><span className="detail-label">System response</span><p>{item.response}</p><span className="detail-confidence"><ShieldCheck size={14} /> {item.confidence} confidence</span></div>
             <label className="correction-label"><span className="detail-label">Expert correction</span><textarea value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Write a clearer, verified response for the farmer…" rows={6} /></label>
