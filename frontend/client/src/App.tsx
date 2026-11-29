@@ -30,6 +30,7 @@ import {
   MoreHorizontal,
   Paperclip,
   Plus,
+  RefreshCw,
   Search,
   Send,
   Settings2,
@@ -44,7 +45,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { verifyFirebaseToken, getConversations, getConversationMessages, sendChatMessage, submitFeedback, getAdminMetrics, getReviewQueue, submitReviewAction, translateTexts, updateConversationLanguage, updateLanguagePreference } from "./lib/api";
+import { verifyFirebaseToken, getConversations, getConversationMessages, sendChatMessage, submitFeedback, getAdminMetrics, getReviewQueue, submitReviewAction, translateTexts, updateConversationLanguage, updateLanguagePreference, getAdminFarmers, exportRetrainingDataset, triggerAdminRetrain } from "./lib/api";
 import { signInWithGoogle, signInWithEmail, signUpWithEmail } from "./lib/firebase";
 import { translations, LANG_OPTIONS, LANG_DISPLAY, type LangCode } from "./lib/i18n";
 
@@ -766,8 +767,11 @@ function SplashPage() {
   return <div className="splash-page"><div className="splash-logo"><svg viewBox="0 0 120 100"><path ref={pathRef} d="M32 72C56 70 78 57 88 29M32 72C27 51 36 32 54 24M32 72C53 77 72 80 91 74M55 24C67 19 80 21 88 29" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" /><path d="M32 72C49 62 63 53 76 39" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg></div><div className="splash-copy"><h1>Grape <em>Master</em></h1><p>{t("splashTagline")}</p><span>{t("preparingNotes")}</span></div><div className="splash-footer"><Sprout size={13} /> {t("growConfidence")}</div></div>;
 }
 
-function AdminLayout({ children, title, subtitle }: { children: ReactNode; title: string; subtitle: string }) {
+function AdminLayout({ children, title, subtitle, pendingCount = 0, onRefresh, loading = false }: { children: ReactNode; title: string; subtitle: string; pendingCount?: number; onRefresh?: () => void; loading?: boolean }) {
   const [location, navigate] = useLocation();
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [retraining, setRetraining] = useState(false);
+  const [retrainDone, setRetrainDone] = useState(false);
   const user = getUserInfo();
 
   useEffect(() => {
@@ -778,49 +782,270 @@ function AdminLayout({ children, title, subtitle }: { children: ReactNode; title
 
   if (user.type !== "admin") return null;
 
-  return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-brand"><span className="admin-brand-mark"><Leaf size={17} /></span><div><strong>Grape Master</strong><small>Field intelligence</small></div></div><div className="admin-workspace"><span className="workspace-dot admin-dot" /> Admin workspace <ChevronDown size={14} /></div><nav><p className="admin-nav-label">Manage</p><Link href="/admin" className={location === "/admin" ? "active" : ""}><LayoutDashboard size={17} /> Overview</Link><Link href="/admin/review" className={location === "/admin/review" ? "active" : ""}><ClipboardList size={17} /> Review queue <span className="admin-count">7</span></Link><Link href="/admin/analytics" className={location === "/admin/analytics" ? "active" : ""}><BarChart3 size={17} /> FAQ analytics</Link><p className="admin-nav-label admin-spaced">System</p><button><Users size={17} /> Farmers</button><button><Settings2 size={17} /> Settings</button></nav><div className="admin-sidebar-foot"><div className="admin-status"><span /> All systems operational</div><Link href="/home" className="back-to-farmer"><ArrowLeft size={15} /> Farmer view</Link></div></aside><main className="admin-main"><header className="admin-topbar"><div><p className="eyebrow">Admin workspace / {title}</p><h1>{title}</h1><p>{subtitle}</p></div><div className="admin-topbar-actions"><button className="admin-date"><Clock3 size={15} /> Last 30 days <ChevronDown size={14} /></button><button className="icon-btn admin-icon"><Bell size={18} /></button><Avatar initials="AD" size="sm" /></div></header>{children}</main></div>;
+  const initials = (user.fullName || user.email || "AD")
+    .split(" ")
+    .map((w: string) => w[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/admin/login");
+  };
+
+  const handleRetrain = async () => {
+    setRetraining(true);
+    try {
+      await triggerAdminRetrain();
+      setRetrainDone(true);
+      setTimeout(() => setRetrainDone(false), 4000);
+      if (onRefresh) onRefresh();
+    } catch (e) {
+      console.error("Retrain failed:", e);
+    } finally {
+      setRetraining(false);
+    }
+  };
+
+  return <div className="admin-shell">
+    <aside className="admin-sidebar">
+      <div className="admin-brand"><span className="admin-brand-mark"><Leaf size={17} /></span><div><strong>Grape Master</strong><small>Field intelligence</small></div></div>
+      <div className="admin-workspace"><span className="workspace-dot admin-dot" /> Admin workspace</div>
+      <nav>
+        <p className="admin-nav-label">Manage</p>
+        <Link href="/admin" className={location === "/admin" ? "active" : ""}><LayoutDashboard size={17} /> Overview</Link>
+        <Link href="/admin/review" className={location === "/admin/review" ? "active" : ""}><ClipboardList size={17} /> Review queue <span className="admin-count">{pendingCount}</span></Link>
+        <Link href="/admin/analytics" className={location === "/admin/analytics" ? "active" : ""}><BarChart3 size={17} /> FAQ analytics</Link>
+        <p className="admin-nav-label admin-spaced">System</p>
+        <Link href="/admin/farmers" className={location === "/admin/farmers" ? "active" : ""}><Users size={17} /> Farmers</Link>
+        <button onClick={handleRetrain} disabled={retraining}><RefreshCw size={17} className={retraining ? "spin" : ""} /> {retraining ? "Syncing RAG…" : retrainDone ? "Synced ✓" : "Sync & Retrain"}</button>
+        <a href="http://localhost:3000" target="_blank" rel="noreferrer" className="sidebar-link" style={{ marginTop: 4 }}><Sparkles size={17} /> Glassmorphism UI <ArrowUpRight size={13} style={{ marginLeft: 'auto' }} /></a>
+      </nav>
+      <div className="admin-sidebar-foot">
+        <div className="admin-status"><span /> Live SQLite connected</div>
+        <button onClick={handleLogout} className="back-to-farmer" style={{ border: 0, background: 'none', cursor: 'pointer', color: '#b91c1c', marginBottom: 6 }}><LogOut size={15} /> Sign out</button>
+        <Link href="/home" className="back-to-farmer"><ArrowLeft size={15} /> Farmer view</Link>
+      </div>
+    </aside>
+    <main className="admin-main">
+      <header className="admin-topbar">
+        <div>
+          <p className="eyebrow">Admin workspace / {title}</p>
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
+        </div>
+        <div className="admin-topbar-actions" style={{ position: 'relative' }}>
+          {onRefresh && (
+            <button className="admin-date" onClick={onRefresh} disabled={loading} title="Refresh live metrics">
+              <RefreshCw size={14} className={loading ? "spin" : ""} /> {loading ? "Syncing…" : "Refresh live data"}
+            </button>
+          )}
+          <a href="http://localhost:3000" target="_blank" rel="noreferrer" className="admin-date" style={{ textDecoration: 'none', color: '#176b4d', borderColor: '#bbf7d0', background: '#f0fdf4' }}>
+            <Sparkles size={14} /> Glassmorphism Panel <ArrowUpRight size={13} />
+          </a>
+          <button className="icon-btn admin-icon" onClick={() => setProfileOpen(o => !o)} title="Admin account">
+            <Avatar initials={initials} size="sm" />
+          </button>
+          {profileOpen && (
+            <div style={{ position: 'absolute', top: '100%', right: 0, marginTop: 8, width: 220, background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, boxShadow: '0 10px 25px rgba(0,0,0,0.08)', zIndex: 50, overflow: 'hidden' }}>
+              <div style={{ padding: '12px 14px', borderBottom: '1px solid #f3f4f6', background: '#f9fafb' }}>
+                <strong style={{ display: 'block', fontSize: 13 }}>{user.fullName || "Administrator"}</strong>
+                <small style={{ color: '#6b7280', fontSize: 11 }}>{user.email || "admin@grapemaster.ai"}</small>
+              </div>
+              <button onClick={handleLogout} style={{ width: '100%', padding: '10px 14px', border: 0, background: 'none', textAlign: 'left', color: '#b91c1c', fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+                <LogOut size={14} /> Sign out
+              </button>
+            </div>
+          )}
+        </div>
+      </header>
+      {children}
+    </main>
+  </div>;
 }
 
 function AdminOverview() {
-  return <AdminLayout title="Overview" subtitle="A quick pulse on how farmers are finding answers."><PageReveal className="admin-page"><div className="admin-kpi-grid"><AdminKpi label="Active farmers" value="1,284" change="+12.8%" icon={Users} tone="green" /><AdminKpi label="Questions answered" value="8,642" change="+18.4%" icon={MessageCircle} tone="blue" /><AdminKpi label="Avg. confidence" value="86.7%" change="+3.2%" icon={ShieldCheck} tone="amber" /><AdminKpi label="Needs review" value="7" change="-2 today" icon={ClipboardList} tone="red" /></div><div className="admin-grid-two"><section className="admin-panel chart-panel"><div className="panel-heading"><div><p className="eyebrow">Usage at a glance</p><h2>Questions answered</h2></div><span className="chart-stat">8,642 <small>total</small></span></div><div className="fake-chart"><div className="chart-y"><span>500</span><span>250</span><span>0</span></div><div className="chart-lines"><span /><span /><span /><svg viewBox="0 0 560 190" preserveAspectRatio="none"><path d="M0 150 C30 125 48 147 75 118 S120 104 142 126 S175 75 208 93 S244 52 274 73 S314 86 346 58 S385 76 414 39 S450 52 475 31 S520 57 560 17" fill="none" stroke={green} strokeWidth="3" strokeLinecap="round" /><path d="M0 150 C30 125 48 147 75 118 S120 104 142 126 S175 75 208 93 S244 52 274 73 S314 86 346 58 S385 76 414 39 S450 52 475 31 S520 57 560 17 V190 H0 Z" fill="url(#chartFill)" opacity=".17" /><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={green} /><stop offset="1" stopColor="#fff" /></linearGradient></defs></svg></div><div className="chart-x"><span>Sep 1</span><span>Sep 8</span><span>Sep 15</span><span>Sep 22</span></div></div></section><section className="admin-panel language-panel"><div className="panel-heading"><div><p className="eyebrow">Distribution</p><h2>By language</h2></div><MoreHorizontal size={18} className="muted-icon" /></div><div className="donut-wrap"><div className="donut"><div><strong>8.6k</strong><span>questions</span></div></div><div className="legend"><span><i className="legend-en" /> English <b>54%</b></span><span><i className="legend-hi" /> Hindi <b>28%</b></span><span><i className="legend-mr" /> Marathi <b>18%</b></span></div></div></section></div><div className="admin-grid-two"><section className="admin-panel table-panel"><div className="panel-heading"><div><p className="eyebrow">Attention needed</p><h2>Review queue</h2></div><Link href="/admin/review" className="text-btn">Open queue <ArrowUpRight size={14} /></Link></div><div className="review-preview"><ReviewMini title="Leaf disease identification" lang="Marathi" confidence="61%" time="12 min ago" /><ReviewMini title="Fertilizer timing for new vines" lang="English" confidence="73%" time="38 min ago" /><ReviewMini title="Brown spots after rain" lang="Hindi" confidence="68%" time="1 hr ago" /></div></section><section className="admin-panel intent-panel"><div className="panel-heading"><div><p className="eyebrow">What farmers ask</p><h2>Top intents</h2></div><MoreHorizontal size={18} className="muted-icon" /></div><div className="intent-bars"><IntentBar label="Disease & pests" value={82} count="2,184" /><IntentBar label="Irrigation" value={68} count="1,807" /><IntentBar label="Treatment" value={54} count="1,436" /><IntentBar label="Fertilizer" value={40} count="1,062" /><IntentBar label="Pruning" value={29} count="768" /></div></section></div></PageReveal></AdminLayout>;
+  const [metrics, setMetrics] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = () => {
+    setLoading(true);
+    setError(null);
+    getAdminMetrics()
+      .then(res => setMetrics(res.metrics))
+      .catch(err => setError(err?.message || "Cannot connect to backend"))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => { load(); }, []);
+
+  const totals = metrics?.totals || {};
+  const farmerCount = totals.farmer_count ?? 0;
+  const totalQuestions = totals.farmer_questions ?? 0;
+  const avgConfidence = totals.avg_confidence ?? 0;
+  const pendingCount = metrics?.pendingReviewCount ?? 0;
+  const langVol: any[] = metrics?.languageVolume || [];
+  const totalLang = langVol.reduce((acc, l) => acc + (l.count || 0), 0) || 1;
+  const recentPending: any[] = metrics?.recentPending || [];
+  const topIntents: any[] = metrics?.topIntents || [];
+  const maxIntentCount = topIntents[0]?.count || 1;
+  const dailyVol: any[] = metrics?.dailyVolume || [];
+
+  // Build real SVG polyline points from dailyVolume
+  const svgPoints = (() => {
+    if (dailyVol.length === 0) return "";
+    const maxC = Math.max(...dailyVol.map(d => d.count || 0), 1);
+    return dailyVol.map((d, i) => {
+      const x = dailyVol.length === 1 ? 280 : (i / (dailyVol.length - 1)) * 560;
+      const y = 175 - ((d.count || 0) / maxC) * 150;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+  })();
+
+  return <AdminLayout title="Overview" subtitle="Live SQLite telemetry across farmers, queries, and review queue." pendingCount={pendingCount} onRefresh={load} loading={loading}>
+    <PageReveal className="admin-page">
+      {error && (
+        <div style={{ padding: '12px 16px', marginBottom: 16, borderRadius: 12, background: '#fef3c7', border: '1px solid #fde68a', color: '#92400e', fontSize: 13 }}>
+          <strong>Backend unreachable:</strong> {error}. Make sure <code>node server.js</code> is running on port 5000.
+        </div>
+      )}
+      <div className="admin-kpi-grid">
+        <AdminKpi label="Active farmers" value={loading && !metrics ? "…" : String(farmerCount)} change="Registered in SQLite" icon={Users} tone="green" />
+        <AdminKpi label="Questions answered" value={loading && !metrics ? "…" : String(totalQuestions)} change={`${totals.total_conversations ?? 0} conversations`} icon={MessageCircle} tone="blue" />
+        <AdminKpi label="Avg. confidence" value={loading && !metrics ? "…" : `${avgConfidence}%`} change={avgConfidence >= 75 ? "Above 75% target" : "Below 75% target"} icon={ShieldCheck} tone="amber" />
+        <AdminKpi label="Needs review" value={loading && !metrics ? "…" : String(pendingCount)} change="Pending expert check" icon={ClipboardList} tone="red" />
+      </div>
+
+      <div className="admin-grid-two">
+        <section className="admin-panel chart-panel">
+          <div className="panel-heading"><div><p className="eyebrow">30-Day Activity</p><h2>Farmer questions</h2></div><span className="chart-stat">{totalQuestions} <small>total</small></span></div>
+          {dailyVol.length === 0 ? (
+            <div style={{ padding: '48px 0', textAlign: 'center', color: '#6b7280', fontSize: 13 }}>No daily volume recorded in the last 30 days yet.</div>
+          ) : (
+            <div className="fake-chart">
+              <div className="chart-y"><span>{Math.max(...dailyVol.map(d => d.count || 0), 1)}</span><span>{Math.round(Math.max(...dailyVol.map(d => d.count || 0), 1) / 2)}</span><span>0</span></div>
+              <div className="chart-lines"><span /><span /><span />
+                <svg viewBox="0 0 560 190" preserveAspectRatio="none">
+                  <polyline points={svgPoints} fill="none" stroke={green} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <div className="chart-x">
+                <span>{dailyVol[0]?.date?.slice(5) || ""}</span>
+                <span>{dailyVol[Math.floor(dailyVol.length / 2)]?.date?.slice(5) || ""}</span>
+                <span>{dailyVol[dailyVol.length - 1]?.date?.slice(5) || ""}</span>
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section className="admin-panel language-panel">
+          <div className="panel-heading"><div><p className="eyebrow">Distribution</p><h2>By language</h2></div></div>
+          {langVol.length === 0 ? (
+            <div style={{ padding: '48px 0', textAlign: 'center', color: '#6b7280', fontSize: 13 }}>No conversations recorded yet.</div>
+          ) : (
+            <div className="donut-wrap">
+              <div className="donut"><div><strong>{totals.total_conversations ?? 0}</strong><span>chats</span></div></div>
+              <div className="legend">
+                {langVol.map((l: any) => {
+                  const pct = Math.round(((l.count || 0) / totalLang) * 100);
+                  const label = l.language === "mr" ? "Marathi" : l.language === "hi" ? "Hindi" : "English";
+                  const cls = l.language === "mr" ? "legend-mr" : l.language === "hi" ? "legend-hi" : "legend-en";
+                  return <span key={l.language}><i className={cls} /> {label} <b>{pct}% ({l.count})</b></span>;
+                })}
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
+
+      <div className="admin-grid-two">
+        <section className="admin-panel table-panel">
+          <div className="panel-heading"><div><p className="eyebrow">Attention needed</p><h2>Review queue</h2></div><Link href="/admin/review" className="text-btn">Open queue <ArrowUpRight size={14} /></Link></div>
+          <div className="review-preview">
+            {recentPending.length === 0 ? (
+              <div style={{ padding: '24px 0', textAlign: 'center', color: '#6b7280', fontSize: 13 }}>All caught up! No pending items in review queue.</div>
+            ) : (
+              recentPending.map((item: any) => (
+                <ReviewMini
+                  key={item.id}
+                  title={item.user_query ? item.user_query.slice(0, 42) + (item.user_query.length > 42 ? "…" : "") : "Flagged response"}
+                  lang={item.language === "mr" ? "Marathi" : item.language === "hi" ? "Hindi" : "English"}
+                  confidence={`${Math.round((item.final_confidence ?? 0) * 100)}%`}
+                  time={item.created_at ? new Date(item.created_at).toLocaleDateString() : "Recent"}
+                />
+              ))
+            )}
+          </div>
+        </section>
+
+        <section className="admin-panel intent-panel">
+          <div className="panel-heading"><div><p className="eyebrow">What farmers ask</p><h2>Top intents</h2></div></div>
+          <div className="intent-bars">
+            {topIntents.length === 0 ? (
+              <div style={{ padding: '24px 0', textAlign: 'center', color: '#6b7280', fontSize: 13 }}>No intent data recorded yet.</div>
+            ) : (
+              topIntents.slice(0, 5).map((t: any) => (
+                <IntentBar
+                  key={t.intent}
+                  label={String(t.intent).replace(/_/g, " ")}
+                  value={Math.round(((t.count || 0) / maxIntentCount) * 100)}
+                  count={String(t.count)}
+                />
+              ))
+            )}
+          </div>
+        </section>
+      </div>
+    </PageReveal>
+  </AdminLayout>;
 }
 
 function AdminKpi({ label, value, change, icon: Icon, tone }: { label: string; value: string; change: string; icon: IconType; tone: string }) { return <section className="admin-kpi"><div className={cn("kpi-icon", tone)}><Icon size={18} /></div><span className="kpi-label">{label}</span><strong>{value}</strong><small className={tone === "red" ? "negative" : "positive"}><TrendingUp size={12} /> {change}</small></section>; }
 function ReviewMini({ title, lang, confidence, time }: { title: string; lang: string; confidence: string; time: string }) { return <Link href="/admin/review" className="review-mini"><span className="review-mini-icon"><ShieldCheck size={15} /></span><span><strong>{title}</strong><small>{lang} <i /> {time}</small></span><span className="review-confidence">{confidence}<small>confidence</small></span><ChevronRight size={15} /></Link>; }
-function IntentBar({ label, value, count }: { label: string; value: number; count: string }) { return <div className="intent-row"><div><span>{label}</span><b>{count}</b></div><div className="intent-track"><span style={{ width: `${value}%` }} /></div></div>; }
+function IntentBar({ label, value, count }: { label: string; value: number; count: string }) { return <div className="intent-row"><div><span style={{ textTransform: 'capitalize' }}>{label}</span><b>{count}</b></div><div className="intent-track"><span style={{ width: `${value}%` }} /></div></div>; }
 
 function ReviewPage() {
   const [selected, setSelected] = useState(0);
   const [answer, setAnswer] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [queue, setQueue] = useState<any[]>([
-    { id: "1", title: "Leaf disease identification", query: "माझ्या द्राक्षाच्या पानांवर पांढरे डाग आहेत. हे काय आहे?", response: "हे पांढरे डाग पावडरी मिल्ड्यूचे लक्षण असू शकतात. सल्फर फवारणीचा विचार करा.", confidence: "61%", lang: "Marathi" },
-    { id: "2", title: "Fertilizer timing for new vines", query: "When should I apply the first fertilizer to young vines?", response: "Apply a balanced fertilizer after the first active growth flush.", confidence: "73%", lang: "English" },
-    { id: "3", title: "Brown spots after rain", query: "बारिश के बाद पत्तियों पर भूरे निशान दिख रहे हैं।", response: "बारिश के बाद नमी से फंगल संक्रमण हो सकता है। पत्तों की जाँच करें।", confidence: "68%", lang: "Hindi" }
-  ]);
+  const [loading, setLoading] = useState(true);
+  const [langFilter, setLangFilter] = useState("all");
+  const [queue, setQueue] = useState<any[]>([]);
 
-  useEffect(() => {
-    getReviewQueue().then(res => {
-      if (res.queue && res.queue.length > 0) {
-        setQueue(res.queue.map((q: any) => ({
+  const loadQueue = () => {
+    setLoading(true);
+    getReviewQueue()
+      .then(res => {
+        const items = (res.queue || []).map((q: any) => ({
           id: q.id,
-          title: q.user_query ? q.user_query.slice(0, 30) + "…" : "Flagged query",
-          query: q.user_query,
-          response: q.bot_response,
-          confidence: Math.round((q.confidence_score || 0.6) * 100) + "%",
-          lang: q.language === "hi" ? "Hindi" : q.language === "mr" ? "Marathi" : "English"
-        })));
-      }
-    }).catch(err => console.warn("Failed to load review queue:", err));
-  }, []);
+          title: q.user_query ? q.user_query.slice(0, 34) + (q.user_query.length > 34 ? "…" : "") : "Flagged query",
+          query: q.user_query || "-",
+          response: q.bot_response || "-",
+          confidence: Math.round((q.confidence_score ?? q.final_confidence ?? 0) * 100) + "%",
+          langCode: q.language || "en",
+          lang: q.language === "hi" ? "Hindi" : q.language === "mr" ? "Marathi" : "English",
+          time: q.created_at ? new Date(q.created_at).toLocaleDateString() : "Recent",
+        }));
+        setQueue(items);
+      })
+      .catch(err => console.warn("Failed to load review queue:", err))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => { loadQueue(); }, []);
+
+  const filteredQueue = queue.filter(q => langFilter === "all" || q.langCode === langFilter);
 
   const handleAction = async (approved: boolean) => {
-    if (selected >= queue.length) return;
-    const currentItem = queue[selected];
+    if (selected >= filteredQueue.length) return;
+    const currentItem = filteredQueue[selected];
     setSubmitting(true);
     try {
       await submitReviewAction(currentItem.id, answer || currentItem.response, approved);
-      setQueue(prev => prev.filter((_, idx) => idx !== selected));
+      setQueue(prev => prev.filter(q => q.id !== currentItem.id));
       setAnswer("");
       if (selected > 0) setSelected(selected - 1);
     } catch (err) {
@@ -830,14 +1055,198 @@ function ReviewPage() {
     }
   };
 
-  const item = queue[selected] || queue[0] || { title: "Queue empty", query: "-", response: "-", confidence: "0%", lang: "English" };
+  const item = filteredQueue[selected] || null;
 
-  return <AdminLayout title="Review queue" subtitle="Give every answer the confidence it deserves."><div className="review-layout"><section className="admin-panel queue-panel"><div className="queue-heading"><div><p className="eyebrow">{queue.length} pending items</p><h2>Needs expert review</h2></div><button className="filter-btn"><Search size={15} /> Filter</button></div>{queue.map((entry, index) => <button key={entry.id || entry.title} className={cn("queue-item", selected === index && "selected")} onClick={() => setSelected(index)}><span className="queue-item-top"><span className="review-mini-icon"><ShieldCheck size={15} /></span><small>{entry.lang}</small><span className="queue-time">Recent</span></span><strong>{entry.title}</strong><span className="queue-item-bottom"><span className="low-confidence">{entry.confidence} confidence</span><ChevronRight size={15} /></span></button>)}</section><section className="admin-panel review-detail"><div className="detail-heading"><div><p className="eyebrow">Review item {queue.length > 0 ? selected + 1 : 0} of {queue.length}</p><h2>{item.title}</h2></div><span className="flag-chip"><span /> Low confidence</span></div><div className="detail-block"><span className="detail-label">Original question · {item.lang}</span><p>{item.query}</p></div><div className="detail-block system-response"><span className="detail-label">System response</span><p>{item.response}</p><span className="detail-confidence"><ShieldCheck size={14} /> {item.confidence} confidence</span></div><label className="correction-label"><span className="detail-label">Expert correction</span><textarea value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Write a clearer, more useful response for the farmer…" rows={6} /></label><div className="detail-actions"><button className="reject-btn" disabled={submitting || queue.length === 0} onClick={() => handleAction(false)}><X size={15} /> Reject</button><button className="approve-btn" disabled={submitting || queue.length === 0} onClick={() => handleAction(true)}><Check size={15} /> Approve & submit</button></div></section></div></AdminLayout>;
+  return <AdminLayout title="Review queue" subtitle="Approve or refine low-confidence responses from live SQLite." pendingCount={queue.length} onRefresh={loadQueue} loading={loading}>
+    <div className="review-layout">
+      <section className="admin-panel queue-panel">
+        <div className="queue-heading">
+          <div><p className="eyebrow">{filteredQueue.length} pending items</p><h2>Needs expert review</h2></div>
+          <select value={langFilter} onChange={e => { setLangFilter(e.target.value); setSelected(0); }} className="filter-btn" style={{ padding: '6px 10px' }}>
+            <option value="all">All languages</option>
+            <option value="mr">Marathi</option>
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        {loading ? (
+          <div style={{ padding: 24, textAlign: 'center', color: '#6b7280', fontSize: 13 }}>Loading review queue…</div>
+        ) : filteredQueue.length === 0 ? (
+          <div style={{ padding: 32, textAlign: 'center', color: '#6b7280', fontSize: 13 }}>All caught up! No items pending review.</div>
+        ) : (
+          filteredQueue.map((entry, index) => (
+            <button key={entry.id} className={cn("queue-item", selected === index && "selected")} onClick={() => setSelected(index)}>
+              <span className="queue-item-top"><span className="review-mini-icon"><ShieldCheck size={15} /></span><small>{entry.lang}</small><span className="queue-time">{entry.time}</span></span>
+              <strong>{entry.title}</strong>
+              <span className="queue-item-bottom"><span className="low-confidence">{entry.confidence} confidence</span><ChevronRight size={15} /></span>
+            </button>
+          ))
+        )}
+      </section>
+      <section className="admin-panel review-detail">
+        {!item ? (
+          <div style={{ padding: 48, textAlign: 'center', color: '#6b7280' }}>
+            <Check size={32} style={{ color: green, marginBottom: 8 }} />
+            <p>Select an item or check back when new low-confidence queries arrive.</p>
+          </div>
+        ) : (
+          <>
+            <div className="detail-heading"><div><p className="eyebrow">Review item {selected + 1} of {filteredQueue.length}</p><h2>{item.title}</h2></div><span className="flag-chip"><span /> Low confidence</span></div>
+            <div className="detail-block"><span className="detail-label">Original question · {item.lang}</span><p>{item.query}</p></div>
+            <div className="detail-block system-response"><span className="detail-label">System response</span><p>{item.response}</p><span className="detail-confidence"><ShieldCheck size={14} /> {item.confidence} confidence</span></div>
+            <label className="correction-label"><span className="detail-label">Expert correction</span><textarea value={answer} onChange={(e) => setAnswer(e.target.value)} placeholder="Write a clearer, verified response for the farmer…" rows={6} /></label>
+            <div className="detail-actions">
+              <button className="reject-btn" disabled={submitting} onClick={() => handleAction(false)}><X size={15} /> Reject</button>
+              <button className="approve-btn" disabled={submitting} onClick={() => handleAction(true)}><Check size={15} /> Approve & submit</button>
+            </div>
+          </>
+        )}
+      </section>
+    </div>
+  </AdminLayout>;
 }
 
 function AnalyticsPage() {
-  const [lang, setLang] = useState("All languages");
-  return <AdminLayout title="FAQ analytics" subtitle="See what farmers are asking, and where to go deeper."><PageReveal className="admin-page"><div className="analytics-toolbar"><div className="analytics-filters"><button><span>Language</span>{lang}<ChevronDown size={14} /></button><button><span>Region</span>All regions<ChevronDown size={14} /></button><button><span>Date range</span>Last 30 days<ChevronDown size={14} /></button></div><button className="export-btn" onClick={() => { const csv = "Question,Count,Avg confidence\nHow often should I irrigate?,684,91%\nWhat causes powdery mildew?,512,87%"; const blob = new Blob([csv], { type: "text/csv" }); const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "grape-master-faq.csv"; link.click(); }}><Download size={15} /> Export dataset</button></div><div className="analytics-cards"><AdminKpi label="Unique questions" value="2,418" change="+9.4%" icon={CircleHelp} tone="green" /><AdminKpi label="Top intent" value="Disease" change="38% of total" icon={FlaskConical} tone="amber" /><AdminKpi label="Best performing language" value="EN" change="89.4% avg. confidence" icon={MessageCircle} tone="blue" /></div><section className="admin-panel faq-table-panel"><div className="panel-heading"><div><p className="eyebrow">Most asked this month</p><h2>Top questions</h2></div><div className="table-search"><Search size={15} /><input placeholder="Search questions" /></div></div><table><thead><tr><th>Question</th><th>Intent</th><th>Language</th><th>Asked</th><th>Avg. confidence</th></tr></thead><tbody>{[["How often should I irrigate young vines?", "Irrigation", "English", "684", "91%"], ["What causes powdery mildew?", "Disease", "English", "512", "87%"], ["When is the right time to prune?", "Pruning", "Marathi", "406", "84%"], ["Which fertilizer is best after flowering?", "Fertilizer", "Hindi", "388", "82%"], ["Leaves turning yellow at the edges", "Disease", "English", "297", "78%"]].map((row) => <tr key={row[0]}><td><strong>{row[0]}</strong></td><td><span className="intent-chip">{row[1]}</span></td><td>{row[2]}</td><td>{row[3]}</td><td><span className="table-confidence">{row[4]}</span></td></tr>)}</tbody></table></section></PageReveal></AdminLayout>;
+  const [metrics, setMetrics] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [langFilter, setLangFilter] = useState("all");
+  const [regionFilter, setRegionFilter] = useState("all");
+  const [search, setSearch] = useState("");
+
+  const load = () => {
+    setLoading(true);
+    getAdminMetrics().then(res => setMetrics(res.metrics)).catch(() => {}).finally(() => setLoading(false));
+  };
+  useEffect(() => { load(); }, []);
+
+  const faqs: any[] = metrics?.faqsByRegionAndLanguage || [];
+  const regions = Array.from(new Set(faqs.map(f => f.region || "Maharashtra (General)")));
+
+  const filtered = faqs.filter(row => {
+    if (langFilter !== "all" && row.language !== langFilter) return false;
+    if (regionFilter !== "all" && (row.region || "Maharashtra (General)") !== regionFilter) return false;
+    if (search.trim() && !(row.question || "").toLowerCase().includes(search.toLowerCase())) return false;
+    return true;
+  });
+
+  const handleExport = async () => {
+    try {
+      const blob = await exportRetrainingDataset();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "grape-master-retraining.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("Export failed:", e);
+    }
+  };
+
+  const topIntent = metrics?.topIntents?.[0];
+  const byLang: any[] = metrics?.accuracyMetrics?.byLanguage || [];
+  const bestLang = byLang.length > 0 ? [...byLang].sort((a, b) => (b.avg_confidence || 0) - (a.avg_confidence || 0))[0] : null;
+
+  return <AdminLayout title="FAQ analytics" subtitle="Real farmer questions and confidence breakdown from SQLite." pendingCount={metrics?.pendingReviewCount ?? 0} onRefresh={load} loading={loading}>
+    <PageReveal className="admin-page">
+      <div className="analytics-toolbar">
+        <div className="analytics-filters">
+          <select value={langFilter} onChange={e => setLangFilter(e.target.value)} style={{ padding: '8px 12px', borderRadius: 10, border: '1px solid #e5e7eb', background: '#fff' }}>
+            <option value="all">All languages</option>
+            <option value="mr">Marathi</option>
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+          </select>
+          <select value={regionFilter} onChange={e => setRegionFilter(e.target.value)} style={{ padding: '8px 12px', borderRadius: 10, border: '1px solid #e5e7eb', background: '#fff' }}>
+            <option value="all">All regions</option>
+            {regions.map(r => <option key={r} value={r}>{r}</option>)}
+          </select>
+        </div>
+        <button className="export-btn" onClick={handleExport}><Download size={15} /> Export dataset</button>
+      </div>
+      <div className="analytics-cards">
+        <AdminKpi label="Unique questions" value={loading && !metrics ? "…" : String(faqs.length)} change="From live conversations" icon={CircleHelp} tone="green" />
+        <AdminKpi label="Top intent" value={topIntent ? String(topIntent.intent).replace(/_/g, " ") : "—"} change={topIntent ? `${topIntent.count} queries` : "No data"} icon={FlaskConical} tone="amber" />
+        <AdminKpi label="Best language" value={bestLang ? bestLang.language.toUpperCase() : "—"} change={bestLang ? `${bestLang.avg_confidence}% avg. confidence` : "No data"} icon={MessageCircle} tone="blue" />
+      </div>
+      <section className="admin-panel faq-table-panel">
+        <div className="panel-heading">
+          <div><p className="eyebrow">Live FAQ Logs</p><h2>Top questions ({filtered.length})</h2></div>
+          <div className="table-search"><Search size={15} /><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search questions" /></div>
+        </div>
+        {filtered.length === 0 ? (
+          <div style={{ padding: 32, textAlign: 'center', color: '#6b7280', fontSize: 13 }}>No FAQ records match the current filter.</div>
+        ) : (
+          <table>
+            <thead><tr><th>Question</th><th>Intent</th><th>Language</th><th>Region</th><th>Asked</th><th>Avg. confidence</th></tr></thead>
+            <tbody>
+              {filtered.map((row, idx) => (
+                <tr key={idx}>
+                  <td><strong>{row.question}</strong></td>
+                  <td><span className="intent-chip">{row.intent || "general"}</span></td>
+                  <td>{row.language === "mr" ? "Marathi" : row.language === "hi" ? "Hindi" : "English"}</td>
+                  <td>{row.region || "Maharashtra"}</td>
+                  <td>{row.asked}</td>
+                  <td><span className="table-confidence">{row.avg_confidence ? `${row.avg_confidence}%` : "—"}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+    </PageReveal>
+  </AdminLayout>;
+}
+
+function FarmersPage() {
+  const [farmers, setFarmers] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+
+  const load = () => {
+    setLoading(true);
+    getAdminFarmers().then(res => setFarmers(res.farmers || [])).catch(() => {}).finally(() => setLoading(false));
+  };
+  useEffect(() => { load(); }, []);
+
+  const filtered = farmers.filter(f => {
+    const q = search.toLowerCase();
+    return !q || (f.name || "").toLowerCase().includes(q) || (f.email || "").toLowerCase().includes(q) || (f.region || "").toLowerCase().includes(q);
+  });
+
+  return <AdminLayout title="Farmers" subtitle="Registered farmers from live SQLite database." onRefresh={load} loading={loading}>
+    <PageReveal className="admin-page">
+      <section className="admin-panel faq-table-panel">
+        <div className="panel-heading">
+          <div><p className="eyebrow">Farmer Registry</p><h2>{filtered.length} registered farmers</h2></div>
+          <div className="table-search"><Search size={15} /><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name, email, region…" /></div>
+        </div>
+        {loading ? (
+          <div style={{ padding: 32, textAlign: 'center', color: '#6b7280', fontSize: 13 }}>Loading farmer registry…</div>
+        ) : filtered.length === 0 ? (
+          <div style={{ padding: 32, textAlign: 'center', color: '#6b7280', fontSize: 13 }}>No farmers found.</div>
+        ) : (
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Region</th><th>Language</th><th>Variety</th><th>Chats</th><th>Messages</th><th>Last Active</th></tr></thead>
+            <tbody>
+              {filtered.map((f, idx) => (
+                <tr key={f.id || idx}>
+                  <td><strong>{f.name || "—"}</strong></td>
+                  <td>{f.email || "—"}</td>
+                  <td>{f.region || "—"}</td>
+                  <td><span className="intent-chip">{f.preferred_language || "en"}</span></td>
+                  <td>{f.variety || "—"}</td>
+                  <td>{f.conversation_count ?? 0}</td>
+                  <td>{f.message_count ?? 0}</td>
+                  <td>{f.last_active ? new Date(f.last_active).toLocaleDateString() : "Never"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+    </PageReveal>
+  </AdminLayout>;
 }
 function LoginRoute() { return <AuthPage mode="login" />; }
 function RegisterRoute() { return <AuthPage mode="register" />; }
@@ -977,6 +1386,7 @@ function App() {
         <Route path="/home" component={HomePage} />
         <Route path="/admin/review" component={ReviewPage} />
         <Route path="/admin/analytics" component={AnalyticsPage} />
+        <Route path="/admin/farmers" component={FarmersPage} />
         <Route path="/admin" component={AdminOverview} />
         <Route component={SplashPage} />
       </Switch>

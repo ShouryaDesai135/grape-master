@@ -125,3 +125,13 @@ export async function exportRetrainingDataset() {
   const res = await api.get('/api/admin/export', { responseType: 'blob' });
   return res.data as Blob;
 }
+
+export async function getAdminFarmers(limit = 200) {
+  const res = await api.get(`/api/admin/farmers?limit=${limit}`);
+  return res.data;
+}
+
+export async function triggerAdminRetrain() {
+  const res = await api.post('/api/admin/retrain');
+  return res.data;
+}
