@@ -215,6 +215,23 @@ test('T02/T03/T04 Offline Security, Privacy, Consent & Image Quality Suite', asy
   assert.match(metricsRes.body, /grape_master_vector_chunks/);
   assert.match(metricsRes.body, /http_requests_total/);
 
+  // T11: Validation + Audit Logs
+  const badReview = await invokeApp({
+    method: 'POST',
+    url: '/api/admin/review',
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: { queueId: 999999, status: 'bogus_status' },
+  });
+  assert.equal(badReview.status, 400);
+
+  const auditRes = await invokeApp({
+    method: 'GET',
+    url: '/api/admin/audit-logs',
+    headers: { Authorization: `Bearer ${adminToken}` },
+  });
+  assert.equal(auditRes.status, 200);
+  assert.ok(Array.isArray(auditRes.body.logs));
+
   // Cleanup temp files
   for (const f of [testImagePath, blankPng, sharpPng, TEST_DB]) {
     try { if (fs.existsSync(f)) fs.unlinkSync(f); } catch { /* ignore */ }

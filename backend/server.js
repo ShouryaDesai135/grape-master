@@ -45,6 +45,8 @@ import {
   deleteQAByReviewQueueId,
   exportRetrainingDataset,
   getAllFarmers,
+  recordAuditLog,
+  getAuditLogs,
 } from './database.js';
 import { verifyFirebaseToken, adminLogin } from './services/authService.js';
 import { authenticateFarmer, authenticateAdmin, authenticateAny } from './middleware/authMiddleware.js';
@@ -209,7 +211,11 @@ app.post('/api/auth/firebase-verify', authLimiter, async (req, res) => {
 });
 
 app.post('/api/admin/login', authLimiter, async (req, res) => {
-  const result = await adminLogin(req.body.email, req.body.password);
+  const { email, password } = req.body || {};
+  if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
+    return res.status(400).json({ success: false, error: 'Email and password are required.' });
+  }
+  const result = await adminLogin(email.trim(), password);
   res.status(result.success ? 200 : 401).json(result);
 });
 
@@ -294,6 +300,7 @@ app.delete('/api/auth/account', authenticateFarmer, (req, res) => {
       } catch { /* ignore */ }
     }
   }
+  recordAuditLog({ actorId: req.user.id, actorType: 'farmer', action: 'account_erasure', metadata: { deletedImages: deletedFiles } });
   res.json({ success: true, deletedImages: deletedFiles });
 });
 
@@ -581,16 +588,24 @@ app.get('/api/admin/reviewed', authenticateAdmin(), (_req, res) => {
   res.json({ success: true, reviewed: getReviewedItems(100) });
 });
 
-app.post('/api/admin/review', authenticateAdmin(), async (req, res) => {
-  const queueId = req.body.queueId || req.body.id;
-  const correctedAnswer = req.body.correctedAnswer;
-  const status = req.body.status || (req.body.approved === false ? 'rejected' : 'approved');
-  const rejectReason = req.body.rejectReason || null;
-  const diagnosisWrong = Boolean(req.body.diagnosisWrong);
-  const correctedClass = req.body.correctedClass || null;
+app.get('/api/admin/audit-logs', authenticateAdmin(), (req, res) => {
+  const limit = Math.min(parseInt(req.query.limit) || 100, 500);
+  res.json({ success: true, logs: getAuditLogs(limit) });
+});
 
-  if (!queueId) {
-    return res.status(400).json({ success: false, error: 'queueId is required' });
+app.post('/api/admin/review', authenticateAdmin(), async (req, res) => {
+  const queueId = Number(req.body?.queueId || req.body?.id);
+  const correctedAnswer = req.body?.correctedAnswer;
+  const status = req.body?.status || (req.body?.approved === false ? 'rejected' : 'approved');
+  const rejectReason = req.body?.rejectReason || null;
+  const diagnosisWrong = Boolean(req.body?.diagnosisWrong);
+  const correctedClass = req.body?.correctedClass || null;
+
+  if (!Number.isInteger(queueId) || queueId <= 0) {
+    return res.status(400).json({ success: false, error: 'Valid numeric queueId is required' });
+  }
+  if (!['approved', 'rejected'].includes(status)) {
+    return res.status(400).json({ success: false, error: 'status must be approved or rejected' });
   }
   const queueItem = getReviewQueueItem(queueId);
   submitReview({
@@ -601,6 +616,14 @@ app.post('/api/admin/review', authenticateAdmin(), async (req, res) => {
     rejectReason,
     diagnosisWrong,
     correctedClass,
+  });
+
+  recordAuditLog({
+    actorId: req.user.id,
+    actorType: 'admin',
+    action: `review_${status}`,
+    targetId: String(queueId),
+    metadata: { diagnosisWrong, correctedClass },
   });
 
   // Continuous learning loop: index approved expert corrections into qa_embeddings immediately
@@ -635,6 +658,7 @@ app.post('/api/admin/review/:id/revoke', authenticateAdmin(), (req, res) => {
   revokeReview({ queueId, reviewedBy: req.user.id });
   deleteQAByReviewQueueId(queueId);
   reloadVectorCache();
+  recordAuditLog({ actorId: req.user.id, actorType: 'admin', action: 'review_revoke', targetId: String(queueId) });
   res.json({ success: true, revokedId: queueId, activeChunks: getCacheSize() });
 });
 
@@ -642,9 +666,10 @@ app.post('/api/admin/review/:id/revoke', authenticateAdmin(), (req, res) => {
  * POST /api/admin/retrain
  * Trigger periodic retraining sync (merges expert corrections + positive feedback & stages CNN images).
  */
-app.post('/api/admin/retrain', authenticateAdmin(), async (_req, res) => {
+app.post('/api/admin/retrain', authenticateAdmin(), async (req, res) => {
   try {
     const summary = await runRetrainingPipeline({ ensureEmbedder: true });
+    recordAuditLog({ actorId: req.user.id, actorType: 'admin', action: 'retrain_trigger', metadata: summary });
     res.json({ success: true, summary });
   } catch (err) {
     console.error('❌ Retrain API Error:', err);

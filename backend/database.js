@@ -238,6 +238,19 @@ function createTables() {
     )
   `);
 
+  // ─── 8. AUDIT LOGS ──────────────────────────────────────────
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS audit_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      actor_id TEXT,
+      actor_type TEXT,
+      action TEXT NOT NULL,
+      target_id TEXT,
+      metadata TEXT,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
   // ─── 8. QA EMBEDDINGS (RAG Corpus) ──────────────────────────
   // The retrieval knowledge base. Each row is a question-answer
   // pair with its vector embedding for similarity search.
@@ -387,6 +400,19 @@ export function purgeExpiredData(retentionDays = 180) {
     deletedConversations: convoResult.changes,
     imagePaths: expiredImages,
   };
+}
+
+export function recordAuditLog({ actorId = null, actorType = 'system', action, targetId = null, metadata = null }) {
+  return getDb().prepare(`
+    INSERT INTO audit_logs (actor_id, actor_type, action, target_id, metadata)
+    VALUES (?, ?, ?, ?, ?)
+  `).run(actorId, actorType, action, targetId, metadata ? JSON.stringify(metadata) : null);
+}
+
+export function getAuditLogs(limit = 100) {
+  return getDb().prepare(`
+    SELECT * FROM audit_logs ORDER BY created_at DESC, id DESC LIMIT ?
+  `).all(limit);
 }
 
 // ═══════════════════════════════════════════════════════════════
