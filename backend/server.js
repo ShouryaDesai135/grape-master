@@ -88,6 +88,41 @@ const corsOrigins = process.env.CORS_ORIGINS
 app.use(cors({ origin: corsOrigins }));
 app.use(express.json({ limit: '1mb' }));
 
+// Structured Request Telemetry & Metrics (T09)
+const metricsStore = {
+  requestsTotal: new Map(),
+  durationMsSum: 0,
+  durationMsCount: 0,
+};
+
+app.use((req, res, next) => {
+  const start = Date.now();
+  req.requestId = uuidv4();
+  res.setHeader('X-Request-Id', req.requestId);
+
+  res.on('finish', () => {
+    const durationMs = Date.now() - start;
+    const routePath = req.route?.path ? `${req.baseUrl || ''}${req.route.path}` : req.path;
+    const key = `${req.method}|${routePath}|${res.statusCode}`;
+    metricsStore.requestsTotal.set(key, (metricsStore.requestsTotal.get(key) || 0) + 1);
+    metricsStore.durationMsSum += durationMs;
+    metricsStore.durationMsCount += 1;
+
+    if (process.env.NODE_ENV !== 'test' || process.env.LOG_REQUESTS === 'true') {
+      console.log(JSON.stringify({
+        level: res.statusCode >= 500 ? 'error' : 'info',
+        requestId: req.requestId,
+        method: req.method,
+        path: req.originalUrl,
+        status: res.statusCode,
+        durationMs,
+        timestamp: new Date().toISOString(),
+      }));
+    }
+  });
+  next();
+});
+
 // Rate Limiting
 const apiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 250 });
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 });
@@ -127,6 +162,40 @@ app.get('/ready', (_req, res) => {
     visionEngine: { leafCnnReady: isVisionReady(), clipSubjectGateReady: isSubjectGateReady() },
     llm: getLLMInfo(),
   });
+});
+
+app.get('/metrics', (_req, res) => {
+  const llm = getLLMInfo();
+  const mem = process.memoryUsage();
+  const lines = [
+    '# HELP process_uptime_seconds Process uptime in seconds',
+    '# TYPE process_uptime_seconds gauge',
+    `process_uptime_seconds ${Math.round(process.uptime())}`,
+    '# HELP process_resident_memory_bytes Resident memory size in bytes',
+    '# TYPE process_resident_memory_bytes gauge',
+    `process_resident_memory_bytes ${mem.rss}`,
+    '# HELP grape_master_vector_chunks Loaded RAG knowledge chunks',
+    '# TYPE grape_master_vector_chunks gauge',
+    `grape_master_vector_chunks ${getCacheSize()}`,
+    '# HELP grape_master_llm_circuit_open Circuit breaker open state (1=open, 0=closed)',
+    '# TYPE grape_master_llm_circuit_open gauge',
+    `grape_master_llm_circuit_open{provider="gemini"} ${llm.circuit?.geminiOpen ? 1 : 0}`,
+    `grape_master_llm_circuit_open{provider="groq"} ${llm.circuit?.groqOpen ? 1 : 0}`,
+    '# HELP http_request_duration_ms_sum Total HTTP request duration in ms',
+    '# TYPE http_request_duration_ms_sum counter',
+    `http_request_duration_ms_sum ${metricsStore.durationMsSum}`,
+    '# HELP http_request_duration_ms_count Total HTTP requests measured',
+    '# TYPE http_request_duration_ms_count counter',
+    `http_request_duration_ms_count ${metricsStore.durationMsCount}`,
+    '# HELP http_requests_total Total HTTP requests by method, route, and status',
+    '# TYPE http_requests_total counter',
+  ];
+  for (const [key, count] of metricsStore.requestsTotal.entries()) {
+    const [method, route, status] = key.split('|');
+    lines.push(`http_requests_total{method="${method}",route="${route}",status="${status}"} ${count}`);
+  }
+  res.setHeader('Content-Type', 'text/plain; version=0.0.4; charset=utf-8');
+  res.send(lines.join('\n') + '\n');
 });
 
 // ═══════════════════════════════════════════════════════════════

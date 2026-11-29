@@ -208,6 +208,13 @@ test('T02/T03/T04 Offline Security, Privacy, Consent & Image Quality Suite', asy
   assert.equal(analyzedBlank.subjectType, 'low_quality');
   assert.equal(analyzedBlank.notLeaf, true);
 
+  // T09: /metrics Prometheus exposition + X-Request-Id header
+  const metricsRes = await invokeApp({ method: 'GET', url: '/metrics' });
+  assert.equal(metricsRes.status, 200);
+  assert.ok(metricsRes.headers['x-request-id']);
+  assert.match(metricsRes.body, /grape_master_vector_chunks/);
+  assert.match(metricsRes.body, /http_requests_total/);
+
   // Cleanup temp files
   for (const f of [testImagePath, blankPng, sharpPng, TEST_DB]) {
     try { if (fs.existsSync(f)) fs.unlinkSync(f); } catch { /* ignore */ }
