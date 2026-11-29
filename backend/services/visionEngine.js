@@ -30,6 +30,9 @@ const __dirname = path.dirname(__filename);
 const CNN_TEMPERATURE = parseFloat(process.env.CNN_TEMPERATURE || '1');
 const UNCERTAIN_BELOW = parseFloat(process.env.CNN_UNCERTAIN_BELOW || '0.60');
 const NOT_LEAF_BELOW = parseFloat(process.env.CNN_NOT_LEAF_BELOW || '0.35');
+const CNN_MIN_MARGIN = parseFloat(process.env.CNN_MIN_MARGIN || '0.15');
+const CNN_MAX_ENTROPY = parseFloat(process.env.CNN_MAX_ENTROPY || '0.78');
+const BLUR_VARIANCE_MIN = parseFloat(process.env.BLUR_VARIANCE_MIN || '35');
 const MODEL_VERSION = process.env.CNN_MODEL_VERSION || 'grape-cnn-v1+clip-gate';
 const CLIP_MODEL = process.env.CLIP_MODEL || 'Xenova/clip-vit-base-patch32';
 const ENABLE_CLIP_GATE = process.env.ENABLE_CLIP_GATE !== 'false';
@@ -157,6 +160,58 @@ export async function validateImageFile(imagePath) {
 }
 
 /**
+ * Compute discrete Laplacian variance and mean brightness on a 256px grayscale
+ * representation to reject severely blurred, blank, or over/under-exposed photos.
+ */
+export async function checkImageQuality(imagePath) {
+  const { data, info } = await sharp(imagePath, { failOn: 'none' })
+    .rotate()
+    .resize(256, 256, { fit: 'inside' })
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const w = info.width;
+  const h = info.height;
+  if (w < 3 || h < 3) {
+    return { ok: false, blurVariance: 0, meanBrightness: 0, reason: 'Image too small' };
+  }
+
+  let sumBrightness = 0;
+  for (let i = 0; i < data.length; i++) sumBrightness += data[i];
+  const meanBrightness = sumBrightness / data.length;
+
+  let sumLap = 0;
+  let sumLapSq = 0;
+  let count = 0;
+  for (let y = 1; y < h - 1; y++) {
+    const row = y * w;
+    for (let x = 1; x < w - 1; x++) {
+      const idx = row + x;
+      const lap = 4 * data[idx] - data[idx - 1] - data[idx + 1] - data[idx - w] - data[idx + w];
+      sumLap += lap;
+      sumLapSq += lap * lap;
+      count++;
+    }
+  }
+
+  const meanLap = sumLap / count;
+  const blurVariance = Math.max(0, sumLapSq / count - meanLap * meanLap);
+
+  if (meanBrightness < 12) {
+    return { ok: false, blurVariance: Number(blurVariance.toFixed(2)), meanBrightness: Number(meanBrightness.toFixed(2)), reason: 'Photo is too dark' };
+  }
+  if (meanBrightness > 248) {
+    return { ok: false, blurVariance: Number(blurVariance.toFixed(2)), meanBrightness: Number(meanBrightness.toFixed(2)), reason: 'Photo is overexposed / blank' };
+  }
+  if (blurVariance < BLUR_VARIANCE_MIN) {
+    return { ok: false, blurVariance: Number(blurVariance.toFixed(2)), meanBrightness: Number(meanBrightness.toFixed(2)), reason: 'Photo is too blurry for reliable leaf inspection' };
+  }
+
+  return { ok: true, blurVariance: Number(blurVariance.toFixed(2)), meanBrightness: Number(meanBrightness.toFixed(2)), reason: null };
+}
+
+/**
  * Initialize the 7-class CNN model + optional Zero-Shot CLIP Subject Gate on server startup.
  */
 export async function initVisionEngine() {
@@ -223,6 +278,27 @@ export async function analyzeImage(imagePath) {
   const check = await validateImageFile(imagePath);
   if (!check.valid) {
     throw new Error(check.error);
+  }
+
+  // 0. Blur / exposure quality gate before spending CLIP/CNN compute
+  const quality = await checkImageQuality(imagePath);
+  if (!quality.ok) {
+    return {
+      subjectType: 'low_quality',
+      subjectLabel: 'Low-Quality / Blurry Photo',
+      subjectConfidence: 0.9,
+      prediction: quality.reason || 'Blurry or Low-Quality Photo',
+      predictionKey: 'low_quality',
+      confidence: 0.1,
+      alternatives: [],
+      uncertain: true,
+      notLeaf: true,
+      needsFollowUp: true,
+      blurVariance: quality.blurVariance,
+      meanBrightness: quality.meanBrightness,
+      modelVersion: MODEL_VERSION,
+      isMock: false,
+    };
   }
 
   // 1. Run CLIP Subject Gate when available
@@ -321,6 +397,14 @@ export async function analyzeImage(imagePath) {
       .map((p, i) => ({ label: formatClassName(LEAF_CLASSES[i]), key: LEAF_CLASSES[i], confidence: p }))
       .sort((a, b) => b.confidence - a.confidence);
     const top = ranked[0];
+    const second = ranked[1] || { confidence: 0 };
+    const margin = top.confidence - second.confidence;
+    const maxEntropy = Math.log(probs.length) || 1;
+    const entropy = -probs.reduce((acc, p) => acc + (p > 1e-12 ? p * Math.log(p) : 0), 0) / maxEntropy;
+    const isUncertain =
+      top.confidence < UNCERTAIN_BELOW ||
+      margin < CNN_MIN_MARGIN ||
+      entropy > CNN_MAX_ENTROPY;
 
     return {
       subjectType: 'grape_leaf',
@@ -329,10 +413,12 @@ export async function analyzeImage(imagePath) {
       prediction: top.label,
       predictionKey: top.key,
       confidence: top.confidence,
+      margin: Number(margin.toFixed(4)),
+      entropy: Number(entropy.toFixed(4)),
       alternatives: ranked.slice(0, 3).map(({ label, confidence }) => ({ label, confidence })),
-      uncertain: top.confidence < UNCERTAIN_BELOW,
+      uncertain: isUncertain,
       notLeaf: top.confidence < NOT_LEAF_BELOW,
-      needsFollowUp: top.confidence < UNCERTAIN_BELOW,
+      needsFollowUp: isUncertain,
       modelVersion: MODEL_VERSION,
       isMock: false,
     };
