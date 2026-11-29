@@ -1,0 +1,10 @@
+.git
+.venv
+**/node_modules
+**/dist
+**/*.db
+**/*.db-*
+backend/uploads
+backend/.env
+frontend/.env
+*service-account*.json
