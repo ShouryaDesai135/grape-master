@@ -24,6 +24,7 @@ import {
   initDatabase,
   findFarmerById,
   deleteFarmerAndData,
+  exportFarmerData,
   getConversationsByFarmer,
   getConversationById,
   createConversation,
@@ -192,6 +193,23 @@ app.patch('/api/auth/preferences', authenticateFarmer, (req, res) => {
 });
 
 /**
+ * GET /api/auth/export
+ * Data Portability (GDPR): export farmer profile, conversations, messages, and feedback as JSON.
+ */
+app.get('/api/auth/export', authenticateFarmer, (req, res) => {
+  const data = exportFarmerData(req.user.id);
+  if (!data.profile) {
+    return res.status(404).json({ success: false, error: 'Farmer account not found' });
+  }
+  res.setHeader('Content-Disposition', 'attachment; filename="grape-master-my-data.json"');
+  res.json({
+    success: true,
+    exportedAt: new Date().toISOString(),
+    ...data,
+  });
+});
+
+/**
  * DELETE /api/auth/account
  * Data Privacy Right-to-Erasure (PDF §10): deletes farmer profile, conversations,
  * messages, feedback, and removes uploaded leaf/crop photos from disk.
@@ -289,6 +307,17 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
     let cnnResult = null;
     const imagePath = req.file ? req.file.path : null;
 
+    // Enforce explicit data-processing consent before running advisory or storing content
+    const farmer = findFarmerById(req.user.id);
+    if (!farmer || !farmer.consent_given) {
+      if (imagePath) { try { fs.unlinkSync(imagePath); } catch { /* ignore */ } }
+      return res.status(403).json({
+        success: false,
+        code: 'CONSENT_REQUIRED',
+        error: 'Please accept the data processing consent before using Grape Master advisory.',
+      });
+    }
+
     if (!text && !imagePath) {
       return res.status(400).json({ success: false, error: 'Text or image is required' });
     }
@@ -336,8 +365,7 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
       cnnResult = await analyzeImage(imagePath);
     }
 
-    // 4. Build Farmer Vineyard Context from profile
-    const farmer = findFarmerById(req.user.id);
+    // 4. Build Farmer Vineyard Context from profile (farmer already loaded in consent gate)
     let daysAfterPruning = null;
     if (farmer?.pruning_date) {
       const diff = Date.now() - new Date(farmer.pruning_date).getTime();

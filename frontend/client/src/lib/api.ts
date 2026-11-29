@@ -99,6 +99,26 @@ export async function updateLanguagePreference(preferredLanguage: string) {
   return res.data;
 }
 
+export async function getAuthMe() {
+  const res = await api.get('/api/auth/me');
+  return res.data;
+}
+
+export async function acceptConsent() {
+  const res = await api.patch('/api/auth/preferences', { consentGiven: true });
+  return res.data;
+}
+
+export async function exportMyData() {
+  const res = await api.get('/api/auth/export', { responseType: 'blob' });
+  return res.data as Blob;
+}
+
+export async function deleteMyAccount() {
+  const res = await api.delete('/api/auth/account');
+  return res.data;
+}
+
 // Admin Dashboard
 export async function getAdminMetrics() {
   const res = await api.get('/api/admin/metrics');

@@ -145,6 +145,14 @@ const en = {
   // Language UI
   language: 'Language',
   chooseLanguage: 'Choose language',
+  // Consent & Privacy
+  consentTitle: 'Data & Privacy Consent',
+  consentBody: 'To provide vineyard diagnosis, Grape Master stores your questions, uploaded crop photos (with location EXIF metadata removed), and advisory history for up to 180 days. You can download or permanently delete your data anytime from Profile.',
+  consentAccept: 'I Agree & Continue',
+  consentDecline: 'Sign out',
+  downloadMyData: 'Download my data',
+  deleteAccount: 'Delete account',
+  deleteAccountConfirm: 'Permanently delete your account, conversations, and uploaded crop photos? This cannot be undone.',
 };
 
 const hi: typeof en = {
@@ -267,6 +275,13 @@ const hi: typeof en = {
   growConfidence: 'आत्मविश्वास के साथ बढ़ें',
   language: 'भाषा',
   chooseLanguage: 'भाषा चुनें',
+  consentTitle: 'डेटा और गोपनीयता सहमति',
+  consentBody: 'अंगूर की फसल के निदान के लिए, ग्रेप मास्टर आपके प्रश्न, अपलोड की गई फसल की तस्वीरें (EXIF लोकेशन डेटा हटाकर) और सलाह इतिहास अधिकतम 180 दिनों तक सुरक्षित रखता है। आप प्रोफ़ाइल से कभी भी अपना डेटा डाउनलोड या स्थायी रूप से हटा सकते हैं।',
+  consentAccept: 'मैं सहमत हूँ, आगे बढ़ें',
+  consentDecline: 'साइन आउट करें',
+  downloadMyData: 'मेरा डेटा डाउनलोड करें',
+  deleteAccount: 'खाता हटाएं',
+  deleteAccountConfirm: 'क्या आप अपना खाता, बातचीत और अपलोड की गई फसल की तस्वीरें स्थायी रूप से हटाना चाहते हैं? इसे वापस नहीं लाया जा सकता।',
 };
 
 const mr: typeof en = {
@@ -389,6 +404,13 @@ const mr: typeof en = {
   growConfidence: 'आत्मविश्वासाने वाढा',
   language: 'भाषा',
   chooseLanguage: 'भाषा निवडा',
+  consentTitle: 'डेटा आणि गोपनीयता संमती',
+  consentBody: 'द्राक्षबागेचे अचूक निदान देण्यासाठी, ग्रेप मास्टर तुमचे प्रश्न, अपलोड केलेले पिकांचे फोटो (लोकेशन EXIF माहिती काढून) आणि सल्ला इतिहास १८० दिवसांपर्यंत जतन करतो. तुम्ही प्रोफाइलमधून कधीही तुमचा डेटा डाउनलोड किंवा कायमचा हटवू शकता.',
+  consentAccept: 'मी सहमत आहे, पुढे जा',
+  consentDecline: 'साइन आउट करा',
+  downloadMyData: 'माझा डेटा डाउनलोड करा',
+  deleteAccount: 'खाते हटवा',
+  deleteAccountConfirm: 'तुमचे खाते, संभाषणे आणि अपलोड केलेले फोटो कायमचे हटवायचे का? ही कृती परत घेता येणार नाही.',
 };
 
 export const translations: Record<LangCode, Record<string, string>> = { en, hi, mr };

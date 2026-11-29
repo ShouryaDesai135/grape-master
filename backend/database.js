@@ -328,6 +328,67 @@ export function deleteFarmerAndData(farmerId) {
   return images;
 }
 
+/**
+ * GDPR Data Portability: return all stored records for a farmer.
+ */
+export function exportFarmerData(farmerId) {
+  const d = getDb();
+  const profile = d.prepare(`
+    SELECT id, name, email, preferred_language, region, variety, pruning_type, pruning_date, consent_given, created_at, updated_at
+    FROM farmers WHERE id = ?
+  `).get(farmerId);
+  const conversations = d.prepare(`
+    SELECT id, title, language, created_at, updated_at
+    FROM conversations WHERE farmer_id = ? ORDER BY created_at DESC
+  `).all(farmerId);
+  const messages = d.prepare(`
+    SELECT m.id, m.conversation_id, m.sender, m.content, m.cnn_prediction, m.cnn_confidence, m.rag_confidence, m.final_confidence, m.intent, m.created_at,
+           CASE WHEN m.image_path IS NOT NULL THEN 1 ELSE 0 END as has_image
+    FROM messages m
+    JOIN conversations c ON m.conversation_id = c.id
+    WHERE c.farmer_id = ?
+    ORDER BY m.created_at ASC
+  `).all(farmerId);
+  const feedback = d.prepare(`
+    SELECT id, message_id, rating, comment, created_at
+    FROM feedback WHERE farmer_id = ? ORDER BY created_at DESC
+  `).all(farmerId);
+  return { profile, conversations, messages, feedback };
+}
+
+/**
+ * Data Retention Policy (default 180 days): purge old messages and orphaned
+ * conversations while retaining farmer profile records. Returns image paths
+ * so the caller can unlink files from disk.
+ */
+export function purgeExpiredData(retentionDays = 180) {
+  const d = getDb();
+  const days = Math.max(1, parseInt(retentionDays, 10) || 180);
+  const modifier = `-${days} days`;
+
+  const expiredImages = d.prepare(`
+    SELECT image_path FROM messages
+    WHERE created_at < datetime('now', ?) AND image_path IS NOT NULL
+  `).all(modifier).map((r) => r.image_path);
+
+  const msgResult = d.prepare(`
+    DELETE FROM messages WHERE created_at < datetime('now', ?)
+  `).run(modifier);
+
+  const convoResult = d.prepare(`
+    DELETE FROM conversations
+    WHERE updated_at < datetime('now', ?)
+      AND id NOT IN (SELECT DISTINCT conversation_id FROM messages)
+  `).run(modifier);
+
+  return {
+    retentionDays: days,
+    deletedMessages: msgResult.changes,
+    deletedConversations: convoResult.changes,
+    imagePaths: expiredImages,
+  };
+}
+
 // ═══════════════════════════════════════════════════════════════
 // ADMIN OPERATIONS
 // ═══════════════════════════════════════════════════════════════

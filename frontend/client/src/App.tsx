@@ -45,7 +45,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { verifyFirebaseToken, getConversations, getConversationMessages, sendChatMessage, submitFeedback, getAdminMetrics, getReviewQueue, submitReviewAction, translateTexts, updateConversationLanguage, updateLanguagePreference, getAdminFarmers, exportRetrainingDataset, triggerAdminRetrain, fetchImageUrl } from "./lib/api";
+import { verifyFirebaseToken, getConversations, getConversationMessages, sendChatMessage, submitFeedback, getAdminMetrics, getReviewQueue, submitReviewAction, translateTexts, updateConversationLanguage, updateLanguagePreference, getAdminFarmers, exportRetrainingDataset, triggerAdminRetrain, fetchImageUrl, getAuthMe, acceptConsent, exportMyData, deleteMyAccount } from "./lib/api";
 import { signInWithGoogle, signInWithEmail, signUpWithEmail } from "./lib/firebase";
 import { translations, LANG_OPTIONS, LANG_DISPLAY, type LangCode } from "./lib/i18n";
 
@@ -380,11 +380,43 @@ function ChatActionsMenu({ onClear, messages }: { onClear: () => void; messages:
 }
 
 function AppShell({ children }: { children: ReactNode }) {
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
   const [mobileMenu, setMobileMenu] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [consentRequired, setConsentRequired] = useState(false);
+  const [consentSaving, setConsentSaving] = useState(false);
   const user = getUserInfo();
   const { lang, t } = useContext(LanguageContext);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token || user.type === "admin") return;
+    getAuthMe()
+      .then((res) => {
+        if (res?.user?.type === "farmer" && res.user.consentGiven === false) {
+          setConsentRequired(true);
+        }
+      })
+      .catch(() => { /* ignore transient auth check errors */ });
+  }, [user.type]);
+
+  const handleAcceptConsent = async () => {
+    setConsentSaving(true);
+    try {
+      await acceptConsent();
+      setConsentRequired(false);
+    } catch (err) {
+      console.error("Failed to save consent:", err);
+    } finally {
+      setConsentSaving(false);
+    }
+  };
+
+  const handleDeclineConsent = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/auth/login");
+  };
   
   const path = location.split("?")[0];
   const active = path === "/home" ? "/home" : path.startsWith("/home/chat") ? "/home/chat/new" : path;
@@ -428,6 +460,23 @@ function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <HelpCenterModal open={helpOpen} onClose={() => setHelpOpen(false)} />
+      {consentRequired && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" style={{ zIndex: 1000, position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+          <div style={{ background: '#ffffff', borderRadius: 16, maxWidth: 460, width: '100%', padding: 24, boxShadow: '0 20px 50px rgba(0,0,0,0.2)', border: '1px solid #dce5da' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+              <ShieldCheck size={22} style={{ color: green }} />
+              <h2 style={{ margin: 0, fontSize: 18, color: '#1a2e22' }}>{t('consentTitle')}</h2>
+            </div>
+            <p style={{ fontSize: 14, lineHeight: 1.6, color: '#475569', margin: '0 0 20px' }}>{t('consentBody')}</p>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+              <button className="secondary-btn" onClick={handleDeclineConsent} disabled={consentSaving}>{t('consentDecline')}</button>
+              <button className="primary-btn" onClick={handleAcceptConsent} disabled={consentSaving}>
+                {consentSaving ? "…" : t('consentAccept')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <nav className="mobile-bottom-nav"><Link href="/home" className={cn(active === "/home" && "active")}><LayoutDashboard size={19} /><span>{t('dashboard')}</span></Link><Link href="/home/chat/new" className={cn(active === "/home/chat/new" && "active")}><MessageCircle size={19} /><span>{t('askGrape')}</span></Link><Link href="/home/profile" className={cn(active === "/home/profile" && "active")}><UserRound size={19} /><span>{t('profile')}</span></Link></nav>
     </div>
   );
@@ -695,7 +744,31 @@ function ProfilePage() {
     navigate("/auth/login");
   };
 
-  return <AppShell><PageReveal className="page-content profile-content"><div className="profile-back-row"><Link href="/home" className="back-link"><ArrowLeft size={16} /> {t("backToOverview")}</Link><span className="profile-status"><span /> {t("profileSynced")}</span></div><Topbar title={t("profileTitle")} kicker={t("yourAccount")} /><div className="profile-grid"><section className="profile-card profile-overview"><div className="profile-cover"><div className="profile-cover-grid" /><div className="cover-sun" /><div className="cover-row cover-row-one" /><div className="cover-row cover-row-two" /><span className="cover-caption">Nashik · Maharashtra</span></div><div className="profile-avatar-wrap"><Avatar size="lg" /><button className="edit-avatar" aria-label="Edit profile photo"><Camera size={13} /></button></div><div className="profile-identity"><h2>{user.name || t("farmer")}</h2><p>{user.email || "Nashik, Maharashtra"}</p><span className="verified-label"><Check size={13} /> {t("accountVerified")}</span></div><div className="profile-details"><div><span>{t("memberSince")}</span><strong>September 2026</strong></div><div><span>{t("preferredLanguage")}</span><div className="profile-lang-wrap"><LanguageSwitcher /></div></div><div><span>{t("farmProfile")}</span><button className="profile-select">{t("grapeVineyard")} <ChevronDown size={14} /></button></div></div><button className="secondary-btn profile-edit-btn"><Settings2 size={15} /> {t("editFarmProfile")}</button><button className="secondary-btn profile-edit-btn" onClick={handleLogout} style={{ marginTop: '8px', color: '#dc2626', borderColor: '#fca5a5' }}><LogOut size={15} /> {t("signOut")}</button></section><section className="profile-card settings-card"><div className="section-heading"><div><p className="eyebrow">{t("personalize")}</p><h2>{t("preferences")}</h2></div><Settings2 size={20} className="muted-icon" /></div><p className="settings-intro">{t("settingsIntro")}</p><div className="setting-row"><div className="setting-icon"><Bell size={17} /></div><div><strong>{t("helpfulReminders")}</strong><span>{t("helpfulRemindersDesc")}</span></div><Toggle on={reminders} onClick={() => { setReminders(!reminders); localStorage.setItem("reminders", String(!reminders)); }} /></div><div className="setting-row"><div className="setting-icon"><ShieldCheck size={17} /></div><div><strong>{t("expertReviewAlerts")}</strong><span>{t("expertReviewAlertsDesc")}</span></div><Toggle on={alerts} onClick={() => { setAlerts(!alerts); localStorage.setItem("alerts", String(!alerts)); }} /></div><div className="setting-row"><div className="setting-icon"><Bookmark size={17} /></div><div><strong>{t("savedGuidanceTitle")}</strong><span>{t("savedGuidanceDesc")}</span></div><Toggle on={saved} onClick={() => { setSaved(!saved); localStorage.setItem("saved", String(!saved)); }} /></div><div className="saved-guidance"><div className="saved-guidance-heading"><span><Bookmark size={15} /> {t("recentSaved")}</span><button className="text-btn" onClick={() => navigate("/home")}>{t("viewAll")} <ArrowUpRight size={14} /></button></div><p>“Scout 5–10 vines across the block rather than one plant.”</p><small>Powdery mildew · {LANG_DISPLAY[lang]}</small></div></section></div></PageReveal></AppShell>;
+  const handleExportData = async () => {
+    try {
+      const blob = await exportMyData();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "grape-master-my-data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Failed to export data:", err);
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!window.confirm(t("deleteAccountConfirm"))) return;
+    try {
+      await deleteMyAccount();
+      handleLogout();
+    } catch (err) {
+      console.error("Failed to delete account:", err);
+    }
+  };
+
+  return <AppShell><PageReveal className="page-content profile-content"><div className="profile-back-row"><Link href="/home" className="back-link"><ArrowLeft size={16} /> {t("backToOverview")}</Link><span className="profile-status"><span /> {t("profileSynced")}</span></div><Topbar title={t("profileTitle")} kicker={t("yourAccount")} /><div className="profile-grid"><section className="profile-card profile-overview"><div className="profile-cover"><div className="profile-cover-grid" /><div className="cover-sun" /><div className="cover-row cover-row-one" /><div className="cover-row cover-row-two" /><span className="cover-caption">Nashik · Maharashtra</span></div><div className="profile-avatar-wrap"><Avatar size="lg" /><button className="edit-avatar" aria-label="Edit profile photo"><Camera size={13} /></button></div><div className="profile-identity"><h2>{user.name || t("farmer")}</h2><p>{user.email || "Nashik, Maharashtra"}</p><span className="verified-label"><Check size={13} /> {t("accountVerified")}</span></div><div className="profile-details"><div><span>{t("memberSince")}</span><strong>September 2026</strong></div><div><span>{t("preferredLanguage")}</span><div className="profile-lang-wrap"><LanguageSwitcher /></div></div><div><span>{t("farmProfile")}</span><button className="profile-select">{t("grapeVineyard")} <ChevronDown size={14} /></button></div></div><button className="secondary-btn profile-edit-btn" onClick={handleExportData}><Download size={15} /> {t("downloadMyData")}</button><button className="secondary-btn profile-edit-btn" onClick={handleLogout} style={{ marginTop: '8px' }}><LogOut size={15} /> {t("signOut")}</button><button className="secondary-btn profile-edit-btn" onClick={handleDeleteAccount} style={{ marginTop: '8px', color: '#dc2626', borderColor: '#fca5a5' }}><X size={15} /> {t("deleteAccount")}</button></section><section className="profile-card settings-card"><div className="section-heading"><div><p className="eyebrow">{t("personalize")}</p><h2>{t("preferences")}</h2></div><Settings2 size={20} className="muted-icon" /></div><p className="settings-intro">{t("settingsIntro")}</p><div className="setting-row"><div className="setting-icon"><Bell size={17} /></div><div><strong>{t("helpfulReminders")}</strong><span>{t("helpfulRemindersDesc")}</span></div><Toggle on={reminders} onClick={() => { setReminders(!reminders); localStorage.setItem("reminders", String(!reminders)); }} /></div><div className="setting-row"><div className="setting-icon"><ShieldCheck size={17} /></div><div><strong>{t("expertReviewAlerts")}</strong><span>{t("expertReviewAlertsDesc")}</span></div><Toggle on={alerts} onClick={() => { setAlerts(!alerts); localStorage.setItem("alerts", String(!alerts)); }} /></div><div className="setting-row"><div className="setting-icon"><Bookmark size={17} /></div><div><strong>{t("savedGuidanceTitle")}</strong><span>{t("savedGuidanceDesc")}</span></div><Toggle on={saved} onClick={() => { setSaved(!saved); localStorage.setItem("saved", String(!saved)); }} /></div><div className="saved-guidance"><div className="saved-guidance-heading"><span><Bookmark size={15} /> {t("recentSaved")}</span><button className="text-btn" onClick={() => navigate("/home")}>{t("viewAll")} <ArrowUpRight size={14} /></button></div><p>“Scout 5–10 vines across the block rather than one plant.”</p><small>Powdery mildew · {LANG_DISPLAY[lang]}</small></div></section></div></PageReveal></AppShell>;
 }
 
 function Toggle({ on, onClick }: { on?: boolean; onClick?: () => void }) { return <button className={cn("toggle", on && "on")} onClick={onClick} aria-pressed={on}><span /></button>; }
