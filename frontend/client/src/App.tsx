@@ -385,8 +385,20 @@ function AppShell({ children }: { children: ReactNode }) {
   const [helpOpen, setHelpOpen] = useState(false);
   const [consentRequired, setConsentRequired] = useState(false);
   const [consentSaving, setConsentSaving] = useState(false);
+  const [isOffline, setIsOffline] = useState(() => (typeof navigator !== "undefined" ? !navigator.onLine : false));
   const user = getUserInfo();
   const { lang, t } = useContext(LanguageContext);
+
+  useEffect(() => {
+    const goOnline = () => setIsOffline(false);
+    const goOffline = () => setIsOffline(true);
+    window.addEventListener("online", goOnline);
+    window.addEventListener("offline", goOffline);
+    return () => {
+      window.removeEventListener("online", goOnline);
+      window.removeEventListener("offline", goOffline);
+    };
+  }, []);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -457,6 +469,11 @@ function AppShell({ children }: { children: ReactNode }) {
             <Avatar size="sm" />
           </div>
         </header>
+        {isOffline && (
+          <div role="status" style={{ background: '#fef3c7', color: '#92400e', padding: '8px 16px', fontSize: 13, fontWeight: 500, borderBottom: '1px solid #fde68a', textAlign: 'center' }}>
+            You appear to be offline. Reconnect to send new questions or sync photos.
+          </div>
+        )}
         {children}
       </main>
       <HelpCenterModal open={helpOpen} onClose={() => setHelpOpen(false)} />
@@ -564,6 +581,28 @@ function ConversationCard({ item, index = 0 }: { item: Conversation; index?: num
   return <Link href={`/home/chat/${item.id}`} className="conversation-card" style={{ animationDelay: `${index * 60}ms` }}><span className={cn("conversation-icon", item.kind)}><Icon size={17} /></span><span className="conversation-main"><strong>{item.title}</strong><span>{item.preview}</span><small>{item.time} <i /> {item.language}</small></span><span className="conversation-meta">{item.flagged ? <span className="flagged-badge"><span /> {t("flagged")}</span> : item.confidence != null ? <span className={cn("confidence-badge", item.confidence >= 80 ? "high" : "medium")}>{item.confidence}% <span>{t("confidenceBadge")}</span></span> : null}<ChevronRight size={17} /></span></Link>;
 }
 
+async function compressImage(file: File, maxDim = 1280, quality = 0.82): Promise<File> {
+  if (!file.type.startsWith("image/") || file.size < 250 * 1024) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+    const w = Math.max(1, Math.round(bitmap.width * scale));
+    const h = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
 function ChatPage({ id: routeId }: { id?: string }) {
   const [id, setId] = useState(routeId);
   useEffect(() => { setId(routeId); }, [routeId]);
@@ -654,15 +693,16 @@ function ChatPage({ id: routeId }: { id?: string }) {
       const formData = new FormData();
       formData.append("text", userText);
       formData.append("language", lang);
-      if (imageFile) {
-        formData.append("image", imageFile);
+      const pendingFile = imageFile;
+      setImageFile(null);
+      setAttachmentName(null);
+      if (pendingFile) {
+        const compressed = await compressImage(pendingFile);
+        formData.append("image", compressed);
       }
       if (!isNew && id) {
         formData.append("conversationId", id);
       }
-
-      setImageFile(null);
-      setAttachmentName(null);
 
       const response = await sendChatMessage(formData);
 

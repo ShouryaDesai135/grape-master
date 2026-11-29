@@ -264,10 +264,12 @@ export async function synthesizeResponse(userQuery, retrievedChunks, language, c
 
   let cnnString = '';
   if (cnnResult) {
-    if (cnnResult.notLeaf || cnnResult.subjectType === 'other') {
+    if (cnnResult.subjectType === 'low_quality') {
+      cnnString = `\nIMAGE QUALITY GATE: Uploaded photo was rejected (${cnnResult.prediction || 'too blurry or poorly lit'}). Politely ask the farmer to retake a well-lit, focused photo of the grape leaf.`;
+    } else if (cnnResult.notLeaf || cnnResult.subjectType === 'other') {
       cnnString = `\nIMAGEGATE: Uploaded photo is NOT a grape leaf, fruit, pest, or soil (detected: ${cnnResult.subjectLabel || 'unrelated object'}). Politely ask the farmer to upload a clear crop photo.`;
     } else if (['grape_berries', 'insect_pest', 'soil'].includes(cnnResult.subjectType)) {
-      cnnString = `\nIMAGE SUBJECT TRIAGE: Photo shows **${cnnResult.subjectLabel}** (auto-diagnosis skipped for safety; queued for expert review). Provide provisional guidance ONLY from the farmer's text & retrieved context, and end with 2-3 diagnostic follow-up questions about symptoms, crop stage, and spread.`;
+      cnnString = `\nIMAGE SUBJECT TRIAGE: Photo shows **${cnnResult.subjectLabel}** (auto-diagnosis skipped for safety; queued for expert review). Label the guidance clearly as "possible, not a confirmed diagnosis", provide provisional guidance ONLY from the farmer's text & retrieved context, and end with 2-3 diagnostic follow-up questions about symptoms, crop stage, and spread.`;
     } else {
       const alt = (cnnResult.alternatives || [])
         .slice(0, 2)

@@ -22,6 +22,11 @@ import { synthesizeResponse, rewriteFollowUp } from './llmSynthesizer.js';
 import { normalizeText, scrubPii, correctGrammarAndSpelling, expandQuery, detectLanguage, classifyIntent, tokenize } from './nlp.js';
 
 const CONFIDENCE_THRESHOLD = parseFloat(process.env.CONFIDENCE_THRESHOLD || '0.75');
+const WEIGHT_CNN = parseFloat(process.env.WEIGHT_CNN || '0.45');
+const WEIGHT_RAG = parseFloat(process.env.WEIGHT_RAG || '0.35');
+const WEIGHT_KEYWORD = parseFloat(process.env.WEIGHT_KEYWORD || '0.20');
+const WEIGHT_TEXT_RAG = parseFloat(process.env.WEIGHT_TEXT_RAG || '0.80');
+const WEIGHT_TEXT_KEYWORD = parseFloat(process.env.WEIGHT_TEXT_KEYWORD || '0.20');
 const DOSE_INTENTS = new Set(['treatment', 'fertilizer', 'growth_regulator', 'pest']);
 
 /**
@@ -102,9 +107,9 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
   const keywordMatchScore = features.coverage;
   const imageConfidence = cnnResult && cnnResult.confidence != null ? cnnResult.confidence : null;
 
-  let finalConfidence = ragConfidence;
-  if (imageConfidence != null) {
-    finalConfidence = (0.45 * imageConfidence) + (0.35 * ragConfidence) + (0.20 * keywordMatchScore);
+  let finalConfidence = (WEIGHT_TEXT_RAG * ragConfidence) + (WEIGHT_TEXT_KEYWORD * keywordMatchScore);
+  if (imageConfidence != null && !cnnResult?.notLeaf) {
+    finalConfidence = (WEIGHT_CNN * imageConfidence) + (WEIGHT_RAG * ragConfidence) + (WEIGHT_KEYWORD * keywordMatchScore);
   }
   finalConfidence = Math.min(Math.max(finalConfidence, 0), 0.99);
 
