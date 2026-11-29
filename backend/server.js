@@ -41,6 +41,7 @@ import {
   revokeReview,
   deleteQAByReviewQueueId,
   exportRetrainingDataset,
+  getAllFarmers,
 } from './database.js';
 import { verifyFirebaseToken, adminLogin } from './services/authService.js';
 import { authenticateFarmer, authenticateAdmin, authenticateAny } from './middleware/authMiddleware.js';
@@ -426,6 +427,11 @@ app.post('/api/feedback', authenticateFarmer, (req, res) => {
 
 app.get('/api/admin/metrics', authenticateAdmin(), (_req, res) => {
   res.json({ success: true, metrics: getAdminMetrics() });
+});
+
+app.get('/api/admin/farmers', authenticateAdmin(), (req, res) => {
+  const limit = Math.min(parseInt(req.query.limit) || 200, 500);
+  res.json({ success: true, farmers: getAllFarmers(limit) });
 });
 
 app.get('/api/admin/review-queue', authenticateAdmin(), (_req, res) => {

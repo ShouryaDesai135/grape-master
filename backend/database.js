@@ -830,3 +830,27 @@ export function exportRetrainingDataset() {
 export function getFarmerCount() {
   return getDb().prepare('SELECT COUNT(*) as count FROM farmers').get().count;
 }
+
+export function getAllFarmers(limit = 200) {
+  return getDb().prepare(`
+    SELECT
+      f.id,
+      f.name,
+      f.email,
+      f.preferred_language,
+      f.region,
+      f.variety,
+      f.pruning_type,
+      f.consent_given,
+      f.created_at,
+      COUNT(DISTINCT c.id) AS conversation_count,
+      COUNT(DISTINCT m.id) AS message_count,
+      MAX(c.created_at) AS last_active
+    FROM farmers f
+    LEFT JOIN conversations c ON c.farmer_id = f.id
+    LEFT JOIN messages m ON m.conversation_id = c.id AND m.sender = 'farmer'
+    GROUP BY f.id
+    ORDER BY last_active DESC NULLS LAST, f.created_at DESC
+    LIMIT ?
+  `).all(limit);
+}
