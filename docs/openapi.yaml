@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: Grape Master API
+  version: 2.0.0
+  description: Multilingual AI agricultural advisory gateway for Maharashtra grape farmers.
+servers:
+  - url: http://localhost:5000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /health:
+    get:
+      summary: Liveness probe
+      responses:
+        '200': { description: Service is alive }
+  /ready:
+    get:
+      summary: Readiness probe (embeddings, vector cache, vision, LLM status)
+      responses:
+        '200': { description: Ready }
+        '503': { description: Warming up }
+  /metrics:
+    get:
+      summary: Prometheus text exposition metrics
+      responses:
+        '200': { description: Prometheus metrics }
+  /api/auth/firebase-verify:
+    post:
+      summary: Exchange Firebase ID token for Grape Master farmer JWT
+      responses:
+        '200': { description: Authenticated farmer session }
+  /api/auth/me:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Get current user profile and consent status
+      responses:
+        '200': { description: Current user info }
+  /api/auth/preferences:
+    patch:
+      security: [{ bearerAuth: [] }]
+      summary: Update language, vineyard profile, or consentGiven
+      responses:
+        '200': { description: Preferences updated }
+  /api/auth/export:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: GDPR data portability export (JSON)
+      responses:
+        '200': { description: Exported farmer data }
+  /api/auth/account:
+    delete:
+      security: [{ bearerAuth: [] }]
+      summary: Right-to-erasure account & image deletion
+      responses:
+        '200': { description: Account deleted }
+  /api/chat:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Submit text and/or crop photo for advisory (requires consent_given=1)
+      responses:
+        '200': { description: Advisory response }
+        '403': { description: CONSENT_REQUIRED }
+  /api/images/{messageId}:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Fetch private EXIF-stripped JPEG for an authorized farmer or admin
+      parameters:
+        - in: path
+          name: messageId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: EXIF-stripped JPEG }
+        '403': { description: Forbidden }
+        '404': { description: Not found }
+  /api/admin/login:
+    post:
+      summary: Admin / Agronomist sign in
+      responses:
+        '200': { description: Admin JWT }
+  /api/admin/metrics:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Live SQLite KPIs, daily volume, top intents, and regional analytics
+      responses:
+        '200': { description: Dashboard metrics }
+  /api/admin/farmers:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Farmer registry with conversation and message counts
+      responses:
+        '200': { description: Farmer list }
+  /api/admin/review-queue:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Pending low-confidence and downvoted items
+      responses:
+        '200': { description: Pending review items }
+  /api/admin/review:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Approve or reject a flagged response and index expert correction
+      responses:
+        '200': { description: Review recorded }
+  /api/admin/review/{id}/revoke:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Revoke an approved review and remove its vector embedding
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Review revoked }
+  /api/admin/audit-logs:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Admin & privacy audit log trail
+      responses:
+        '200': { description: Audit log entries }
+  /api/admin/export:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Export reviewed dataset as CSV for retraining
+      responses:
+        '200': { description: CSV export }
+  /api/admin/retrain:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Trigger continuous learning sync & retraining staging
+      responses:
+        '200': { description: Retraining summary }
