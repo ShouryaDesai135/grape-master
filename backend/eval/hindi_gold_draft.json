@@ -1,0 +1,212 @@
+[
+  {
+    "question": "अंग्रज्या बागेत डाऊनी मिल्ड्यू (केवडा) रोगाचा प्रादुर्भाव रोखण्यासाठी फवारणीचे योग्य वेळापत्रक काय असावे?",
+    "category": "disease",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्षाच्या मण्यांवर येणाऱ्या भुरी रोगाच्या (पावडरी मिल्ड्यू) नियंत्रणासाठी कोणते बुरशीनाशक प्रभावी ठरते?",
+    "category": "disease",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "घडांमध्ये कुज (बंच रॉट) ची समस्या वाढली आहे, यावर तात्काळ काय उपाययोजना करावी?",
+    "category": "disease",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "बागेत खोड कीडा आणि खोडावर येणारा मूक बुरशीचा प्रादुर्भाव कसा ओळखायचा आणि त्यावर काय उपाय करावा?",
+    "category": "disease",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "सततच्या पावसामुळे द्राक्ष बागेत अँथ्रॅक्नोज (करपा) रोग पसरत आहे, तो कसा आटोक्यात आणावा?",
+    "category": "disease",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्ष बागेत सध्या थ्रिप्स (किड) चा प्रादुर्भाव वाढला आहे, नियंत्रणासाठी कोणती फवारणी घ्यावी?",
+    "category": "pest",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "मण्यांची वाढ होत असताना डाऊनी मिलड्यू (केवडा) रोगापासून बचावासाठी कोणती काळजी घ्यावी?",
+    "category": "pest",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "छाटणीनंतर द्राक्षाच्या सालीवर खोडकिडीचा प्रादूर्भाव दिसतोय, यावर प्रभावी उपाय काय?",
+    "category": "pest",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "फळ धारणा (बेरी सेटिंग) झाल्यावर मिलिबगचा प्रादुर्भाव रोखण्यासाठी फवारणीत कोणते कीटकनाशक वापरावे?",
+    "category": "pest",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "सततच्या पावसामुळे द्राक्षाच्या मण्यांवर बुरशीजन्य रोगाचा प्रादुर्भाव होत आहे, काय उपाययोजना करावी?",
+    "category": "pest",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "अंग्रबागेत मण्यांचा आकार वाढवण्यासाठी आणि साईटसाईजसाठी कोणती खताची मात्रा द्यावी?",
+    "category": "fertilizer",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्ष बागेत फुलोऱ्याच्या काळात खतांची कोणती आळवणी करावी जेणेकरून मनुक्यांची संख्या चांगली मिळेल?",
+    "category": "fertilizer",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "रासायनिक खतांचे भाव वाढल्यामुळे, द्राक्ष पिकासाठी ड्रीपमधून कोणती स्वस्त आणि प्रभावी खते वापरता येतील?",
+    "category": "fertilizer",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्ष बागेत खतांच्या अतिवापरामुळे पाने पिवळी पडत आहेत, तर आता अन्नद्रव्यांची कमतरता भरून काढण्यासाठी काय करावे?",
+    "category": "fertilizer",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "पावसाळ्यात द्राक्ष बागेत खतांचा अपव्यय टाळण्यासाठी आणि मुळांना खत लागावे म्हणून खत व्यवस्थापन कसे करावे?",
+    "category": "fertilizer",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्ष बागेत फुलोरा असताना (bloom stage) पाणी किती आणि कसे द्यावे?",
+    "category": "irrigation",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "दाऊट (drought) किंवा उन्हाळ्यात द्राक्षाच्या वेलींना ड्रिपद्वारे सिंचन कसे नियोजन करावे?",
+    "category": "irrigation",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्ष फळ काढणीनंतर (post-harvest) बागेला पाणी देणे पूर्णपणे बंद करावे का?",
+    "category": "irrigation",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "मातीचा ओलावा टिकवून ठेवण्यासाठी मल्चिंग आणि सिंचनाचे योग्य प्रमाण काय आहे?",
+    "category": "irrigation",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "बोरवेलचे पाणी खारट (saline water) असेल तर द्राक्ष बागेत सिंचनाचे व्यवस्थापन कसे करावे?",
+    "category": "irrigation",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "अक्टूबर छटनी (कंट्रोल प्रूनिंग) करने का सही समय कब माना जाता है और मौसम का इस पर क्या असर पड़ता है?",
+    "category": "pruning",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "दाभ्र छाटणी (फर्स्ट प्रूनिंग) के बाद मणके (बेरीज) की एकसमान बढ़वार के लिए कौन से खाद और पानी का नियोजन करना चाहिए?",
+    "category": "pruning",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "इस साल बेमौसम बारिश की आशंका को देखते हुए अंगूर की कटाई से पहले फफूंदनाशक का कौन सा फवारणी लेना सुरक्षित रहेगा?",
+    "category": "pruning",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "घड़ की लंबी और अच्छी क्वालिटी पाने के लिए छटनी के कितने दिन बाद जिब्रेलिक एसिड (GA3) का छिड़काव करना चाहिए?",
+    "category": "pruning",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "सिंगल प्रूनिंग और डबल प्रूनिंग पद्धति में से महाराष्ट्र की जलवायु के लिए कौन सी पद्धति ज्यादा फायदेमंद है?",
+    "category": "pruning",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "अंग्रेल में मनवार (manvar) रोकने के लिए कौन सा ग्रोथ रेगुलेटर इस्तेमाल करना चाहिए और उसकी सही मात्रा क्या है?",
+    "category": "growth_regulator",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्ष बागेत फुगवणीसाठी (berry development) जिब्रेलिक एसिड (GA3) फवारणीची योग्य वेळ आणि डोस कोणता?",
+    "category": "growth_regulator",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "घडांची लांबी वाढवण्यासाठी आणि मण्यांची साईज चांगली करण्यासाठी जिब्रेलिक ॲसिडचा वापर कधी करावा?",
+    "category": "growth_regulator",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्षाच्या झाडाची vegetative growth जास्त होत असेल, तर ती थांबवण्यासाठी कोणते ग्रोथ रेग्युलेटर फवारावे?",
+    "category": "growth_regulator",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "मनुक्यांच्या उत्पदानासाठी द्राक्षाच्या मण्यांची साइज एकसारखी फुगवण्यासाठी कोणत्या संजीपकाचा (growth regulator) वापर करावा?",
+    "category": "growth_regulator",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "अहो, यावर्षी द्राक्ष बागेत छाटणीची योग्य वेळ कोणती राहील, कारण वातावरणात सतत बदल होत आहेत?",
+    "category": "general",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "द्राक्ष बागेत पांढऱ्या मुळांची वाढ चांगल्या प्रकारे व्हावी म्हणून सध्या कोणते खत वापरणे फायदेशीर ठरेल?",
+    "category": "general",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "सध्याच्या दमट हवामानात द्राक्षाच्या मण्यांवर डाग पडू नयेत म्हणून काय उपाययोजना करावी?",
+    "category": "general",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "डिसेंबर-जानेवारीच्या कडाक्याच्या थंडीपासून द्राक्ष मण्यांचे आणि घडांचे संरक्षण कसे करावे?",
+    "category": "general",
+    "language": "hi",
+    "verified": false
+  },
+  {
+    "question": "बागेत मण्यांची साइज आणि गोडवा (Brix) वाढवण्यासाठी विना-रासायनिक कोणते नियोजन करता येईल?",
+    "category": "general",
+    "language": "hi",
+    "verified": false
+  }
+]

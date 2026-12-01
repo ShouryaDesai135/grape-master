@@ -1,0 +1,109 @@
+{
+  "timestamp": "2026-12-01T09:34:36.840Z",
+  "cleanStats": {
+    "before": 893,
+    "after": 857,
+    "droppedEmpty": 0,
+    "droppedTopicMismatch": 36,
+    "sourceTagsStripped": 0
+  },
+  "hindiTranslation": {
+    "totalTranslated": 319,
+    "autoCheckPassed": 288,
+    "autoCheckFailed": 31,
+    "allMarkedVerifiedFalse": true
+  },
+  "goldCounts": {
+    "en": 27,
+    "mr": 91,
+    "hi": 35
+  },
+  "baseline": {
+    "en": {
+      "recallAt3": {
+        "mean": 0.5926,
+        "ciLow": 0.4074,
+        "ciHigh": 0.7778,
+        "n": 27
+      },
+      "mrr": {
+        "mean": 0.4506,
+        "ciLow": 0.284,
+        "ciHigh": 0.6173,
+        "n": 27
+      }
+    },
+    "mr": {
+      "recallAt3": {
+        "mean": 0.5934,
+        "ciLow": 0.4945,
+        "ciHigh": 0.6923,
+        "n": 91
+      },
+      "mrr": {
+        "mean": 0.4835,
+        "ciLow": 0.3919,
+        "ciHigh": 0.5751,
+        "n": 91
+      }
+    },
+    "hi": {
+      "recallAt3": {
+        "mean": 0.5714,
+        "ciLow": 0.4286,
+        "ciHigh": 0.7429,
+        "n": 35
+      },
+      "mrr": {
+        "mean": 0.4905,
+        "ciLow": 0.3476,
+        "ciHigh": 0.6476,
+        "n": 35
+      }
+    }
+  },
+  "postExpansion": {
+    "en": {
+      "recallAt3": {
+        "mean": 0.5185,
+        "ciLow": 0.3333,
+        "ciHigh": 0.7037,
+        "n": 27
+      },
+      "mrr": {
+        "mean": 0.4259,
+        "ciLow": 0.2469,
+        "ciHigh": 0.5926,
+        "n": 27
+      }
+    },
+    "mr": {
+      "recallAt3": {
+        "mean": 0.5934,
+        "ciLow": 0.4945,
+        "ciHigh": 0.6923,
+        "n": 91
+      },
+      "mrr": {
+        "mean": 0.4927,
+        "ciLow": 0.4011,
+        "ciHigh": 0.5861,
+        "n": 91
+      }
+    },
+    "hi": {
+      "recallAt3": {
+        "mean": 0.5429,
+        "ciLow": 0.3714,
+        "ciHigh": 0.7143,
+        "n": 35
+      },
+      "mrr": {
+        "mean": 0.4762,
+        "ciLow": 0.3286,
+        "ciHigh": 0.6333,
+        "n": 35
+      }
+    }
+  }
+}
