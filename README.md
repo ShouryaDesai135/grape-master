@@ -322,6 +322,17 @@ Measured on `backend/data/farmer_qa_cleaned.json` (150 Q&A pairs) via `node back
 | Embedding Chunks | 1,425 |
 | Embedding Dimensions | 384 |
 
+### Reproducible Evaluation Suite (Phases 0–4)
+
+All numbers below are auto-generated from raw experiment outputs in `results/*.json`:
+
+- **Group-Aware Splits ([docs/evaluation_protocol.md](docs/evaluation_protocol.md)):** 1,275 Q&A pairs clustered at cosine > 0.95 into 1,266 clusters (`eval_kb`: 893, `dev`: 191, `test`: 191, `gold_heldout`: 118).
+- **KB Cleaning & Hindi Expansion ([docs/data_and_hindi.md](docs/data_and_hindi.md)):** 893 → 857 cleaned `eval_kb` rows (36 topic mismatches dropped); 319 machine-translated Hindi Q&A pairs (`288` passed number/unit/chemical fidelity checks, `verified: false`) + 35 independent Hindi gold questions.
+- **Intent Classification Gate ([docs/intent_eval.md](docs/intent_eval.md)):** Keyword classifier (`0.2866` macro-F1 on `test`) outperformed raw embedding centroids (`0.1667`), so keyword-first routing is enforced in production.
+- **Confidence Calibration ([docs/calibration.md](docs/calibration.md)):** Refitting logistic coefficients on `dev` improved `test` Brier score (`0.2423 → 0.2342`) and ECE (`0.1363 → 0.1333`).
+- **Worker-Pool Concurrency ([docs/performance.md](docs/performance.md)):** Offloading TF.js CNN inference to a 2-worker `worker_threads` pool reduced `conc=20` image p95 latency from `163.10s` to `65.46s` (`2.49×` faster) while keeping text RAG p95 at `247.76 ms`.
+- **Governance & API Docs:** [docs/MODEL_CARD.md](docs/MODEL_CARD.md) · [docs/openapi.yaml](docs/openapi.yaml)
+
 ---
 
 ## Test Commands
