@@ -641,6 +641,12 @@ async function buildCentroids() {
  */
 export async function classifyIntent(text = '', queryVector = null) {
   const keywordIntent = classifyIntentByKeywords(text);
+  // Phase 2 Gate: keyword classifier outperformed raw embedding centroids on macro-F1
+  // (0.2866 vs 0.1667 on test split). Use keyword match first; use embedding only when
+  // keyword returns 'general_query' or USE_EMBEDDING_INTENT=true is explicitly enabled.
+  if (process.env.USE_EMBEDDING_INTENT !== 'true' && keywordIntent !== 'general_query') {
+    return { intent: keywordIntent, confidence: 0.75, method: 'keyword' };
+  }
   try {
     if (!centroids) {
       if (!centroidPromise) centroidPromise = buildCentroids().then((c) => { centroids = c; centroidPromise = null; return c; });

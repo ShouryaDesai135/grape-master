@@ -1,0 +1,488 @@
+{
+  "timestamp": "2026-12-01T12:03:40.671Z",
+  "classes": [
+    "disease",
+    "pest",
+    "fertilizer",
+    "irrigation",
+    "pruning",
+    "growth_regulator",
+    "general"
+  ],
+  "centroidSampleCounts": {
+    "disease": 25,
+    "pest": 25,
+    "fertilizer": 25,
+    "irrigation": 25,
+    "pruning": 25,
+    "growth_regulator": 25,
+    "general": 25
+  },
+  "testSplit": {
+    "name": "phase0_test",
+    "keyword": {
+      "n": 191,
+      "accuracy": 0.2932,
+      "macroF1": 0.2866,
+      "perClass": {
+        "disease": {
+          "support": 30,
+          "precision": 0.2857,
+          "recall": 0.4667,
+          "f1": 0.3544
+        },
+        "pest": {
+          "support": 11,
+          "precision": 0.75,
+          "recall": 0.2727,
+          "f1": 0.4
+        },
+        "fertilizer": {
+          "support": 31,
+          "precision": 0.5,
+          "recall": 0.129,
+          "f1": 0.2051
+        },
+        "irrigation": {
+          "support": 50,
+          "precision": 0.7143,
+          "recall": 0.1,
+          "f1": 0.1754
+        },
+        "pruning": {
+          "support": 10,
+          "precision": 0.4,
+          "recall": 0.4,
+          "f1": 0.4
+        },
+        "growth_regulator": {
+          "support": 28,
+          "precision": 1,
+          "recall": 0.0714,
+          "f1": 0.1333
+        },
+        "general": {
+          "support": 31,
+          "precision": 0.2162,
+          "recall": 0.7742,
+          "f1": 0.338
+        }
+      },
+      "confusionMatrix": [
+        [
+          14,
+          0,
+          2,
+          0,
+          1,
+          0,
+          13
+        ],
+        [
+          2,
+          3,
+          0,
+          0,
+          1,
+          0,
+          5
+        ],
+        [
+          10,
+          0,
+          4,
+          0,
+          2,
+          0,
+          15
+        ],
+        [
+          11,
+          1,
+          0,
+          5,
+          2,
+          0,
+          31
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          6
+        ],
+        [
+          6,
+          0,
+          1,
+          2,
+          0,
+          2,
+          17
+        ],
+        [
+          6,
+          0,
+          1,
+          0,
+          0,
+          0,
+          24
+        ]
+      ]
+    },
+    "embedding": {
+      "n": 191,
+      "accuracy": 0.178,
+      "macroF1": 0.1667,
+      "perClass": {
+        "disease": {
+          "support": 30,
+          "precision": 0.2222,
+          "recall": 0.0667,
+          "f1": 0.1026
+        },
+        "pest": {
+          "support": 11,
+          "precision": 0.1379,
+          "recall": 0.3636,
+          "f1": 0.2
+        },
+        "fertilizer": {
+          "support": 31,
+          "precision": 0.1489,
+          "recall": 0.2258,
+          "f1": 0.1795
+        },
+        "irrigation": {
+          "support": 50,
+          "precision": 0.48,
+          "recall": 0.24,
+          "f1": 0.32
+        },
+        "pruning": {
+          "support": 10,
+          "precision": 0.0968,
+          "recall": 0.3,
+          "f1": 0.1463
+        },
+        "growth_regulator": {
+          "support": 28,
+          "precision": 0.1852,
+          "recall": 0.1786,
+          "f1": 0.1818
+        },
+        "general": {
+          "support": 31,
+          "precision": 0.0435,
+          "recall": 0.0323,
+          "f1": 0.037
+        }
+      },
+      "confusionMatrix": [
+        [
+          2,
+          6,
+          10,
+          2,
+          5,
+          0,
+          5
+        ],
+        [
+          0,
+          4,
+          3,
+          1,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          3,
+          7,
+          3,
+          5,
+          6,
+          6
+        ],
+        [
+          2,
+          8,
+          8,
+          12,
+          6,
+          8,
+          6
+        ],
+        [
+          1,
+          2,
+          1,
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          11,
+          3,
+          3,
+          5,
+          4
+        ],
+        [
+          3,
+          4,
+          7,
+          3,
+          8,
+          5,
+          1
+        ]
+      ]
+    }
+  },
+  "goldHeldout": {
+    "name": "gold_heldout",
+    "keyword": {
+      "n": 118,
+      "accuracy": 0.322,
+      "macroF1": 0.2752,
+      "perClass": {
+        "disease": {
+          "support": 28,
+          "precision": 0.4419,
+          "recall": 0.6786,
+          "f1": 0.5352
+        },
+        "pest": {
+          "support": 6,
+          "precision": 0.5,
+          "recall": 0.1667,
+          "f1": 0.25
+        },
+        "fertilizer": {
+          "support": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "irrigation": {
+          "support": 34,
+          "precision": 0.25,
+          "recall": 0.0294,
+          "f1": 0.0526
+        },
+        "pruning": {
+          "support": 4,
+          "precision": 0.6667,
+          "recall": 0.5,
+          "f1": 0.5714
+        },
+        "growth_regulator": {
+          "support": 18,
+          "precision": 1,
+          "recall": 0.1111,
+          "f1": 0.2
+        },
+        "general": {
+          "support": 18,
+          "precision": 0.2031,
+          "recall": 0.7222,
+          "f1": 0.3171
+        }
+      },
+      "confusionMatrix": [
+        [
+          19,
+          0,
+          0,
+          0,
+          1,
+          0,
+          8
+        ],
+        [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ],
+        [
+          9,
+          0,
+          0,
+          1,
+          0,
+          0,
+          24
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          5,
+          1,
+          0,
+          3,
+          0,
+          2,
+          7
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13
+        ]
+      ]
+    },
+    "embedding": {
+      "n": 118,
+      "accuracy": 0.1864,
+      "macroF1": 0.1639,
+      "perClass": {
+        "disease": {
+          "support": 28,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "pest": {
+          "support": 6,
+          "precision": 0.0833,
+          "recall": 0.1667,
+          "f1": 0.1111
+        },
+        "fertilizer": {
+          "support": 10,
+          "precision": 0.0909,
+          "recall": 0.2,
+          "f1": 0.125
+        },
+        "irrigation": {
+          "support": 34,
+          "precision": 0.4348,
+          "recall": 0.2941,
+          "f1": 0.3509
+        },
+        "pruning": {
+          "support": 4,
+          "precision": 0.0476,
+          "recall": 0.25,
+          "f1": 0.08
+        },
+        "growth_regulator": {
+          "support": 18,
+          "precision": 0.2222,
+          "recall": 0.2222,
+          "f1": 0.2222
+        },
+        "general": {
+          "support": 18,
+          "precision": 0.3077,
+          "recall": 0.2222,
+          "f1": 0.2581
+        }
+      },
+      "confusionMatrix": [
+        [
+          0,
+          4,
+          5,
+          4,
+          6,
+          4,
+          5
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          3,
+          1,
+          3,
+          0
+        ],
+        [
+          4,
+          4,
+          4,
+          10,
+          5,
+          4,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          6,
+          2,
+          2,
+          4,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1,
+          5,
+          3,
+          4
+        ]
+      ]
+    }
+  },
+  "gate": {
+    "macroF1DeltaOnTest": -0.1199,
+    "adoptEmbedding": false,
+    "decision": "KEEP keyword fallback (embedding did not beat keyword macro-F1 by > 0.02)"
+  }
+}

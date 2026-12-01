@@ -1,0 +1,352 @@
+[
+  {
+    "index": 0,
+    "question": "द्राक्ष बागेत कल्टर वापरावे का?",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 1,
+    "question": "काही झाडावरती पाणेअसे दिसत आहेत",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 2,
+    "question": "गोड साठी काय करावे लागेल वजन जास्त भरण्यासाठी",
+    "language": "mr",
+    "labeledCategory": "fertilizer",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 3,
+    "question": "अनुष्का प्लॉट 39 दिवस काळोखी नाही काय उपाय करावा?",
+    "language": "mr",
+    "labeledCategory": "fertilizer",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 4,
+    "question": "पाऊस पडला आहे काय फवारणी करावी",
+    "language": "mr",
+    "labeledCategory": "disease",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 5,
+    "question": "13.00.45 + मॅग्नेशियम सल्फेट सोडू का....पाऊस चालू आहे 4 -5 दिवस झालं.... फॉस्परिक ऍसिड आणि 0050 सोडून चार दिवस झाले आहेत",
+    "language": "mr",
+    "labeledCategory": "disease",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 6,
+    "question": "काडी साईझ कमी आहे. कसे वाढावावे मार्गदर्शन करावे",
+    "language": "mr",
+    "labeledCategory": "growth_regulator",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 7,
+    "question": "काडी जाड झाली पाहिजे काय उपाययोजना केल्या पाहिजे झाडाची काडी बारीक आहे",
+    "language": "mr",
+    "labeledCategory": "fertilizer",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 8,
+    "question": "खरड छाटणी करून 128 दिवस झाले आहेत. पावसामुळे शेंड्यावरती सतत फुटी येत आहेत. फुटी काढाव्यात किंवा फुटी काढू नयेत. काय करावे ते सांगा.",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "pruning"
+  },
+  {
+    "index": 9,
+    "question": "छाटणी कशी करावी आणि छाटणी जाल्या नंतर कोणती फवारणी करावी",
+    "language": "mr",
+    "labeledCategory": "pruning",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 10,
+    "question": "chi calsium ani chi magnesium madhe algamitz ghatle tar chalel ka",
+    "language": "en",
+    "labeledCategory": "growth_regulator",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 11,
+    "question": "बागेत कल्टर या केमिकल चा वापर करणे योग का आयोग असेल तर त्याचे प्रमाण किती व किती स्प्रे घावेत",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 12,
+    "question": "काय फवारावे लागेल साहेब",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 13,
+    "question": "पानांवर पीवळे डाग आहे",
+    "language": "mr",
+    "labeledCategory": "fertilizer",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 14,
+    "question": "रात्री खूप पाऊस पडलेला आहे",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 15,
+    "question": "sir plot bud break is uneven and late what to do",
+    "language": "en",
+    "labeledCategory": "general",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 16,
+    "question": "सर 19एप्रिल ला बागेची खरड छाटणी घेतली आहे बाग डोळे कापसले आहेत तरी खोडे। curacron ने धुवावी का",
+    "language": "mr",
+    "labeledCategory": "pruning",
+    "keywordIntent": "pruning"
+  },
+  {
+    "index": 17,
+    "question": "कीटकनाशक कोणते घेऊ",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 18,
+    "question": "मिलिबगचे डांग धुण्यासाठी औषध उपाय सांगा",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 19,
+    "question": "पानाच्या वाट्या झाल्या आहेत पानाला काळोखी कमी आहे बाग मागे पुढे फुटली आहे कमी फुटले आहे",
+    "language": "mr",
+    "labeledCategory": "pest",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 20,
+    "question": "1) माझं बाग आता 90 दिवस झाले आहेत तर मी 6 ba आणि uracil चे फवारणी घेऊ का ? 2) बागेत एका बाजूला शेंडा वाढ चांगली आहे तर दुसऱ्या बाजूला शेंडा वाढ काहीच नाही . काय करावे ?",
+    "language": "mr",
+    "labeledCategory": "fertilizer",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 21,
+    "question": "plot made size dist nhi y ajun pani utrl nhi y 100 divs houn gele tri",
+    "language": "en",
+    "labeledCategory": "general",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 22,
+    "question": "सर काल 19 जून ला जे आपण एप्लीकेशन सांगितले आहे त्यामध्ये युरॅसिल 30 ग्रॅम अधिक सीपीपीयू दीडशे एम एल अधिक इत्रेल 60 मिली 200 लिटर पाण्यासाठी दिले आहे ते सर्व एकत्र घ्यायचे आहे का याबाबत सांगावे",
+    "language": "mr",
+    "labeledCategory": "growth_regulator",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 23,
+    "question": "सकाळच्या देवारात चालणाऱ्या औषधांची लिस्ट टाका. आंतरप्रवाही औषध दी पावडर व स्पर्शजन्य औषध पावडर लिस्ट टाका. तसेच कीटकनाशकांचे लिस्ट टाका. पाने ओली असताना चालणार कीटकनाशक.",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 24,
+    "question": "फुगवण कमी वाटत आहे",
+    "language": "mr",
+    "labeledCategory": "growth_regulator",
+    "keywordIntent": "growth_regulator"
+  },
+  {
+    "index": 25,
+    "question": "3 दिवस झाले रोज पाऊस आहे रात्री, दिवसभर कडक उन असते, schedule change करावे की आहे हे राहुद्या?",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 26,
+    "question": "plot madhi pani utrtana adchan yet ahe ani burnig zali 10 . /.",
+    "language": "en",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 27,
+    "question": "सेटिंग स्प्रे घेऊन पाच दिवस झाले गळ होत आहे, यापेक्षा अधिक गळ होईल काय ?अनुष्का व्हरायटी आहे",
+    "language": "mr",
+    "labeledCategory": "growth_regulator",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 28,
+    "question": "15 वां दिवस फुटी एक सारखी येण्यासाठी उपाय योजना काय",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 29,
+    "question": "सर शेंडा स्टॉपींग चालू आहे तर आज शेंडा 14 15 16 ह्या पानावर आहे तर पावसामुळे शेंडा टॉपिंग करता आला नाही त्यामुळे एवढी वाढ झालेली आहे तर आज सात आठ पानावर शेंडा स्टॉपिंग चालू आहे तर शेंडा वाढल्यामुळे काय अडचण येऊ शकेल का कारण शेंडा मारताना आठ नऊ पाने निघत आहेत एवढा शेंडा वाढलेला आहे सलग सहा दिवस पाऊस चालू होता",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 30,
+    "question": "leaves wr spot kshache aahet",
+    "language": "en",
+    "labeledCategory": "disease",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 31,
+    "question": "s s n पॉट थीप्स दिसतोय काय प्रे घेतला पाहिजे",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 32,
+    "question": "बर्निग येत आहे काय करावे",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 33,
+    "question": "शेड्यूल मध्ये दिलेली प्रॉडक्ट कुठे available आहे निफाड भागात",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 34,
+    "question": "fule sutanyasathi avashadha sanga",
+    "language": "en",
+    "labeledCategory": "growth_regulator",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 35,
+    "question": "करपा जास्त वाढत आहे काय करावे बोर्डो मारायला अजून 2 रा स्टॉप 5 पानावर आहे त्यामुळे बॉर्डो घेता येत नाही आता तर काय करावे",
+    "language": "mr",
+    "labeledCategory": "disease",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 36,
+    "question": ". पॉटेशियम शूनाईट ऐवजी सल्फर मध्ये कोणते खत मिसळून फवारणी करावी",
+    "language": "mr",
+    "labeledCategory": "disease",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 37,
+    "question": "11 तारखेला छाटणी झाली आहे शुडुल चालू करा",
+    "language": "mr",
+    "labeledCategory": "pruning",
+    "keywordIntent": "pruning"
+  },
+  {
+    "index": 38,
+    "question": "विश्रांती काळातील कामे टाका",
+    "language": "mr",
+    "labeledCategory": "disease",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 39,
+    "question": "sir plotla 94 divas zale aahet pan det parixn madhe phosphorus level Kami dakvat aahe",
+    "language": "en",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 40,
+    "question": "छाटणी 15 ते 20 सप्टेंबर ल घेणार आहे इथारेल कित दिवास आधी मारावे किती प्रमाणात मारावे पानाची अवस्था ठीक आहे",
+    "language": "mr",
+    "labeledCategory": "pruning",
+    "keywordIntent": "pruning"
+  },
+  {
+    "index": 41,
+    "question": "आहा काय प्रकार आहे",
+    "language": "mr",
+    "labeledCategory": "pruning",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 42,
+    "question": "paus chalu ahe konti favarini ghevi",
+    "language": "en",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 43,
+    "question": "मोहाची कोजळी दिसते आहे",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 44,
+    "question": "आज 17 वा दिवस आहे, ब्लु काॅपर आणि अल्फामेथ्रीन चा स्प्रे घेतला आहे,रात्री पाऊस आला तर उद्या कोणता स्प्रे घ्यावा?",
+    "language": "mr",
+    "labeledCategory": "disease",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 45,
+    "question": "नमस्कार सर कोवळ्या पानावरती डावण्या दिसत आहे",
+    "language": "mr",
+    "labeledCategory": "disease",
+    "keywordIntent": "general"
+  },
+  {
+    "index": 46,
+    "question": "आज सबकेन मारून बघलफुटी काढून झाल्या आहेत सायंकाळी सहा वाजता थळथळायचा पाऊस आला आहे तर उद्या सकाळी काय स्प्रे घ्यावा",
+    "language": "mr",
+    "labeledCategory": "irrigation",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 47,
+    "question": "मोव्हें रो ओ डी फवारले तर चालेल का ? अपलोड + करारे फ वारले तर चालेलं का? कि ट कनाशक फवारणी केल्यानंतर कॉरचिंग येवू नये म्हणून काय कवारावे",
+    "language": "mr",
+    "labeledCategory": "general",
+    "keywordIntent": "disease"
+  },
+  {
+    "index": 48,
+    "question": "रासायनिक खत कोणता टाकावा आता चालू",
+    "language": "mr",
+    "labeledCategory": "fertilizer",
+    "keywordIntent": "fertilizer"
+  },
+  {
+    "index": 49,
+    "question": "sulphur +रोगोर +acifet +lihocin किंवा curzare+kocide +lihocin चालेल ka",
+    "language": "mr",
+    "labeledCategory": "fertilizer",
+    "keywordIntent": "disease"
+  }
+]
