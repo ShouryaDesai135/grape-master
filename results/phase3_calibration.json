@@ -1,0 +1,535 @@
+{
+  "timestamp": "2026-12-01T12:05:48.723Z",
+  "defaultCalibration": {
+    "bias": -4.2,
+    "vec": 6,
+    "coverage": 1.5,
+    "margin": 1
+  },
+  "fittedCalibration": {
+    "bias": -1.8951,
+    "vec": 2.3621,
+    "coverage": 1.9585,
+    "margin": -0.0947
+  },
+  "devAfter": {
+    "n": 221,
+    "baseAccuracy": 0.5023,
+    "brierScore": 0.2112,
+    "ece": 0.1369,
+    "reliability": [
+      {
+        "bin": "0.0-0.1",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      },
+      {
+        "bin": "0.1-0.2",
+        "count": 3,
+        "meanPred": 0.1944,
+        "actualAcc": 0
+      },
+      {
+        "bin": "0.2-0.3",
+        "count": 18,
+        "meanPred": 0.245,
+        "actualAcc": 0
+      },
+      {
+        "bin": "0.3-0.4",
+        "count": 30,
+        "meanPred": 0.3626,
+        "actualAcc": 0.1667
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 61,
+        "meanPred": 0.4477,
+        "actualAcc": 0.5902
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 56,
+        "meanPred": 0.5556,
+        "actualAcc": 0.5
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 31,
+        "meanPred": 0.6391,
+        "actualAcc": 0.8387
+      },
+      {
+        "bin": "0.7-0.8",
+        "count": 20,
+        "meanPred": 0.7494,
+        "actualAcc": 0.7
+      },
+      {
+        "bin": "0.8-0.9",
+        "count": 2,
+        "meanPred": 0.8041,
+        "actualAcc": 1
+      },
+      {
+        "bin": "0.9-1.0",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      }
+    ],
+    "coverageVsAccuracy": [
+      {
+        "threshold": 0.5,
+        "coverage": 0.4932,
+        "accuracy": 0.6422,
+        "acceptedCount": 109
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.4027,
+        "accuracy": 0.6854,
+        "acceptedCount": 89
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.2398,
+        "accuracy": 0.7925,
+        "acceptedCount": 53
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.1312,
+        "accuracy": 0.7586,
+        "acceptedCount": 29
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.0995,
+        "accuracy": 0.7273,
+        "acceptedCount": 22
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.0588,
+        "accuracy": 0.7692,
+        "acceptedCount": 13
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.009,
+        "accuracy": 1,
+        "acceptedCount": 2
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      }
+    ]
+  },
+  "testBefore": {
+    "n": 211,
+    "baseAccuracy": 0.5545,
+    "brierScore": 0.2423,
+    "ece": 0.1363,
+    "reliability": [
+      {
+        "bin": "0.0-0.1",
+        "count": 3,
+        "meanPred": 0.0661,
+        "actualAcc": 0
+      },
+      {
+        "bin": "0.1-0.2",
+        "count": 16,
+        "meanPred": 0.1373,
+        "actualAcc": 0.0625
+      },
+      {
+        "bin": "0.2-0.3",
+        "count": 14,
+        "meanPred": 0.2446,
+        "actualAcc": 0.4286
+      },
+      {
+        "bin": "0.3-0.4",
+        "count": 21,
+        "meanPred": 0.3588,
+        "actualAcc": 0.5238
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 57,
+        "meanPred": 0.4538,
+        "actualAcc": 0.5965
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 43,
+        "meanPred": 0.5457,
+        "actualAcc": 0.6744
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 33,
+        "meanPred": 0.6359,
+        "actualAcc": 0.697
+      },
+      {
+        "bin": "0.7-0.8",
+        "count": 15,
+        "meanPred": 0.7499,
+        "actualAcc": 0.6
+      },
+      {
+        "bin": "0.8-0.9",
+        "count": 9,
+        "meanPred": 0.8227,
+        "actualAcc": 0.4444
+      },
+      {
+        "bin": "0.9-1.0",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      }
+    ],
+    "coverageVsAccuracy": [
+      {
+        "threshold": 0.5,
+        "coverage": 0.4739,
+        "accuracy": 0.65,
+        "acceptedCount": 100
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.346,
+        "accuracy": 0.6027,
+        "acceptedCount": 73
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.2701,
+        "accuracy": 0.6316,
+        "acceptedCount": 57
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.1517,
+        "accuracy": 0.5938,
+        "acceptedCount": 32
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.1137,
+        "accuracy": 0.5417,
+        "acceptedCount": 24
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.0806,
+        "accuracy": 0.4706,
+        "acceptedCount": 17
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.0427,
+        "accuracy": 0.4444,
+        "acceptedCount": 9
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      }
+    ]
+  },
+  "testAfter": {
+    "n": 211,
+    "baseAccuracy": 0.5545,
+    "brierScore": 0.2342,
+    "ece": 0.1333,
+    "reliability": [
+      {
+        "bin": "0.0-0.1",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      },
+      {
+        "bin": "0.1-0.2",
+        "count": 1,
+        "meanPred": 0.1872,
+        "actualAcc": 0
+      },
+      {
+        "bin": "0.2-0.3",
+        "count": 15,
+        "meanPred": 0.2637,
+        "actualAcc": 0
+      },
+      {
+        "bin": "0.3-0.4",
+        "count": 20,
+        "meanPred": 0.3582,
+        "actualAcc": 0.35
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 64,
+        "meanPred": 0.4573,
+        "actualAcc": 0.6406
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 67,
+        "meanPred": 0.5432,
+        "actualAcc": 0.6567
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 35,
+        "meanPred": 0.6393,
+        "actualAcc": 0.5429
+      },
+      {
+        "bin": "0.7-0.8",
+        "count": 8,
+        "meanPred": 0.7384,
+        "actualAcc": 0.625
+      },
+      {
+        "bin": "0.8-0.9",
+        "count": 1,
+        "meanPred": 0.81,
+        "actualAcc": 1
+      },
+      {
+        "bin": "0.9-1.0",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      }
+    ],
+    "coverageVsAccuracy": [
+      {
+        "threshold": 0.5,
+        "coverage": 0.5261,
+        "accuracy": 0.6216,
+        "acceptedCount": 111
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.3365,
+        "accuracy": 0.6338,
+        "acceptedCount": 71
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.2085,
+        "accuracy": 0.5682,
+        "acceptedCount": 44
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.0948,
+        "accuracy": 0.65,
+        "acceptedCount": 20
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.0427,
+        "accuracy": 0.6667,
+        "acceptedCount": 9
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.0142,
+        "accuracy": 0.6667,
+        "acceptedCount": 3
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.0047,
+        "accuracy": 1,
+        "acceptedCount": 1
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      }
+    ]
+  },
+  "goldAfter": {
+    "n": 118,
+    "baseAccuracy": 0.5932,
+    "brierScore": 0.2235,
+    "ece": 0.0671,
+    "reliability": [
+      {
+        "bin": "0.0-0.1",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      },
+      {
+        "bin": "0.1-0.2",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      },
+      {
+        "bin": "0.2-0.3",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      },
+      {
+        "bin": "0.3-0.4",
+        "count": 11,
+        "meanPred": 0.3649,
+        "actualAcc": 0.3636
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 39,
+        "meanPred": 0.4581,
+        "actualAcc": 0.4615
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 35,
+        "meanPred": 0.5451,
+        "actualAcc": 0.6286
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 27,
+        "meanPred": 0.6221,
+        "actualAcc": 0.7407
+      },
+      {
+        "bin": "0.7-0.8",
+        "count": 6,
+        "meanPred": 0.7249,
+        "actualAcc": 1
+      },
+      {
+        "bin": "0.8-0.9",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      },
+      {
+        "bin": "0.9-1.0",
+        "count": 0,
+        "meanPred": null,
+        "actualAcc": null
+      }
+    ],
+    "coverageVsAccuracy": [
+      {
+        "threshold": 0.5,
+        "coverage": 0.5763,
+        "accuracy": 0.7059,
+        "acceptedCount": 68
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.4153,
+        "accuracy": 0.7551,
+        "acceptedCount": 49
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.2797,
+        "accuracy": 0.7879,
+        "acceptedCount": 33
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.0763,
+        "accuracy": 1,
+        "acceptedCount": 9
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.0508,
+        "accuracy": 1,
+        "acceptedCount": 6
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.0085,
+        "accuracy": 1,
+        "acceptedCount": 1
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      }
+    ]
+  },
+  "fusionSensitivity": [
+    {
+      "name": "current_default",
+      "wCnn": 0.45,
+      "wRag": 0.35,
+      "wKw": 0.2,
+      "passRateAt075With080Cnn": 0.0262
+    },
+    {
+      "name": "vision_heavy",
+      "wCnn": 0.55,
+      "wRag": 0.3,
+      "wKw": 0.15,
+      "passRateAt075With080Cnn": 0.0366
+    },
+    {
+      "name": "rag_heavy",
+      "wCnn": 0.35,
+      "wRag": 0.45,
+      "wKw": 0.2,
+      "passRateAt075With080Cnn": 0.0209
+    }
+  ],
+  "fusionNote": "Image fusion weights (0.45/0.35/0.20) are heuristic pending a 100-case paired image+text dataset."
+}
