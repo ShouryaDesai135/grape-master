@@ -61,6 +61,7 @@ import {
   isVisionReady,
   isSubjectGateReady,
 } from './services/visionEngine.js';
+import { getVisionPool } from './services/visionPool.js';
 import { processRagQuery } from './services/ragAdvisoryEngine.js';
 import { correctGrammarAndSpelling, scrubPii } from './services/nlp.js';
 import { isSupportedLanguage, getEnabledLanguages } from './config/languages.js';
@@ -436,9 +437,12 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
       imagePath,
     });
 
-    // 3. Image Analysis (CLIP Subject Gate + 7-class Leaf CNN)
+    // 3. Image Analysis (CLIP Subject Gate + 7-class Leaf CNN via worker pool when enabled)
     if (imagePath) {
-      cnnResult = await analyzeImage(imagePath);
+      const usePool = process.env.USE_VISION_WORKER !== 'false' && process.env.NODE_ENV !== 'test';
+      cnnResult = usePool
+        ? await getVisionPool().analyzeImage(imagePath)
+        : await analyzeImage(imagePath);
     }
 
     // 4. Build Farmer Vineyard Context from profile (farmer already loaded in consent gate)
@@ -710,7 +714,11 @@ export async function initializeApp() {
   initLLM();
   await initEmbeddingEngine();
   await ingestPlaceholderData();
-  await initVisionEngine();
+  if (process.env.USE_VISION_WORKER !== 'false' && process.env.NODE_ENV !== 'test') {
+    await getVisionPool().init();
+  } else {
+    await initVisionEngine();
+  }
 }
 
 async function startServer() {

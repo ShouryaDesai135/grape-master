@@ -1,0 +1,205 @@
+{
+  "timestamp": "2026-12-01T12:44:05.325Z",
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "cores": 16,
+    "ramGB": 15.7
+  },
+  "workload": "70% text RAG / 30% image analysis (stubbed LLM), 3 runs per concurrency level",
+  "before": {
+    "1": {
+      "concurrency": 1,
+      "runs": 3,
+      "errors": 0,
+      "peakRssMb": 504.4,
+      "text": {
+        "count": 21,
+        "p50Ms": 21.01,
+        "p95Ms": 29.19,
+        "p99Ms": 60.88
+      },
+      "image": {
+        "count": 9,
+        "p50Ms": 13110.89,
+        "p95Ms": 13537.86,
+        "p99Ms": 13537.86
+      },
+      "overall": {
+        "count": 30,
+        "p50Ms": 23.43,
+        "p95Ms": 13265.58,
+        "p99Ms": 13537.86
+      }
+    },
+    "5": {
+      "concurrency": 5,
+      "runs": 3,
+      "errors": 0,
+      "peakRssMb": 469.9,
+      "text": {
+        "count": 21,
+        "p50Ms": 34.66,
+        "p95Ms": 45.11,
+        "p99Ms": 45.13
+      },
+      "image": {
+        "count": 9,
+        "p50Ms": 26788.95,
+        "p95Ms": 41165.37,
+        "p99Ms": 41165.37
+      },
+      "overall": {
+        "count": 30,
+        "p50Ms": 38.79,
+        "p95Ms": 40807.92,
+        "p99Ms": 41165.37
+      }
+    },
+    "10": {
+      "concurrency": 10,
+      "runs": 3,
+      "errors": 0,
+      "peakRssMb": 472.1,
+      "text": {
+        "count": 42,
+        "p50Ms": 89.92,
+        "p95Ms": 124.7,
+        "p99Ms": 128.21
+      },
+      "image": {
+        "count": 18,
+        "p50Ms": 52785.92,
+        "p95Ms": 80488.97,
+        "p99Ms": 80488.97
+      },
+      "overall": {
+        "count": 60,
+        "p50Ms": 112.06,
+        "p95Ms": 79323.84,
+        "p99Ms": 80488.97
+      }
+    },
+    "20": {
+      "concurrency": 20,
+      "runs": 3,
+      "errors": 0,
+      "peakRssMb": 509.5,
+      "text": {
+        "count": 84,
+        "p50Ms": 197.29,
+        "p95Ms": 261.02,
+        "p99Ms": 270.75
+      },
+      "image": {
+        "count": 36,
+        "p50Ms": 93999.9,
+        "p95Ms": 163101.18,
+        "p99Ms": 165081.91
+      },
+      "overall": {
+        "count": 120,
+        "p50Ms": 235.53,
+        "p95Ms": 146686.86,
+        "p99Ms": 163101.18
+      }
+    }
+  },
+  "after": {
+    "1": {
+      "concurrency": 1,
+      "runs": 3,
+      "errors": 0,
+      "peakRssMb": 593.5,
+      "text": {
+        "count": 21,
+        "p50Ms": 20.57,
+        "p95Ms": 28.38,
+        "p99Ms": 30.03
+      },
+      "image": {
+        "count": 9,
+        "p50Ms": 11349.49,
+        "p95Ms": 12500.36,
+        "p99Ms": 12500.36
+      },
+      "overall": {
+        "count": 30,
+        "p50Ms": 23.21,
+        "p95Ms": 12094.33,
+        "p99Ms": 12500.36
+      }
+    },
+    "5": {
+      "concurrency": 5,
+      "runs": 3,
+      "errors": 0,
+      "peakRssMb": 570.8,
+      "text": {
+        "count": 21,
+        "p50Ms": 41.79,
+        "p95Ms": 51.82,
+        "p99Ms": 52
+      },
+      "image": {
+        "count": 9,
+        "p50Ms": 11397.98,
+        "p95Ms": 22394.2,
+        "p99Ms": 22394.2
+      },
+      "overall": {
+        "count": 30,
+        "p50Ms": 46.35,
+        "p95Ms": 22367.33,
+        "p99Ms": 22394.2
+      }
+    },
+    "10": {
+      "concurrency": 10,
+      "runs": 3,
+      "errors": 0,
+      "peakRssMb": 581.4,
+      "text": {
+        "count": 42,
+        "p50Ms": 69.94,
+        "p95Ms": 156.08,
+        "p99Ms": 164.99
+      },
+      "image": {
+        "count": 18,
+        "p50Ms": 17075.39,
+        "p95Ms": 33795.64,
+        "p99Ms": 33795.64
+      },
+      "overall": {
+        "count": 60,
+        "p50Ms": 119.44,
+        "p95Ms": 32302.79,
+        "p99Ms": 33795.64
+      }
+    },
+    "20": {
+      "concurrency": 20,
+      "runs": 3,
+      "errors": 0,
+      "peakRssMb": 605.2,
+      "text": {
+        "count": 84,
+        "p50Ms": 78.13,
+        "p95Ms": 247.76,
+        "p99Ms": 263.1
+      },
+      "image": {
+        "count": 36,
+        "p50Ms": 31001.08,
+        "p95Ms": 65459.93,
+        "p99Ms": 66104.4
+      },
+      "overall": {
+        "count": 120,
+        "p50Ms": 127.09,
+        "p95Ms": 54518.78,
+        "p99Ms": 65459.93
+      }
+    }
+  }
+}

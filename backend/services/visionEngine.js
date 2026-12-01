@@ -14,11 +14,14 @@
  */
 
 import * as tf from '@tensorflow/tfjs';
-import { pipeline, env } from '@xenova/transformers';
+import { pipeline, env, RawImage } from '@xenova/transformers';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
+
+sharp.cache(false);
+sharp.concurrency(1);
 
 env.allowLocalModels = true;
 env.useBrowserCache = false;
@@ -251,7 +254,15 @@ export async function classifyImageSubject(imagePath) {
     return { subjectType: 'grape_leaf', subjectLabel: 'Grape Leaf', subjectConfidence: 1.0, scores: [] };
   }
   const labels = CLIP_SUBJECT_PROMPTS.map((s) => s.prompt);
-  const rawScores = await clipClassifier(imagePath, labels);
+  // Decode with root sharp (0.35.x) into RawImage so @xenova/transformers never loads a second libvips DLL on Windows
+  const { data, info } = await sharp(imagePath, { failOn: 'none' })
+    .rotate()
+    .removeAlpha()
+    .toColourspace('srgb')
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const rawImg = new RawImage(new Uint8ClampedArray(data), info.width, info.height, 3);
+  const rawScores = await clipClassifier(rawImg, labels);
   const mapped = rawScores.map((r) => {
     const meta = PROMPT_TO_SUBJECT.get(r.label) || { key: 'grape_leaf', label: 'Grape Leaf' };
     return { subjectType: meta.key, label: meta.label, confidence: Number(r.score.toFixed(4)) };
