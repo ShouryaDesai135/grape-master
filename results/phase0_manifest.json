@@ -1,0 +1,90 @@
+{
+  "environment": {
+    "timestamp": "2026-12-01T07:24:04.413Z",
+    "gitCommit": "7de8d6b",
+    "nodeVersion": "v22.17.1",
+    "platform": "win32 10.0.26200 (x64)",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "cpuCores": 16,
+    "totalRamGB": 15.7,
+    "embeddingModel": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+    "seed": 42,
+    "nearDuplicateThreshold": 0.95
+  },
+  "summary": {
+    "totalRows": 1275,
+    "goldHeldoutRows": 118,
+    "totalClusters": 1266,
+    "multiItemClusters": 6,
+    "duplicateEdges": 10,
+    "splits": {
+      "eval_kb": {
+        "count": 893,
+        "pct": 70.04,
+        "languages": {
+          "mr": 722,
+          "en": 171
+        },
+        "categories": {
+          "general": 176,
+          "fertilizer": 110,
+          "disease": 160,
+          "growth_regulator": 117,
+          "irrigation": 228,
+          "pruning": 55,
+          "pest": 47
+        }
+      },
+      "dev": {
+        "count": 191,
+        "pct": 14.98,
+        "languages": {
+          "mr": 156,
+          "en": 35
+        },
+        "categories": {
+          "growth_regulator": 21,
+          "pest": 10,
+          "pruning": 19,
+          "disease": 42,
+          "irrigation": 49,
+          "fertilizer": 27,
+          "general": 23
+        }
+      },
+      "test": {
+        "count": 191,
+        "pct": 14.98,
+        "languages": {
+          "en": 42,
+          "mr": 149
+        },
+        "categories": {
+          "growth_regulator": 28,
+          "irrigation": 50,
+          "general": 31,
+          "disease": 30,
+          "pruning": 10,
+          "fertilizer": 31,
+          "pest": 11
+        }
+      },
+      "gold_heldout": {
+        "count": 118,
+        "languages": {
+          "mr": 91,
+          "en": 27
+        },
+        "categories": {
+          "irrigation": 34,
+          "pest": 6,
+          "general": 18,
+          "disease": 28,
+          "pruning": 4,
+          "growth_regulator": 18,
+          "fertilizer": 10
+        }
+      }
+    }
+  }
+}
