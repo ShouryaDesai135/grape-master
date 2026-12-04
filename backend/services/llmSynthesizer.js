@@ -22,7 +22,13 @@ const GEMINI_MODELS = [
   'gemini-flash-latest',
 ].filter(Boolean);
 
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const GROQ_MODELS = [
+  process.env.GROQ_MODEL,
+  'openai/gpt-oss-120b',
+  'openai/gpt-oss-20b',
+  'qwen/qwen3.8-27b',
+].filter(Boolean);
+let activeGroqModel = GROQ_MODELS[0];
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 const GENERATION = { temperature: 0.35, topK: 40, topP: 0.95, maxOutputTokens: 1024 };
@@ -91,7 +97,7 @@ async function withRetry(fn, { retries = 1, baseDelayMs = 400 } = {}) {
 export function getLLMInfo() {
   return {
     provider: primaryProvider,
-    model: primaryProvider === 'groq' ? GROQ_MODEL : activeGeminiModel,
+    model: primaryProvider === 'groq' ? activeGroqModel : activeGeminiModel,
     fallbackAvailable: primaryProvider === 'groq' ? hasGemini : hasGroq,
     circuit: {
       geminiOpen: isCircuitOpen('gemini'),
@@ -126,7 +132,7 @@ export function initLLM() {
   if (wanted === 'groq') {
     if (hasGroq) {
       primaryProvider = 'groq';
-      console.log(`✅ Groq LLM configured as primary (${GROQ_MODEL})${hasGemini ? ' with Gemini backup' : ''}.`);
+      console.log(`✅ Groq LLM configured as primary (${activeGroqModel})${hasGemini ? ' with Gemini backup' : ''}.`);
     } else {
       console.warn('⚠️ LLM_PROVIDER=groq requested but GROQ_API_KEY is missing.');
       if (hasGemini) {
@@ -140,7 +146,7 @@ export function initLLM() {
       console.log(`✅ Google Gemini LLM configured as primary (${activeGeminiModel})${hasGroq ? ' with Groq backup' : ''}.`);
     } else if (hasGroq) {
       primaryProvider = 'groq';
-      console.log(`✅ Groq LLM configured as primary (${GROQ_MODEL}).`);
+      console.log(`✅ Groq LLM configured as primary (${activeGroqModel}).`);
     }
   }
 
@@ -176,20 +182,39 @@ async function callGemini(prompt) {
 }
 
 async function callGroq(prompt) {
-  const res = await fetch(GROQ_URL, {
-    method: 'POST',
-    signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY.trim()}` },
-    body: JSON.stringify({
-      model: GROQ_MODEL,
-      messages: [{ role: 'user', content: prompt }],
-      temperature: GENERATION.temperature,
-      max_tokens: GENERATION.maxOutputTokens,
-    }),
-  });
-  if (!res.ok) throw new Error(`Groq HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const data = await res.json();
-  return data.choices?.[0]?.message?.content ?? '';
+  let lastErr;
+  const order = [...new Set([activeGroqModel, ...GROQ_MODELS])].filter(Boolean);
+  for (const model of order) {
+    try {
+      const res = await fetch(GROQ_URL, {
+        method: 'POST',
+        signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.GROQ_API_KEY.trim()}` },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: prompt }],
+          temperature: GENERATION.temperature,
+          max_tokens: GENERATION.maxOutputTokens,
+        }),
+      });
+      if (!res.ok) {
+        const body = (await res.text()).slice(0, 200);
+        if (res.status === 404 || /model_not_found/i.test(body)) {
+          lastErr = new Error(`Groq HTTP ${res.status}: ${body}`);
+          console.warn(`⚠️ Groq model ${model} unavailable (${body.slice(0, 80)}...). Trying next model...`);
+          continue;
+        }
+        throw new Error(`Groq HTTP ${res.status}: ${body}`);
+      }
+      const data = await res.json();
+      if (model !== activeGroqModel) activeGroqModel = model;
+      return data.choices?.[0]?.message?.content ?? '';
+    } catch (err) {
+      lastErr = err;
+      if (!/model_not_found|404/i.test(String(err?.message || err))) throw err;
+    }
+  }
+  throw lastErr || new Error('No Groq model available');
 }
 
 async function invokeProvider(provider, prompt) {
