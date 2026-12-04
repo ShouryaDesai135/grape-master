@@ -120,12 +120,13 @@ function coverage(queryTokens, chunk) {
  * @param {{variety?:string, stage?:string}} opts.context  farmer context for metadata nudge
  * @returns {{ chunks: Array, features: Object }}
  */
-export function hybridSearch(queryVector, { topK = 3, queryText = '', language = null, context = {} } = {}) {
+export function hybridSearch(queryVector, { topK = 3, queryText = '', coverageQueryText = null, language = null, context = {} } = {}) {
   if (!queryVector || vectorCache.length === 0) {
     return { chunks: [], features: { vec: 0, coverage: 0, margin: 0, bm25: 0 } };
   }
 
   const queryTokens = tokenize(queryText);
+  const coverageTokens = coverageQueryText ? tokenize(coverageQueryText) : queryTokens;
   const vecSims = vectorCache.map((c) => cosineSimilarity(queryVector, c.vector));
   const bmScores = bm25Scores(queryTokens);
 
@@ -165,7 +166,7 @@ export function hybridSearch(queryVector, { topK = 3, queryText = '', language =
       ...rest,
       similarity: vecSims[i],
       bm25: maxBm > 0 ? bmScores[i] / maxBm : 0,
-      coverage: coverage(queryTokens, vectorCache[i]),
+      coverage: coverage(coverageTokens, vectorCache[i]),
     };
   });
 

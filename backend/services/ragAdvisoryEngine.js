@@ -133,6 +133,7 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
     ({ chunks, features } = hybridSearch(queryVector, {
       topK: 3,
       queryText: effectiveQuery,
+      coverageQueryText: cleanQuery || effectiveQuery,
       language,
       context: { variety: farmerContext.variety, stage: farmerContext.pruningType },
     }));
