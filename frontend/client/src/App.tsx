@@ -970,7 +970,6 @@ function AdminLayout({ children, title, subtitle, pendingCount = 0, onRefresh, l
         <p className="admin-nav-label admin-spaced">System</p>
         <Link href="/admin/farmers" className={location === "/admin/farmers" ? "active" : ""}><Users size={17} /> Farmers</Link>
         <button onClick={handleRetrain} disabled={retraining}><RefreshCw size={17} className={retraining ? "spin" : ""} /> {retraining ? "Syncing RAG…" : retrainDone ? "Synced ✓" : "Sync & Retrain"}</button>
-        <a href="http://localhost:3000" target="_blank" rel="noreferrer" className="sidebar-link" style={{ marginTop: 4 }}><Sparkles size={17} /> Glassmorphism UI <ArrowUpRight size={13} style={{ marginLeft: 'auto' }} /></a>
       </nav>
       <div className="admin-sidebar-foot">
         <div className="admin-status"><span /> Live SQLite connected</div>
@@ -991,9 +990,6 @@ function AdminLayout({ children, title, subtitle, pendingCount = 0, onRefresh, l
               <RefreshCw size={14} className={loading ? "spin" : ""} /> {loading ? "Syncing…" : "Refresh live data"}
             </button>
           )}
-          <a href="http://localhost:3000" target="_blank" rel="noreferrer" className="admin-date" style={{ textDecoration: 'none', color: '#176b4d', borderColor: '#bbf7d0', background: '#f0fdf4' }}>
-            <Sparkles size={14} /> Glassmorphism Panel <ArrowUpRight size={13} />
-          </a>
           <button className="icon-btn admin-icon" onClick={() => setProfileOpen(o => !o)} title="Admin account">
             <Avatar initials={initials} size="sm" />
           </button>
@@ -1517,12 +1513,6 @@ function AdminLogin() {
         {error && <p className="form-error">{error}</p>}
         <button className="primary-btn auth-submit" disabled={loading} style={{ background: '#176b4d' }}>{loading ? <span className="spinner" /> : "Sign in to Admin Dashboard"}</button>
       </form>
-
-      <div style={{ marginTop: '18px', paddingTop: '16px', borderTop: '1px solid #e5e7eb', textAlign: 'center' }}>
-        <a href="http://localhost:3000" target="_blank" rel="noreferrer" style={{ fontSize: '13px', color: '#176b4d', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-          <span>Open Glassmorphism Next.js Admin UI</span> <ArrowUpRight size={14} />
-        </a>
-      </div>
 
       <Link href="/home" className="text-btn" style={{ marginTop: '16px', justifyContent: 'center' }}><ArrowLeft size={14} /> Back to farmer view</Link>
     </div>

@@ -3,10 +3,10 @@
  * ═══════════════════════════════════════════════════════════════════════════════════════════
  *
  * 1. Syncs approved expert corrections + positive-feedback Q&As into
- *    `backend/data/expert_verified_qa.json` and ensures all are indexed in `qa_embeddings`.
+ *    `backend/data/expert_verified_qa.json` and automatically re-embeds them into `qa_embeddings`.
  * 2. Exports admin-corrected image diagnoses (`diagnosis_wrong = 1`, `corrected_class`)
- *    into `model/data/retrain/<corrected_class>/` and `model/output/retrain_manifest.json`
- *    so `model/train_cnn.py` can fine-tune on newly collected leaf, fruit, and pest photos.
+ *    into `model/data/retrain/<corrected_class>/` and `model/output/retrain_manifest.json`.
+ *    (Text re-embedding is automatic; CNN fine-tuning via `model/train_model.py` is a manual step.)
  * 3. Updates `last_retrain_at` in `kb_meta`.
  */
 

@@ -64,6 +64,7 @@ paths:
       responses:
         '200': { description: Advisory response }
         '403': { description: CONSENT_REQUIRED }
+        '429': { description: Vision queue busy (`{ error: 'busy', retryAfterSec }`) }
   /api/images/{messageId}:
     get:
       security: [{ bearerAuth: [] }]
