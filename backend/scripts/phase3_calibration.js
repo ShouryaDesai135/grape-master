@@ -178,40 +178,85 @@ function fitLogistic(rows, initCal) {
   };
 }
 
-function evalCalibration(rows, cal) {
+function computeBrierEce(rows, cal) {
   const n = rows.length || 1;
+  const pairs = rows.map((r) => ({ p: predictProb(r.features, cal), y: r.y }));
   let brier = 0;
-  const bins = Array.from({ length: 10 }, (_, i) => ({
-    bin: `${(i * 0.1).toFixed(1)}-${((i + 1) * 0.1).toFixed(1)}`,
-    count: 0,
-    predSum: 0,
-    ySum: 0,
-  }));
+  for (const item of pairs) brier += (item.p - item.y) ** 2;
 
-  for (const r of rows) {
-    const p = predictProb(r.features, cal);
-    brier += (p - r.y) ** 2;
-    const idx = Math.min(9, Math.floor(p * 10));
-    bins[idx].count++;
-    bins[idx].predSum += p;
-    bins[idx].ySum += r.y;
-  }
-
+  // 10 equal-mass (quantile) bins
+  const sorted = [...pairs].sort((a, b) => a.p - b.p);
+  const binCount = 10;
+  const reliability = [];
   let ece = 0;
-  const reliability = bins.map((b) => {
-    if (b.count === 0) return { bin: b.bin, count: 0, meanPred: null, actualAcc: null };
-    const meanPred = b.predSum / b.count;
-    const actualAcc = b.ySum / b.count;
-    ece += (b.count / n) * Math.abs(actualAcc - meanPred);
-    return {
-      bin: b.bin,
-      count: b.count,
+  for (let b = 0; b < binCount; b++) {
+    const start = Math.floor((b * sorted.length) / binCount);
+    const end = Math.floor(((b + 1) * sorted.length) / binCount);
+    const slice = sorted.slice(start, end);
+    if (!slice.length) continue;
+    const meanPred = slice.reduce((s, x) => s + x.p, 0) / slice.length;
+    const actualAcc = slice.reduce((s, x) => s + x.y, 0) / slice.length;
+    ece += (slice.length / n) * Math.abs(actualAcc - meanPred);
+    reliability.push({
+      bin: `decile_${b + 1} (${slice[0].p.toFixed(2)}-${slice[slice.length - 1].p.toFixed(2)})`,
+      count: slice.length,
       meanPred: Number(meanPred.toFixed(4)),
       actualAcc: Number(actualAcc.toFixed(4)),
-    };
-  });
+    });
+  }
 
-  const thresholds = [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90];
+  return {
+    brierScore: Number((brier / n).toFixed(4)),
+    ece: Number(ece.toFixed(4)),
+    reliability,
+  };
+}
+
+function bootstrapCalibration(rows, defaultCal, fittedCal, B = 1000) {
+  let seed = 42;
+  const rand = () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const n = rows.length;
+  const defBriers = [], fitBriers = [], diffBriers = [];
+  const defEces = [], fitEces = [], diffEces = [];
+
+  for (let b = 0; b < B; b++) {
+    const sample = [];
+    for (let i = 0; i < n; i++) sample.push(rows[Math.floor(rand() * n)]);
+    const d = computeBrierEce(sample, defaultCal);
+    const f = computeBrierEce(sample, fittedCal);
+    defBriers.push(d.brierScore);
+    fitBriers.push(f.brierScore);
+    diffBriers.push(Number((f.brierScore - d.brierScore).toFixed(4)));
+    defEces.push(d.ece);
+    fitEces.push(f.ece);
+    diffEces.push(Number((f.ece - d.ece).toFixed(4)));
+  }
+
+  const ci = (arr) => {
+    const s = [...arr].sort((a, b) => a - b);
+    return [Number(s[Math.floor(0.025 * B)].toFixed(4)), Number(s[Math.floor(0.975 * B)].toFixed(4))];
+  };
+
+  return {
+    defaultBrierCI: ci(defBriers),
+    fittedBrierCI: ci(fitBriers),
+    pairedBrierDiffCI: ci(diffBriers),
+    defaultEceCI: ci(defEces),
+    fittedEceCI: ci(fitEces),
+    pairedEceDiffCI: ci(diffEces),
+  };
+}
+
+function evalCalibration(rows, cal) {
+  const n = rows.length || 1;
+  const { brierScore, ece, reliability } = computeBrierEce(rows, cal);
+  const thresholds = [0.50, 0.60, 0.70, 0.75, 0.80, 0.90];
   const curve = thresholds.map((th) => {
     const accepted = rows.filter((r) => predictProb(r.features, cal) >= th);
     const coverage = accepted.length / n;
@@ -227,8 +272,8 @@ function evalCalibration(rows, cal) {
   return {
     n: rows.length,
     baseAccuracy: Number((rows.filter((r) => r.y === 1).length / n).toFixed(4)),
-    brierScore: Number((brier / n).toFixed(4)),
-    ece: Number(ece.toFixed(4)),
+    brierScore,
+    ece,
     reliability,
     coverageVsAccuracy: curve,
   };
@@ -257,8 +302,17 @@ async function main() {
 
   const testBefore = evalCalibration(testRows, DEFAULT_CALIBRATION);
   const testAfter = evalCalibration(testRows, fittedCal);
+  const devDefault = evalCalibration(devRows, DEFAULT_CALIBRATION);
   const devAfter = evalCalibration(devRows, fittedCal);
   const goldAfter = evalCalibration(goldRows, fittedCal);
+  const bootstrap = bootstrapCalibration(testRows, DEFAULT_CALIBRATION, fittedCal, 1000);
+
+  const brierDiffIncludesZero = bootstrap.pairedBrierDiffCI[0] <= 0 && bootstrap.pairedBrierDiffCI[1] >= 0;
+  const eceDiffIncludesZero = bootstrap.pairedEceDiffCI[0] <= 0 && bootstrap.pairedEceDiffCI[1] >= 0;
+  const keepDefault = brierDiffIncludesZero && eceDiffIncludesZero;
+  const decision = keepDefault
+    ? 'REVERT / KEEP DEFAULT_CALIBRATION: refitting gave no statistically significant improvement (paired 95% CI includes 0). Confidence is routing-grade, not well calibrated.'
+    : 'ADOPT fitted calibration coefficients (paired 95% CI excludes 0).';
 
   // Export 100-row rater sheet for 2-rater agreement
   const raterRows = testRows.slice(0, 100);
@@ -291,12 +345,16 @@ async function main() {
     timestamp: new Date().toISOString(),
     defaultCalibration: DEFAULT_CALIBRATION,
     fittedCalibration: fittedCal,
+    devDefault,
     devAfter,
     testBefore,
     testAfter,
     goldAfter,
+    bootstrap,
+    decision,
+    keepDefault,
     fusionSensitivity,
-    fusionNote: 'Image fusion weights (0.45/0.35/0.20) are heuristic pending a 100-case paired image+text dataset.',
+    fusionNote: 'Image fusion weights (0.45/0.35/0.20) are heuristic and uncalibrated pending a labelled 100-case image+text dataset.',
   };
 
   fs.writeFileSync(path.join(RESULTS_DIR, 'phase3_calibration.json'), JSON.stringify(output, null, 2));
@@ -306,34 +364,45 @@ async function main() {
     .map((b) => `| \`${b.bin}\` | ${b.count} | ${(b.meanPred * 100).toFixed(1)}% | ${(b.actualAcc * 100).toFixed(1)}% |`)
     .join('\n');
 
-  const curveRows = testAfter.coverageVsAccuracy
-    .map((c) => `| \`${c.threshold.toFixed(2)}\` | ${(c.coverage * 100).toFixed(1)}% (${c.acceptedCount}/${testAfter.n}) | ${(c.accuracy * 100).toFixed(1)}% |`)
+  const devCurveRows = devDefault.coverageVsAccuracy
+    .map((c) => `| \`${c.threshold.toFixed(2)}\` | ${(c.coverage * 100).toFixed(1)}% (${c.acceptedCount}/${devDefault.n}) | ${(c.accuracy * 100).toFixed(1)}% |`)
     .join('\n');
 
-  const md = `# Phase 3 — Confidence Calibration & Threshold Analysis (T15)
+  const curveRows = testBefore.coverageVsAccuracy
+    .map((c) => `| \`${c.threshold.toFixed(2)}\` | ${(c.coverage * 100).toFixed(1)}% (${c.acceptedCount}/${testBefore.n}) | ${(c.accuracy * 100).toFixed(1)}% |`)
+    .join('\n');
+
+  const md = `# Phase C (T6) — Confidence Calibration & Threshold Analysis
 
 *Auto-generated from \`results/phase3_calibration.json\` on ${output.timestamp}.*
+
+> **Calibration Status:** **Routing-grade, not well calibrated.** ${decision}
 
 ## 1. Logistic Calibration Coefficients (\`vectorStore.js\`)
 | Model | \`bias\` | \`vec\` | \`coverage\` | \`margin\` |
 |---|---:|---:|---:|---:|
-| Default | ${DEFAULT_CALIBRATION.bias} | ${DEFAULT_CALIBRATION.vec} | ${DEFAULT_CALIBRATION.coverage} | ${DEFAULT_CALIBRATION.margin} |
+| Default (active) | ${DEFAULT_CALIBRATION.bias} | ${DEFAULT_CALIBRATION.vec} | ${DEFAULT_CALIBRATION.coverage} | ${DEFAULT_CALIBRATION.margin} |
 | Refitted on \`dev\` (n=${devAfter.n}) | ${fittedCal.bias} | ${fittedCal.vec} | ${fittedCal.coverage} | ${fittedCal.margin} |
 
-## 2. Test Split Calibration Metrics (\`n = ${testAfter.n}\`)
-| Metric | Default Coefficients | Refitted Coefficients |
-|---|---:|---:|
-| Brier Score (lower is better) | ${testBefore.brierScore} | ${testAfter.brierScore} |
-| ECE (10 bins, lower is better) | ${testBefore.ece} | ${testAfter.ece} |
-| Base Top-3 Relevance Accuracy | ${(testBefore.baseAccuracy * 100).toFixed(1)}% | ${(testAfter.baseAccuracy * 100).toFixed(1)}% |
+## 2. Test Split Metrics (\`n = ${testAfter.n}\`, 1,000-sample Bootstrap 95% CI, 10 equal-mass bins)
+| Metric | Default [95% CI] | Refitted [95% CI] | Paired Diff (Refit − Default) [95% CI] |
+|---|---:|---:|---:|
+| Brier Score | ${testBefore.brierScore} [${bootstrap.defaultBrierCI.join(', ')}] | ${testAfter.brierScore} [${bootstrap.fittedBrierCI.join(', ')}] | [${bootstrap.pairedBrierDiffCI.join(', ')}] |
+| ECE (10 deciles) | ${testBefore.ece} [${bootstrap.defaultEceCI.join(', ')}] | ${testAfter.ece} [${bootstrap.fittedEceCI.join(', ')}] | [${bootstrap.pairedEceDiffCI.join(', ')}] |
 
-## 3. Reliability Table (Test Split, Refitted)
-| Confidence Bin | Count | Mean Predicted | Empirical Accuracy |
+## 3. Reliability Table (Test Split, 10 Equal-Mass Bins)
+| Decile Bin | Count | Mean Predicted | Empirical Accuracy |
 |---|---:|---:|---:|
 ${relRows}
 
-## 4. Coverage vs. Accuracy Curve (Test Split, Refitted)
-| Threshold | Coverage | Accuracy on Accepted |
+## 4. Coverage vs. Accuracy Curve (Default Coefficients)
+### On \`dev\` (\`n = ${devDefault.n}\`)
+| Threshold \`τ\` | Coverage | Accuracy on Accepted |
+|---|---:|---:|
+${devCurveRows}
+
+### On \`test\` (\`n = ${testBefore.n}\`)
+| Threshold \`τ\` | Coverage | Accuracy on Accepted |
 |---|---:|---:|
 ${curveRows}
 
@@ -343,7 +412,8 @@ ${curveRows}
 `;
 
   fs.writeFileSync(path.join(DOCS_DIR, 'calibration.md'), md);
-  console.log('✅ Phase 3 complete! Test Brier:', testBefore.brierScore, '→', testAfter.brierScore, '| ECE:', testBefore.ece, '→', testAfter.ece);
+  console.log('✅ T6 complete!', decision);
+  console.log('   Paired Brier Diff CI:', bootstrap.pairedBrierDiffCI, '| Paired ECE Diff CI:', bootstrap.pairedEceDiffCI);
 }
 
 main().catch((err) => {
