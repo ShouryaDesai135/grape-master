@@ -704,7 +704,20 @@ function ChatPage({ id: routeId }: { id?: string }) {
         formData.append("conversationId", id);
       }
 
-      const response = await sendChatMessage(formData);
+      let response: any;
+      try {
+        response = await sendChatMessage(formData);
+      } catch (firstErr: any) {
+        if (firstErr?.response?.status === 429 && firstErr?.response?.data?.error === "busy") {
+          const waitSec = Math.min(5, Math.max(1, Number(firstErr.response.data.retryAfterSec) || 3));
+          setLangBanner(`${t("serverBusyRetry")} (${waitSec}s)`);
+          await new Promise((r) => setTimeout(r, waitSec * 1000));
+          setLangBanner(null);
+          response = await sendChatMessage(formData);
+        } else {
+          throw firstErr;
+        }
+      }
 
       setMessages((current) => [
         ...current,

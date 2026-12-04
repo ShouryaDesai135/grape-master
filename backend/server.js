@@ -61,7 +61,7 @@ import {
   isVisionReady,
   isSubjectGateReady,
 } from './services/visionEngine.js';
-import { getVisionPool } from './services/visionPool.js';
+import { getVisionPool, VisionBusyError } from './services/visionPool.js';
 import { processRagQuery } from './services/ragAdvisoryEngine.js';
 import { correctGrammarAndSpelling, scrubPii } from './services/nlp.js';
 import { isSupportedLanguage, getEnabledLanguages } from './config/languages.js';
@@ -462,10 +462,24 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
 
     // 3. Image Analysis (CLIP Subject Gate + 7-class Leaf CNN via worker pool when enabled)
     if (imagePath) {
-      const usePool = process.env.USE_VISION_WORKER !== 'false' && process.env.NODE_ENV !== 'test';
-      cnnResult = usePool
-        ? await getVisionPool().analyzeImage(imagePath)
-        : await analyzeImage(imagePath);
+      try {
+        const usePool = process.env.USE_VISION_WORKER !== 'false' && process.env.NODE_ENV !== 'test';
+        cnnResult = usePool
+          ? await getVisionPool().analyzeImage(imagePath)
+          : await analyzeImage(imagePath);
+      } catch (err) {
+        if (err instanceof VisionBusyError || err?.code === 'busy') {
+          const retryAfterSec = err.retryAfterSec || 5;
+          res.setHeader('Retry-After', String(retryAfterSec));
+          return res.status(429).json({
+            success: false,
+            error: 'busy',
+            retryAfterSec,
+            message: `Vision queue is busy. Please retry in ${retryAfterSec} seconds.`,
+          });
+        }
+        throw err;
+      }
     }
 
     // 4. Build Farmer Vineyard Context from profile (farmer already loaded in consent gate)
