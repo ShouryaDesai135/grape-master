@@ -2,8 +2,8 @@
  * dataIngestion.js — Knowledge Base Chunking & Indexing
  * ═════════════════════════════════════════════════════
  *
- * Ingests placeholder Q&A pairs and the structured grape_dataset.json
- * (diseases + advisory FAQs) into multilingual embedding chunks.
+ * Ingests grape_dataset.json, farmer_qa_cleaned.json, and expert_verified_qa.json.
+ * Draft translations and sample Q&A files are never indexed.
  */
 
 import fs from 'fs';
@@ -18,9 +18,12 @@ import { normalizeText } from './nlp.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PLACEHOLDER_DATA_PATH = path.join(__dirname, '../data/placeholder_qa.json');
 const GRAPE_DATASET_PATH = path.join(__dirname, '../data/grape_dataset.json');
 const FARMER_QA_PATH = path.join(__dirname, '../data/farmer_qa_cleaned.json');
+const EXPERT_QA_PATH = path.join(__dirname, '../data/expert_verified_qa.json');
+
+export const PRODUCTION_KB_FILES = ['grape_dataset.json', 'farmer_qa_cleaned.json', 'expert_verified_qa.json'];
+export const FORBIDDEN_KB_FILES = ['hindi_qa_draft.json', 'placeholder_qa.json'];
 
 const LANGS = ['en', 'hi', 'mr'];
 
@@ -214,17 +217,51 @@ async function ingestFarmerQaDataset(existingBySource = {}) {
   return count;
 }
 
+const FORBIDDEN_SOURCES = ['placeholder', 'hindi_draft', 'hindi_qa_draft'];
+
+async function ingestExpertVerifiedFile(existingBySource = {}) {
+  if (!fs.existsSync(EXPERT_QA_PATH)) return 0;
+  let items;
+  try {
+    items = JSON.parse(fs.readFileSync(EXPERT_QA_PATH, 'utf-8'));
+  } catch (err) {
+    console.error('❌ Error parsing expert_verified_qa.json:', err);
+    return 0;
+  }
+  const validItems = (items || []).filter((item) => item.question && item.answer && item.verified !== false);
+  const hash = fileHash(EXPERT_QA_PATH);
+  if (existingBySource.expert_verified === validItems.length && validItems.length > 0 && getMeta('hash:expert_verified') === hash) {
+    return validItems.length;
+  }
+  clearQAEmbeddings('expert_verified');
+  let count = 0;
+  for (const item of validItems) {
+    const ok = await embedAndStore({
+      question: item.question,
+      answer: item.answer,
+      language: item.language || 'en',
+      category: item.category || 'expert_correction',
+      source: 'expert_verified',
+      meta: { verified: true, reviewId: item.reviewId || null },
+    });
+    if (ok) count++;
+  }
+  setMeta('hash:expert_verified', hash);
+  return count;
+}
+
 function fileHash(p) {
   try { return crypto.createHash('md5').update(fs.readFileSync(p)).digest('hex'); } catch { return 'missing'; }
 }
 
 /**
- * Full knowledge-base ingest: placeholder QAs + structured grape dataset + cleaned real farmer QAs.
+ * Production knowledge base: grape_dataset.json, farmer_qa_cleaned.json, expert_verified_qa.json.
+ * hindi_qa_draft.json and placeholder_qa.json are never read.
  * Skips re-embedding a source when its file hash and chunk count are unchanged.
- * If the embedding model or embedding strategy changed, EVERYTHING (incl. expert corrections) is re-embedded.
  */
 export async function ingestPlaceholderData() {
   console.log('📚 Starting knowledge base ingestion...');
+  for (const source of FORBIDDEN_SOURCES) clearQAEmbeddings(source);
 
   if (!isEmbeddingReady()) {
     console.warn('⚠️ Embedding engine is not ready. Skipping re-embedding and loading existing vector cache.');
@@ -254,33 +291,6 @@ export async function ingestPlaceholderData() {
 
   let total = 0;
 
-  if (fs.existsSync(PLACEHOLDER_DATA_PATH)) {
-    try {
-      const qaList = JSON.parse(fs.readFileSync(PLACEHOLDER_DATA_PATH, 'utf-8'));
-      let expectedPlaceholder = 0;
-      for (const item of qaList) {
-        if (item.question_en && item.answer_en) expectedPlaceholder++;
-        if (item.question_hi && item.answer_hi) expectedPlaceholder++;
-        if (item.question_mr && item.answer_mr) expectedPlaceholder++;
-      }
-      const hash = fileHash(PLACEHOLDER_DATA_PATH);
-      let n = 0;
-      if (existingBySource['placeholder'] === expectedPlaceholder && expectedPlaceholder > 0 && getMeta('hash:placeholder') === hash) {
-        n = expectedPlaceholder;
-      } else {
-        clearQAEmbeddings('placeholder');
-        n = await ingestFlatQaList(qaList, 'placeholder');
-        if (n > 0) setMeta('hash:placeholder', hash);
-      }
-      total += n;
-      console.log(`  ✓ placeholder_qa.json → ${n} chunks`);
-    } catch (err) {
-      console.error('❌ Error parsing placeholder_qa.json:', err);
-    }
-  } else {
-    console.warn('⚠️ placeholder_qa.json not found.');
-  }
-
   const datasetCount = await ingestGrapeDataset(existingBySource);
   total += datasetCount;
   if (datasetCount > 0) {
@@ -291,6 +301,12 @@ export async function ingestPlaceholderData() {
   total += farmerQaCount;
   if (farmerQaCount > 0) {
     console.log(`  ✓ farmer_qa_cleaned.json → ${farmerQaCount} chunks`);
+  }
+
+  const expertCount = await ingestExpertVerifiedFile(existingBySource);
+  total += expertCount;
+  if (expertCount > 0) {
+    console.log(`  ✓ expert_verified_qa.json → ${expertCount} chunks`);
   }
 
   // Re-embed expert corrections that were wiped by a model change

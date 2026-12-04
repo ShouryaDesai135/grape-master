@@ -77,11 +77,27 @@ const PORT = process.env.PORT || 5000;
 // MIDDLEWARE & SECURITY
 // ═══════════════════════════════════════════════════════════════
 
-if (process.env.NODE_ENV === 'production') {
-  if (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'CHANGE_ME_IN_PRODUCTION' || process.env.JWT_SECRET === 'change_this_to_a_long_random_string') {
-    console.error('❌ FATAL: JWT_SECRET must be set to a strong secret in production.');
-    process.exit(1);
+export function productionConfigError(env = process.env) {
+  if (env.NODE_ENV !== 'production') return null;
+  const secret = env.JWT_SECRET || '';
+  const banned = new Set(['CHANGE_ME_IN_PRODUCTION', 'change_this_to_a_long_random_string']);
+  if (!secret || banned.has(secret) || secret.length < 32) {
+    return 'JWT_SECRET must be a non-default secret of at least 32 characters in production.';
   }
+  return null;
+}
+
+const productionError = productionConfigError();
+if (productionError) {
+  console.error(`❌ FATAL: ${productionError}`);
+  process.exit(1);
+}
+
+export function computeReadiness({ nodeEnv, embeddingReady, chunksLoaded, cnnReady, clipReady }) {
+  const knowledgeReady = Boolean(embeddingReady && chunksLoaded > 0);
+  const visionReady = Boolean(cnnReady && clipReady);
+  const ready = nodeEnv === 'production' ? knowledgeReady && visionReady : knowledgeReady;
+  return { ready, visionRequired: nodeEnv === 'production', visionReady };
 }
 
 app.use(helmet({ crossOriginResourcePolicy: false }));
@@ -157,9 +173,16 @@ app.get('/health', (_req, res) => {
 });
 
 app.get('/ready', (_req, res) => {
-  const ready = isEmbeddingReady() && getCacheSize() > 0;
-  res.status(ready ? 200 : 503).json({
-    ready,
+  const status = computeReadiness({
+    nodeEnv: process.env.NODE_ENV || 'development',
+    embeddingReady: isEmbeddingReady(),
+    chunksLoaded: getCacheSize(),
+    cnnReady: isVisionReady(),
+    clipReady: isSubjectGateReady(),
+  });
+  res.status(status.ready ? 200 : 503).json({
+    ready: status.ready,
+    visionRequired: status.visionRequired,
     embeddingEngine: { ready: isEmbeddingReady(), model: EMBEDDING_MODEL },
     vectorStore: { chunksLoaded: getCacheSize() },
     visionEngine: { leafCnnReady: isVisionReady(), clipSubjectGateReady: isSubjectGateReady() },

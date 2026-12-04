@@ -678,7 +678,7 @@ export function getReviewedItems(limit = 500) {
 // QA EMBEDDING OPERATIONS (RAG Corpus)
 // ═══════════════════════════════════════════════════════════════
 
-export function insertQAEmbedding({ question, answer, language, category, vector, source = 'placeholder', meta = null, reviewQueueId = null }) {
+export function insertQAEmbedding({ question, answer, language, category, vector, source = 'grape_dataset', meta = null, reviewQueueId = null }) {
   return getDb().prepare(`
     INSERT INTO qa_embeddings (question, answer, language, category, vector, source, meta, review_queue_id)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)

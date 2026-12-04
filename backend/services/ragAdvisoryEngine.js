@@ -28,6 +28,41 @@ const WEIGHT_KEYWORD = parseFloat(process.env.WEIGHT_KEYWORD || '0.20');
 const WEIGHT_TEXT_RAG = parseFloat(process.env.WEIGHT_TEXT_RAG || '0.80');
 const WEIGHT_TEXT_KEYWORD = parseFloat(process.env.WEIGHT_TEXT_KEYWORD || '0.20');
 const DOSE_INTENTS = new Set(['treatment', 'fertilizer', 'growth_regulator', 'pest']);
+const DOSE_TEXT = /(\bdose\b|\bdosage\b|\bquantity\b|\bml\b|\blitre\b|\bliter\b|किती|कितना|मिली|प्रमाण)/i;
+
+export const UNVERIFIED_NOTICE = {
+  en: 'Not expert-verified. Consult an agronomist before you act on this.',
+  hi: 'यह विशेषज्ञ-सत्यापित नहीं है। कार्रवाई से पहले कृषि विशेषज्ञ से पूछें।',
+  mr: 'हे तज्ञ-पडताळलेले नाही. कृतीपूर्वी कृषी तज्ञाचा सल्ला घ्या.',
+};
+
+export function chunkIsUnverified(chunk) {
+  if (!chunk) return false;
+  if (chunk.verified === false) return true;
+  if (chunk.meta && typeof chunk.meta === 'object' && chunk.meta.verified === false) return true;
+  return false;
+}
+
+export function applyUnverifiedGuard({
+  chunks = [],
+  intent = '',
+  query = '',
+  finalConfidence,
+  threshold = CONFIDENCE_THRESHOLD,
+}) {
+  const unverified = chunks.filter(chunkIsUnverified);
+  if (!unverified.length) {
+    return { finalConfidence, safetyEscalation: false, notice: null };
+  }
+  const dose = DOSE_INTENTS.has(intent)
+    || DOSE_TEXT.test(query || '')
+    || unverified.some((chunk) => DOSE_TEXT.test(`${chunk.question || ''} ${chunk.answer || ''}`));
+  return {
+    finalConfidence: dose ? Math.min(finalConfidence, threshold - 0.01) : finalConfidence,
+    safetyEscalation: dose,
+    notice: UNVERIFIED_NOTICE,
+  };
+}
 
 /**
  * Rule-based follow-up resolution: very short messages ("what dose?", "organic option?")
@@ -70,7 +105,8 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
 
   // 2. Effective query: resolve follow-ups, add leaf CNN disease (only when subject is a grape leaf!), expand glossary
   let effectiveQuery = cleanQuery.length ? await resolveFollowUp(cleanQuery, conversationContext) : '';
-  const isLeafDiagnosis = cnnResult?.prediction && (!cnnResult.subjectType || cnnResult.subjectType === 'grape_leaf') && !cnnResult.notLeaf;
+  const visionUnavailable = Boolean(cnnResult?.unavailable);
+  const isLeafDiagnosis = !visionUnavailable && cnnResult?.prediction && (!cnnResult.subjectType || cnnResult.subjectType === 'grape_leaf') && !cnnResult.notLeaf;
   if (isLeafDiagnosis) {
     const diseaseName = String(cnnResult.prediction).replace(/_/g, ' ');
     effectiveQuery = effectiveQuery.length < 5
@@ -105,7 +141,7 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
   // 5. Confidence
   const ragConfidence = chunks.length ? retrievalConfidence(features) : 0;
   const keywordMatchScore = features.coverage;
-  const imageConfidence = cnnResult && cnnResult.confidence != null ? cnnResult.confidence : null;
+  const imageConfidence = !visionUnavailable && cnnResult && cnnResult.confidence != null ? cnnResult.confidence : null;
 
   let finalConfidence = (WEIGHT_TEXT_RAG * ragConfidence) + (WEIGHT_TEXT_KEYWORD * keywordMatchScore);
   if (imageConfidence != null && !cnnResult?.notLeaf) {
@@ -119,15 +155,25 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
     finalConfidence = Math.min(finalConfidence, CONFIDENCE_THRESHOLD - 0.01);
     safetyEscalation = true;
   }
-  if (cnnResult?.needsFollowUp || cnnResult?.notLeaf) {
+  if (cnnResult?.needsFollowUp || cnnResult?.notLeaf || visionUnavailable) {
     finalConfidence = Math.min(finalConfidence, CONFIDENCE_THRESHOLD - 0.05);
     safetyEscalation = true;
   }
 
-  const isFlagged = finalConfidence < CONFIDENCE_THRESHOLD;
+  const unverifiedGuard = applyUnverifiedGuard({
+    chunks,
+    intent: intentResult.intent,
+    query: `${cleanQuery || ''} ${effectiveQuery || ''}`,
+    finalConfidence,
+    threshold: CONFIDENCE_THRESHOLD,
+  });
+  finalConfidence = unverifiedGuard.finalConfidence;
+  if (unverifiedGuard.safetyEscalation) safetyEscalation = true;
+
+  const isFlagged = finalConfidence < CONFIDENCE_THRESHOLD || Boolean(unverifiedGuard.notice && unverifiedGuard.safetyEscalation);
 
   // 7. LLM synthesis (grounded, using grammar-corrected query for clarity)
-  const answer = await synthesizeResponse(
+  let answer = await synthesizeResponse(
     cleanQuery || userQuery || '',
     chunks,
     language,
@@ -135,6 +181,9 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
     cnnResult,
     farmerContext
   );
+  if (unverifiedGuard.notice) {
+    answer = `${answer}\n\n${unverifiedGuard.notice[language] || unverifiedGuard.notice.en}`;
+  }
 
   return {
     answer,

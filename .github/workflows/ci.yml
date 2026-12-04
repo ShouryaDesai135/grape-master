@@ -21,7 +21,7 @@ jobs:
           cache: 'npm'
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
-      - run: node --test tests/nlp.test.js tests/security_and_quality.test.js
+      - run: node --test tests/nlp.test.js tests/security_and_quality.test.js tests/vision_gate.test.js tests/kb_safety.test.js
         env:
           NODE_ENV: test
           JWT_SECRET: ci-test-jwt-secret-32-chars-minimum

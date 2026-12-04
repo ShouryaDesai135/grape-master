@@ -264,13 +264,15 @@ export async function synthesizeResponse(userQuery, retrievedChunks, language, c
 
   let cnnString = '';
   if (cnnResult) {
-    if (cnnResult.subjectType === 'low_quality') {
+    if (cnnResult.unavailable) {
+      cnnString = `\nIMAGE UNAVAILABLE: The subject gate or leaf model could not run (${cnnResult.reason || 'subject_gate_unavailable'}). Do NOT name a disease. Answer from the farmer's text only, ask for a clearer photo or follow-up details, and say the case is queued for an agronomist.`;
+    } else if (cnnResult.subjectType === 'low_quality') {
       cnnString = `\nIMAGE QUALITY GATE: Uploaded photo was rejected (${cnnResult.prediction || 'too blurry or poorly lit'}). Politely ask the farmer to retake a well-lit, focused photo of the grape leaf.`;
     } else if (cnnResult.notLeaf || cnnResult.subjectType === 'other') {
       cnnString = `\nIMAGEGATE: Uploaded photo is NOT a grape leaf, fruit, pest, or soil (detected: ${cnnResult.subjectLabel || 'unrelated object'}). Politely ask the farmer to upload a clear crop photo.`;
     } else if (['grape_berries', 'insect_pest', 'soil'].includes(cnnResult.subjectType)) {
       cnnString = `\nIMAGE SUBJECT TRIAGE: Photo shows **${cnnResult.subjectLabel}** (auto-diagnosis skipped for safety; queued for expert review). Label the guidance clearly as "possible, not a confirmed diagnosis", provide provisional guidance ONLY from the farmer's text & retrieved context, and end with 2-3 diagnostic follow-up questions about symptoms, crop stage, and spread.`;
-    } else {
+    } else if (cnnResult.prediction) {
       const alt = (cnnResult.alternatives || [])
         .slice(0, 2)
         .map((a) => `${a.label} ${(a.confidence * 100).toFixed(0)}%`)
@@ -394,6 +396,15 @@ export function structuredFallback(chunks, cnnResult, language = 'en') {
   const L = labels[language] || labels.en;
 
   // 1. Handle non-crop / unrelated image uploads cleanly
+  if (cnnResult?.unavailable) {
+    const down = {
+      en: `${L.diag} The photo could not be checked because the image gate is unavailable.\n${L.treat} Please send a clearer photo or describe the symptoms, variety, and days after pruning.\n${L.prev} This case is queued for an agronomist. ${chunks[0]?.answer || L.safety}`,
+      mr: `${L.diag} प्रतिमा तपासणी सध्या उपलब्ध नाही.\n${L.treat} कृपया स्पष्ट फोटो पाठवा किंवा लक्षणे, जात आणि छाटणीनंतरचे दिवस लिहा.\n${L.prev} हा प्रश्न तज्ञाकडे पाठवला आहे. ${chunks[0]?.answer || L.safety}`,
+      hi: `${L.diag} फोटो जाँच अभी उपलब्ध नहीं है।\n${L.treat} कृपया स्पष्ट फोटो भेजें या लक्षण, किस्म और छंटाई के बाद के दिन लिखें।\n${L.prev} यह मामला कृषि विशेषज्ञ के पास भेजा गया है। ${chunks[0]?.answer || L.safety}`,
+    };
+    return down[language] || down.en;
+  }
+
   if (cnnResult?.notLeaf || cnnResult?.subjectType === 'other') {
     const notCropMsg = {
       en: `${L.diag} The uploaded image does not appear to be a grape leaf, fruit bunch, pest, or vineyard soil.\n${L.treat} Please upload a clear, well-lit close-up photo of the affected vine leaf, grape bunch, or pest.\n${L.prev} ${chunks[0]?.answer || L.safety}`,
@@ -413,7 +424,7 @@ export function structuredFallback(chunks, cnnResult, language = 'en') {
         hi: `फोटो की पहचान **${cnnResult.subjectLabel}** के रूप में हुई है (कृषि विशेषज्ञ की समीक्षा हेतु भेजा गया है; आपके प्रश्न के आधार पर प्राथमिक जानकारी नीचे दी गई है)।`,
       };
       overviewLine = subjNotice[language] || subjNotice.en;
-    } else {
+    } else if (cnnResult.prediction) {
       const diseaseName = String(cnnResult.prediction).replace(/_/g, ' ');
       const pct = (cnnResult.confidence * 100).toFixed(0);
       const cnnText = {
