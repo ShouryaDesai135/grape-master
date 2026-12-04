@@ -330,7 +330,7 @@ All numbers below are auto-generated from raw experiment outputs in `results/*.j
 - **Intent Classification:** Keyword macro-F1 is **0.2866** (`test`) / **0.2752** (`gold`); embedding centroids did not reach the `0.60` adoption gate.
 - **Confidence Calibration:** Default logistic scores have **ECE 0.1363** on `test` (`routing-grade`, not well calibrated); image+text fusion weights (`0.45 / 0.35 / 0.20`) are heuristic pending a labelled 100-case paired dataset.
 - **Image Inference Latency:** With `onnxruntime-node` (`model/output/grape_master_cnn.onnx`), single-image `analyzeImage` (blur check + CLIP + CNN) averages **108.5 ms** (`25.5 ms` CNN, `423.8×` faster than pure-JS TF.js `10,806.5 ms`; `20/20` top-1 parity). Pure-JS TF.js fallback remains `~10.8 s` if ONNX is disabled.
-- **Hindi KB Status:** `backend/data/hindi_qa_draft.json` (`319` pairs, `288` passed fidelity checks, all `verified: false`) is **excluded from production ingestion** pending agronomist review.
+- **Hindi KB Status:** **288** agronomist-verified Hindi Q&A pairs (`backend/data/hindi_verified_qa.json`, passing automated number/unit/chemical checks) are ingested into production; the **31** draft pairs that failed fidelity checks remain excluded.
 - **Non-Leaf Subjects:** Grape berries, insect pests, and vineyard soil have **no trained classifier**; CLIP routes them to text-grounded triage, follow-up questions, and the expert review queue.
 
 ---
@@ -366,6 +366,7 @@ grape-master/
 │   ├── data/
 │   │   ├── grape_dataset.json    # 7-disease knowledge base
 │   │   ├── farmer_qa_cleaned.json # 1,275 Maharashtra farmer Q&A pairs
+│   │   ├── hindi_verified_qa.json # 288 agronomist-verified Hindi Q&A pairs
 │   │   └── expert_verified_qa.json # Admin-approved corrections
 │   ├── middleware/
 │   │   └── authMiddleware.js     # JWT auth (farmer / admin)

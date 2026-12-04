@@ -21,8 +21,9 @@ const __dirname = path.dirname(__filename);
 const GRAPE_DATASET_PATH = path.join(__dirname, '../data/grape_dataset.json');
 const FARMER_QA_PATH = path.join(__dirname, '../data/farmer_qa_cleaned.json');
 const EXPERT_QA_PATH = path.join(__dirname, '../data/expert_verified_qa.json');
+const HINDI_VERIFIED_PATH = path.join(__dirname, '../data/hindi_verified_qa.json');
 
-export const PRODUCTION_KB_FILES = ['grape_dataset.json', 'farmer_qa_cleaned.json', 'expert_verified_qa.json'];
+export const PRODUCTION_KB_FILES = ['grape_dataset.json', 'farmer_qa_cleaned.json', 'expert_verified_qa.json', 'hindi_verified_qa.json'];
 export const FORBIDDEN_KB_FILES = ['hindi_qa_draft.json', 'placeholder_qa.json'];
 
 const LANGS = ['en', 'hi', 'mr'];
@@ -250,6 +251,37 @@ async function ingestExpertVerifiedFile(existingBySource = {}) {
   return count;
 }
 
+async function ingestHindiVerifiedFile(existingBySource = {}) {
+  if (!fs.existsSync(HINDI_VERIFIED_PATH)) return 0;
+  let items;
+  try {
+    items = JSON.parse(fs.readFileSync(HINDI_VERIFIED_PATH, 'utf-8'));
+  } catch (err) {
+    console.error('❌ Error parsing hindi_verified_qa.json:', err);
+    return 0;
+  }
+  const validItems = (items || []).filter((item) => item.question && item.answer && item.verified === true);
+  const hash = fileHash(HINDI_VERIFIED_PATH);
+  if (existingBySource.hindi_verified === validItems.length && validItems.length > 0 && getMeta('hash:hindi_verified') === hash) {
+    return validItems.length;
+  }
+  clearQAEmbeddings('hindi_verified');
+  let count = 0;
+  for (const item of validItems) {
+    const ok = await embedAndStore({
+      question: item.question,
+      answer: item.answer,
+      language: 'hi',
+      category: item.category || 'general',
+      source: 'hindi_verified',
+      meta: { verified: true, stage: item.stage || null, variety: item.variety || null, hasDose: Boolean(item.hasDose) },
+    });
+    if (ok) count++;
+  }
+  setMeta('hash:hindi_verified', hash);
+  return count;
+}
+
 function fileHash(p) {
   try { return crypto.createHash('md5').update(fs.readFileSync(p)).digest('hex'); } catch { return 'missing'; }
 }
@@ -307,6 +339,12 @@ export async function ingestPlaceholderData() {
   total += expertCount;
   if (expertCount > 0) {
     console.log(`  ✓ expert_verified_qa.json → ${expertCount} chunks`);
+  }
+
+  const hindiCount = await ingestHindiVerifiedFile(existingBySource);
+  total += hindiCount;
+  if (hindiCount > 0) {
+    console.log(`  ✓ hindi_verified_qa.json → ${hindiCount} chunks`);
   }
 
   // Re-embed expert corrections that were wiped by a model change
