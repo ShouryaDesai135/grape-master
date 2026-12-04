@@ -463,7 +463,9 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
     // 3. Image Analysis (CLIP Subject Gate + 7-class Leaf CNN via worker pool when enabled)
     if (imagePath) {
       try {
-        const usePool = process.env.USE_VISION_WORKER !== 'false' && process.env.NODE_ENV !== 'test';
+        // T8 Decision: inline default (lower conc=20 text p95 & ~415MB lower RSS than pool_2);
+        // set USE_VISION_WORKER=true to opt into worker_threads pool.
+        const usePool = process.env.USE_VISION_WORKER === 'true' && process.env.NODE_ENV !== 'test';
         cnnResult = usePool
           ? await getVisionPool().analyzeImage(imagePath)
           : await analyzeImage(imagePath);
@@ -751,7 +753,7 @@ export async function initializeApp() {
   initLLM();
   await initEmbeddingEngine();
   await ingestPlaceholderData();
-  if (process.env.USE_VISION_WORKER !== 'false' && process.env.NODE_ENV !== 'test') {
+  if (process.env.USE_VISION_WORKER === 'true' && process.env.NODE_ENV !== 'test') {
     await getVisionPool().init();
   } else {
     await initVisionEngine();
