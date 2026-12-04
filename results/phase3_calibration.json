@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T12:05:48.723Z",
+  "timestamp": "2026-12-04T12:53:59.691Z",
   "defaultCalibration": {
     "bias": -4.2,
     "vec": 6,
@@ -12,71 +12,177 @@
     "coverage": 1.9585,
     "margin": -0.0947
   },
+  "devDefault": {
+    "n": 221,
+    "baseAccuracy": 0.5023,
+    "brierScore": 0.2151,
+    "ece": 0.1275,
+    "reliability": [
+      {
+        "bin": "decile_1 (0.05-0.16)",
+        "count": 22,
+        "meanPred": 0.0912,
+        "actualAcc": 0
+      },
+      {
+        "bin": "decile_2 (0.17-0.27)",
+        "count": 22,
+        "meanPred": 0.2237,
+        "actualAcc": 0.3182
+      },
+      {
+        "bin": "decile_3 (0.27-0.37)",
+        "count": 22,
+        "meanPred": 0.3292,
+        "actualAcc": 0.3636
+      },
+      {
+        "bin": "decile_4 (0.37-0.42)",
+        "count": 22,
+        "meanPred": 0.3989,
+        "actualAcc": 0.6818
+      },
+      {
+        "bin": "decile_5 (0.42-0.47)",
+        "count": 22,
+        "meanPred": 0.4476,
+        "actualAcc": 0.5909
+      },
+      {
+        "bin": "decile_6 (0.48-0.53)",
+        "count": 22,
+        "meanPred": 0.5018,
+        "actualAcc": 0.2273
+      },
+      {
+        "bin": "decile_7 (0.53-0.59)",
+        "count": 22,
+        "meanPred": 0.563,
+        "actualAcc": 0.6818
+      },
+      {
+        "bin": "decile_8 (0.59-0.65)",
+        "count": 22,
+        "meanPred": 0.6219,
+        "actualAcc": 0.6818
+      },
+      {
+        "bin": "decile_9 (0.66-0.72)",
+        "count": 22,
+        "meanPred": 0.6912,
+        "actualAcc": 0.7727
+      },
+      {
+        "bin": "decile_10 (0.72-0.86)",
+        "count": 23,
+        "meanPred": 0.7906,
+        "actualAcc": 0.6957
+      }
+    ],
+    "coverageVsAccuracy": [
+      {
+        "threshold": 0.5,
+        "coverage": 0.4615,
+        "accuracy": 0.6471,
+        "acceptedCount": 102
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.2986,
+        "accuracy": 0.7121,
+        "acceptedCount": 66
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.1403,
+        "accuracy": 0.7097,
+        "acceptedCount": 31
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.086,
+        "accuracy": 0.6842,
+        "acceptedCount": 19
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.0407,
+        "accuracy": 0.4444,
+        "acceptedCount": 9
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0,
+        "accuracy": 0,
+        "acceptedCount": 0
+      }
+    ]
+  },
   "devAfter": {
     "n": 221,
     "baseAccuracy": 0.5023,
     "brierScore": 0.2112,
-    "ece": 0.1369,
+    "ece": 0.1215,
     "reliability": [
       {
-        "bin": "0.0-0.1",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
-      },
-      {
-        "bin": "0.1-0.2",
-        "count": 3,
-        "meanPred": 0.1944,
+        "bin": "decile_1 (0.19-0.30)",
+        "count": 22,
+        "meanPred": 0.2408,
         "actualAcc": 0
       },
       {
-        "bin": "0.2-0.3",
-        "count": 18,
-        "meanPred": 0.245,
-        "actualAcc": 0
+        "bin": "decile_2 (0.31-0.39)",
+        "count": 22,
+        "meanPred": 0.3561,
+        "actualAcc": 0.1818
       },
       {
-        "bin": "0.3-0.4",
-        "count": 30,
-        "meanPred": 0.3626,
-        "actualAcc": 0.1667
+        "bin": "decile_3 (0.39-0.43)",
+        "count": 22,
+        "meanPred": 0.4068,
+        "actualAcc": 0.5455
       },
       {
-        "bin": "0.4-0.5",
-        "count": 61,
-        "meanPred": 0.4477,
-        "actualAcc": 0.5902
-      },
-      {
-        "bin": "0.5-0.6",
-        "count": 56,
-        "meanPred": 0.5556,
+        "bin": "decile_4 (0.43-0.45)",
+        "count": 22,
+        "meanPred": 0.4374,
         "actualAcc": 0.5
       },
       {
-        "bin": "0.6-0.7",
-        "count": 31,
-        "meanPred": 0.6391,
-        "actualAcc": 0.8387
+        "bin": "decile_5 (0.45-0.50)",
+        "count": 22,
+        "meanPred": 0.4764,
+        "actualAcc": 0.6364
       },
       {
-        "bin": "0.7-0.8",
-        "count": 20,
-        "meanPred": 0.7494,
-        "actualAcc": 0.7
+        "bin": "decile_6 (0.50-0.55)",
+        "count": 22,
+        "meanPred": 0.5227,
+        "actualAcc": 0.4091
       },
       {
-        "bin": "0.8-0.9",
-        "count": 2,
-        "meanPred": 0.8041,
-        "actualAcc": 1
+        "bin": "decile_7 (0.55-0.58)",
+        "count": 22,
+        "meanPred": 0.5615,
+        "actualAcc": 0.5
       },
       {
-        "bin": "0.9-1.0",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
+        "bin": "decile_8 (0.58-0.62)",
+        "count": 22,
+        "meanPred": 0.5971,
+        "actualAcc": 0.7273
+      },
+      {
+        "bin": "decile_9 (0.62-0.69)",
+        "count": 22,
+        "meanPred": 0.6471,
+        "actualAcc": 0.7727
+      },
+      {
+        "bin": "decile_10 (0.70-0.81)",
+        "count": 23,
+        "meanPred": 0.7518,
+        "actualAcc": 0.7391
       }
     ],
     "coverageVsAccuracy": [
@@ -87,22 +193,10 @@
         "acceptedCount": 109
       },
       {
-        "threshold": 0.55,
-        "coverage": 0.4027,
-        "accuracy": 0.6854,
-        "acceptedCount": 89
-      },
-      {
         "threshold": 0.6,
         "coverage": 0.2398,
         "accuracy": 0.7925,
         "acceptedCount": 53
-      },
-      {
-        "threshold": 0.65,
-        "coverage": 0.1312,
-        "accuracy": 0.7586,
-        "acceptedCount": 29
       },
       {
         "threshold": 0.7,
@@ -123,12 +217,6 @@
         "acceptedCount": 2
       },
       {
-        "threshold": 0.85,
-        "coverage": 0,
-        "accuracy": 0,
-        "acceptedCount": 0
-      },
-      {
         "threshold": 0.9,
         "coverage": 0,
         "accuracy": 0,
@@ -140,67 +228,67 @@
     "n": 211,
     "baseAccuracy": 0.5545,
     "brierScore": 0.2423,
-    "ece": 0.1363,
+    "ece": 0.1286,
     "reliability": [
       {
-        "bin": "0.0-0.1",
-        "count": 3,
-        "meanPred": 0.0661,
-        "actualAcc": 0
-      },
-      {
-        "bin": "0.1-0.2",
-        "count": 16,
-        "meanPred": 0.1373,
-        "actualAcc": 0.0625
-      },
-      {
-        "bin": "0.2-0.3",
-        "count": 14,
-        "meanPred": 0.2446,
-        "actualAcc": 0.4286
-      },
-      {
-        "bin": "0.3-0.4",
+        "bin": "decile_1 (0.04-0.21)",
         "count": 21,
-        "meanPred": 0.3588,
-        "actualAcc": 0.5238
+        "meanPred": 0.1339,
+        "actualAcc": 0.1429
       },
       {
-        "bin": "0.4-0.5",
-        "count": 57,
-        "meanPred": 0.4538,
-        "actualAcc": 0.5965
+        "bin": "decile_2 (0.21-0.35)",
+        "count": 21,
+        "meanPred": 0.2843,
+        "actualAcc": 0.4762
       },
       {
-        "bin": "0.5-0.6",
-        "count": 43,
-        "meanPred": 0.5457,
-        "actualAcc": 0.6744
+        "bin": "decile_3 (0.36-0.43)",
+        "count": 21,
+        "meanPred": 0.395,
+        "actualAcc": 0.4762
       },
       {
-        "bin": "0.6-0.7",
-        "count": 33,
-        "meanPred": 0.6359,
-        "actualAcc": 0.697
+        "bin": "decile_4 (0.43-0.46)",
+        "count": 21,
+        "meanPred": 0.4407,
+        "actualAcc": 0.619
       },
       {
-        "bin": "0.7-0.8",
-        "count": 15,
-        "meanPred": 0.7499,
-        "actualAcc": 0.6
+        "bin": "decile_5 (0.46-0.49)",
+        "count": 21,
+        "meanPred": 0.4737,
+        "actualAcc": 0.619
       },
       {
-        "bin": "0.8-0.9",
-        "count": 9,
-        "meanPred": 0.8227,
-        "actualAcc": 0.4444
+        "bin": "decile_6 (0.49-0.53)",
+        "count": 21,
+        "meanPred": 0.5084,
+        "actualAcc": 0.7143
       },
       {
-        "bin": "0.9-1.0",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
+        "bin": "decile_7 (0.54-0.58)",
+        "count": 21,
+        "meanPred": 0.5523,
+        "actualAcc": 0.619
+      },
+      {
+        "bin": "decile_8 (0.58-0.63)",
+        "count": 21,
+        "meanPred": 0.6078,
+        "actualAcc": 0.7143
+      },
+      {
+        "bin": "decile_9 (0.63-0.71)",
+        "count": 21,
+        "meanPred": 0.6559,
+        "actualAcc": 0.6667
+      },
+      {
+        "bin": "decile_10 (0.72-0.84)",
+        "count": 22,
+        "meanPred": 0.7834,
+        "actualAcc": 0.5
       }
     ],
     "coverageVsAccuracy": [
@@ -211,22 +299,10 @@
         "acceptedCount": 100
       },
       {
-        "threshold": 0.55,
-        "coverage": 0.346,
-        "accuracy": 0.6027,
-        "acceptedCount": 73
-      },
-      {
         "threshold": 0.6,
         "coverage": 0.2701,
         "accuracy": 0.6316,
         "acceptedCount": 57
-      },
-      {
-        "threshold": 0.65,
-        "coverage": 0.1517,
-        "accuracy": 0.5938,
-        "acceptedCount": 32
       },
       {
         "threshold": 0.7,
@@ -247,12 +323,6 @@
         "acceptedCount": 9
       },
       {
-        "threshold": 0.85,
-        "coverage": 0,
-        "accuracy": 0,
-        "acceptedCount": 0
-      },
-      {
         "threshold": 0.9,
         "coverage": 0,
         "accuracy": 0,
@@ -264,67 +334,67 @@
     "n": 211,
     "baseAccuracy": 0.5545,
     "brierScore": 0.2342,
-    "ece": 0.1333,
+    "ece": 0.1205,
     "reliability": [
       {
-        "bin": "0.0-0.1",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
+        "bin": "decile_1 (0.19-0.33)",
+        "count": 21,
+        "meanPred": 0.2736,
+        "actualAcc": 0.1429
       },
       {
-        "bin": "0.1-0.2",
-        "count": 1,
-        "meanPred": 0.1872,
-        "actualAcc": 0
+        "bin": "decile_2 (0.33-0.41)",
+        "count": 21,
+        "meanPred": 0.3806,
+        "actualAcc": 0.381
       },
       {
-        "bin": "0.2-0.3",
-        "count": 15,
-        "meanPred": 0.2637,
-        "actualAcc": 0
+        "bin": "decile_3 (0.41-0.45)",
+        "count": 21,
+        "meanPred": 0.4339,
+        "actualAcc": 0.619
       },
       {
-        "bin": "0.3-0.4",
-        "count": 20,
-        "meanPred": 0.3582,
-        "actualAcc": 0.35
+        "bin": "decile_4 (0.45-0.48)",
+        "count": 21,
+        "meanPred": 0.4693,
+        "actualAcc": 0.619
       },
       {
-        "bin": "0.4-0.5",
-        "count": 64,
-        "meanPred": 0.4573,
-        "actualAcc": 0.6406
+        "bin": "decile_5 (0.48-0.50)",
+        "count": 21,
+        "meanPred": 0.4942,
+        "actualAcc": 0.6667
       },
       {
-        "bin": "0.5-0.6",
-        "count": 67,
-        "meanPred": 0.5432,
-        "actualAcc": 0.6567
+        "bin": "decile_6 (0.50-0.53)",
+        "count": 21,
+        "meanPred": 0.5173,
+        "actualAcc": 0.6667
       },
       {
-        "bin": "0.6-0.7",
-        "count": 35,
-        "meanPred": 0.6393,
-        "actualAcc": 0.5429
+        "bin": "decile_7 (0.53-0.56)",
+        "count": 21,
+        "meanPred": 0.5459,
+        "actualAcc": 0.5714
       },
       {
-        "bin": "0.7-0.8",
-        "count": 8,
-        "meanPred": 0.7384,
-        "actualAcc": 0.625
+        "bin": "decile_8 (0.56-0.60)",
+        "count": 21,
+        "meanPred": 0.5789,
+        "actualAcc": 0.7619
       },
       {
-        "bin": "0.8-0.9",
-        "count": 1,
-        "meanPred": 0.81,
-        "actualAcc": 1
+        "bin": "decile_9 (0.60-0.64)",
+        "count": 21,
+        "meanPred": 0.6219,
+        "actualAcc": 0.4762
       },
       {
-        "bin": "0.9-1.0",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
+        "bin": "decile_10 (0.64-0.81)",
+        "count": 22,
+        "meanPred": 0.7016,
+        "actualAcc": 0.6364
       }
     ],
     "coverageVsAccuracy": [
@@ -335,22 +405,10 @@
         "acceptedCount": 111
       },
       {
-        "threshold": 0.55,
-        "coverage": 0.3365,
-        "accuracy": 0.6338,
-        "acceptedCount": 71
-      },
-      {
         "threshold": 0.6,
         "coverage": 0.2085,
         "accuracy": 0.5682,
         "acceptedCount": 44
-      },
-      {
-        "threshold": 0.65,
-        "coverage": 0.0948,
-        "accuracy": 0.65,
-        "acceptedCount": 20
       },
       {
         "threshold": 0.7,
@@ -371,12 +429,6 @@
         "acceptedCount": 1
       },
       {
-        "threshold": 0.85,
-        "coverage": 0,
-        "accuracy": 0,
-        "acceptedCount": 0
-      },
-      {
         "threshold": 0.9,
         "coverage": 0,
         "accuracy": 0,
@@ -388,67 +440,67 @@
     "n": 118,
     "baseAccuracy": 0.5932,
     "brierScore": 0.2235,
-    "ece": 0.0671,
+    "ece": 0.1123,
     "reliability": [
       {
-        "bin": "0.0-0.1",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
-      },
-      {
-        "bin": "0.1-0.2",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
-      },
-      {
-        "bin": "0.2-0.3",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
-      },
-      {
-        "bin": "0.3-0.4",
+        "bin": "decile_1 (0.32-0.40)",
         "count": 11,
         "meanPred": 0.3649,
         "actualAcc": 0.3636
       },
       {
-        "bin": "0.4-0.5",
-        "count": 39,
-        "meanPred": 0.4581,
-        "actualAcc": 0.4615
+        "bin": "decile_2 (0.40-0.44)",
+        "count": 12,
+        "meanPred": 0.4203,
+        "actualAcc": 0.5
       },
       {
-        "bin": "0.5-0.6",
-        "count": 35,
-        "meanPred": 0.5451,
-        "actualAcc": 0.6286
+        "bin": "decile_3 (0.44-0.47)",
+        "count": 12,
+        "meanPred": 0.4611,
+        "actualAcc": 0.3333
       },
       {
-        "bin": "0.6-0.7",
-        "count": 27,
-        "meanPred": 0.6221,
-        "actualAcc": 0.7407
+        "bin": "decile_4 (0.47-0.49)",
+        "count": 12,
+        "meanPred": 0.4834,
+        "actualAcc": 0.4167
       },
       {
-        "bin": "0.7-0.8",
-        "count": 6,
-        "meanPred": 0.7249,
-        "actualAcc": 1
+        "bin": "decile_5 (0.49-0.52)",
+        "count": 12,
+        "meanPred": 0.508,
+        "actualAcc": 0.5
       },
       {
-        "bin": "0.8-0.9",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
+        "bin": "decile_6 (0.52-0.55)",
+        "count": 11,
+        "meanPred": 0.5359,
+        "actualAcc": 0.7273
       },
       {
-        "bin": "0.9-1.0",
-        "count": 0,
-        "meanPred": null,
-        "actualAcc": null
+        "bin": "decile_7 (0.55-0.58)",
+        "count": 12,
+        "meanPred": 0.5669,
+        "actualAcc": 0.8333
+      },
+      {
+        "bin": "decile_8 (0.58-0.61)",
+        "count": 12,
+        "meanPred": 0.6029,
+        "actualAcc": 0.5833
+      },
+      {
+        "bin": "decile_9 (0.61-0.62)",
+        "count": 12,
+        "meanPred": 0.6174,
+        "actualAcc": 0.75
+      },
+      {
+        "bin": "decile_10 (0.62-0.78)",
+        "count": 12,
+        "meanPred": 0.6896,
+        "actualAcc": 0.9167
       }
     ],
     "coverageVsAccuracy": [
@@ -459,22 +511,10 @@
         "acceptedCount": 68
       },
       {
-        "threshold": 0.55,
-        "coverage": 0.4153,
-        "accuracy": 0.7551,
-        "acceptedCount": 49
-      },
-      {
         "threshold": 0.6,
         "coverage": 0.2797,
         "accuracy": 0.7879,
         "acceptedCount": 33
-      },
-      {
-        "threshold": 0.65,
-        "coverage": 0.0763,
-        "accuracy": 1,
-        "acceptedCount": 9
       },
       {
         "threshold": 0.7,
@@ -495,12 +535,6 @@
         "acceptedCount": 0
       },
       {
-        "threshold": 0.85,
-        "coverage": 0,
-        "accuracy": 0,
-        "acceptedCount": 0
-      },
-      {
         "threshold": 0.9,
         "coverage": 0,
         "accuracy": 0,
@@ -508,6 +542,34 @@
       }
     ]
   },
+  "bootstrap": {
+    "defaultBrierCI": [
+      0.2203,
+      0.2658
+    ],
+    "fittedBrierCI": [
+      0.22,
+      0.2497
+    ],
+    "pairedBrierDiffCI": [
+      -0.0219,
+      0.0045
+    ],
+    "defaultEceCI": [
+      0.1037,
+      0.2101
+    ],
+    "fittedEceCI": [
+      0.0936,
+      0.2001
+    ],
+    "pairedEceDiffCI": [
+      -0.0634,
+      0.0467
+    ]
+  },
+  "decision": "REVERT / KEEP DEFAULT_CALIBRATION: refitting gave no statistically significant improvement (paired 95% CI includes 0). Confidence is routing-grade, not well calibrated.",
+  "keepDefault": true,
   "fusionSensitivity": [
     {
       "name": "current_default",
@@ -531,5 +593,5 @@
       "passRateAt075With080Cnn": 0.0209
     }
   ],
-  "fusionNote": "Image fusion weights (0.45/0.35/0.20) are heuristic pending a 100-case paired image+text dataset."
+  "fusionNote": "Image fusion weights (0.45/0.35/0.20) are heuristic and uncalibrated pending a labelled 100-case image+text dataset."
 }
