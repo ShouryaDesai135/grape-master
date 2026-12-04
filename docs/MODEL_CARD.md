@@ -1,7 +1,7 @@
 # Grape Master — Vision & Advisory Model Card
 
 ## 1. Model Overview
-- **Leaf Disease Classifier**: Custom 7-class Convolutional Neural Network (`grape-cnn-v1+clip-gate`) exported to TensorFlow.js (`model/output/tfjs_model/model.json`).
+- **Leaf Disease Classifier**: Custom 7-class Convolutional Neural Network (`grape-cnn-v1+clip-gate`) running via `onnxruntime-node` (`model/output/grape_master_cnn.onnx`, `25.5 ms` avg CNN / `108.5 ms` full pipeline, `20/20` top-1 parity with TF.js `model/output/tfjs_model/model.json`).
 - **Subject Gate**: Zero-shot CLIP (`Xenova/clip-vit-base-patch32`) classifying uploaded images into `grape_leaf`, `grape_berries`, `insect_pest`, `soil`, or `other`.
 - **Multilingual Embeddings**: `Xenova/paraphrase-multilingual-MiniLM-L12-v2` (384-dim) over 1,425+ curated Maharashtra viticulture Q&A chunks.
 - **Response Synthesis**: Provider-agnostic LLM synthesizer with automatic failover (`Gemini` ↔ `Groq`), timeout/retry protection, per-provider circuit breaker, and deterministic structured fallback.
