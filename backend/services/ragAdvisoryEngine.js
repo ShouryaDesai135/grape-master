@@ -21,7 +21,7 @@ import { hybridSearch, retrievalConfidence } from './vectorStore.js';
 import { synthesizeResponse, rewriteFollowUp } from './llmSynthesizer.js';
 import { normalizeText, scrubPii, correctGrammarAndSpelling, expandQuery, detectLanguage, classifyIntent, tokenize } from './nlp.js';
 
-const CONFIDENCE_THRESHOLD = parseFloat(process.env.CONFIDENCE_THRESHOLD || '0.75');
+const CONFIDENCE_THRESHOLD = parseFloat(process.env.CONFIDENCE_THRESHOLD || '0.60');
 const WEIGHT_CNN = parseFloat(process.env.WEIGHT_CNN || '0.45');
 const WEIGHT_RAG = parseFloat(process.env.WEIGHT_RAG || '0.35');
 const WEIGHT_KEYWORD = parseFloat(process.env.WEIGHT_KEYWORD || '0.20');
