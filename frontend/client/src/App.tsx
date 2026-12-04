@@ -1464,8 +1464,8 @@ function friendlyFirebaseError(code: string): string {
 }
 
 function AdminLogin() {
-  const [email, setEmail] = useState("admin@grapemaster.ai");
-  const [password, setPassword] = useState("admin123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [, navigate] = useLocation();
@@ -1493,23 +1493,17 @@ function AdminLogin() {
     setLoading(false);
   };
 
-  return <div className="auth-page" style={{ justifyContent: 'center', background: '#f7f8f2' }}>
-    <div className="auth-form-wrap" style={{ maxWidth: '420px', width: '100%', margin: '0 auto', padding: '28px', background: '#ffffff', borderRadius: '16px', boxShadow: '0 8px 30px rgba(0,0,0,0.06)' }}>
+  return <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', background: '#f7f8f2' }}>
+    <div className="auth-form-wrap" style={{ maxWidth: '420px', width: '100%', margin: '0 auto', padding: '32px 28px', background: '#ffffff', borderRadius: '16px', boxShadow: '0 8px 30px rgba(0,0,0,0.06)', border: '1px solid #e6ece3' }}>
       <div className="auth-heading">
         <span className="auth-heading-icon" style={{ background: '#e7f0eb', color: '#176b4d' }}><ShieldCheck size={20} /></span>
         <h2>Admin Portal</h2>
         <p>Viticulture agronomy review & model telemetry workspace.</p>
       </div>
 
-      <div style={{ padding: '10px 14px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', fontSize: '13px', color: '#166534', marginBottom: '16px' }}>
-        <strong>Pre-filled Admin Credentials:</strong><br />
-        Email: <code>admin@grapemaster.ai</code><br />
-        Password: <code>admin123</code>
-      </div>
-
       <form onSubmit={submit} className="auth-form">
-        <label>Work Email<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="admin@grapemaster.ai" /></label>
-        <label>Password<input required type="password" value={password} onChange={e => setPassword(e.target.value)} /></label>
+        <label>Work Email<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Enter admin email" autoComplete="email" /></label>
+        <label>Password<input required type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" autoComplete="current-password" /></label>
         {error && <p className="form-error">{error}</p>}
         <button className="primary-btn auth-submit" disabled={loading} style={{ background: '#176b4d' }}>{loading ? <span className="spinner" /> : "Sign in to Admin Dashboard"}</button>
       </form>
