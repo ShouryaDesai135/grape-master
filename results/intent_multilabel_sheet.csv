@@ -1,301 +1,301 @@
 ﻿id,split,language,original_category,question,suggested_intents,verified_intents,notes
-276,eval_kb,mr,irrigation,पावसाने पान लय फाटलेले आहेत माणिक चमन चे त्याला उपाय काय करावे,disease|general,,
-543,eval_kb,mr,irrigation,हा कोणता रोग आहे काडी जळाली आहे,disease,,
-81,eval_kb,mr,fertilizer,काडीतील lignin लेव्हल वाढवण्यासाठी काय करावे ?,growth_regulator|fertilizer,,
-389,eval_kb,en,fertilizer,sir 15-20 percent phut shenda maryla pasun khup lahan ahe Ani rahilyali stop karayla aliy so konta spray ki a drip ne konte khat dyave,fertilizer|growth_regulator|pruning,,
-1203,eval_kb,mr,pruning,"बोर्डो मध्ये चि. झिंक , आणि गुळ घेण्याचा काय उद्देश असतो",fertilizer|disease,,
-501,eval_kb,mr,growth_regulator,The garden has been fertilized but the soil is not getting thick. What measures should be taken for this?........................sabkin putat nahi. सबकीं पुथन्या काय उपय्या योजना केल्या पाहीजे,fertilizer|general,,
-1229,eval_kb,mr,fertilizer,1) माझं बाग आता 90 दिवस झाले आहेत तर मी 6 ba आणि uracil चे फवारणी घेऊ का ? 2) बागेत एका बाजूला शेंडा वाढ चांगली आहे तर दुसऱ्या बाजूला शेंडा वाढ काहीच नाही . काय करावे ?,growth_regulator|pruning,,
-89,eval_kb,mr,disease,विश्रांती काळातील कामे टाका,pruning|general,,
-1161,eval_kb,mr,fertilizer,पाऊस रोज होत आसल्याने कोनते स्प्रे घेने आवश्यक आहे व गर्भधारणेसाठी आडचन येऊ नये यासाठी,disease|growth_regulator|irrigation,,
-955,eval_kb,mr,fertilizer,जास्त प्रमाणात पाऊस चालू आहे . त्यामुळे कुठल्याही प्रकारची फवारणी शक्य होत नाही. पाने खराब होत आहे तसेच काडी पक्वता कमी आहे काय उपाय करता येईल,disease|growth_regulator|irrigation,,
-585,eval_kb,mr,general,गराचा पाऊस झालाय? पाने फाटलीत kay करावे?,disease|general,,
-238,eval_kb,en,growth_regulator,sir.manay var barik kale tipke desat ahet upay sanga,disease,,
-616,eval_kb,mr,general,sop व mop यामध्ये फरक काय,fertilizer,,
-1070,eval_kb,mr,fertilizer,प्लॉट सबकेन करायचा आहे पण 30% रान शेंडा चालू राहिला नाही खाली फोटो टाकलेले आहे,growth_regulator|pruning,,
-922,eval_kb,mr,irrigation,"काही ठिकाणी आळया झाल्या आहेत, उपाय सांगा",pest,,
-859,eval_kb,mr,general,काय फवारावे लागेल साहेब,general,,
-86,eval_kb,mr,general,"नमस्कार सर, आपले schedule लाँग केन नुसार update करता का ?",pruning|general,,
-1022,eval_kb,mr,pruning,छाटणीला 50 दिवस झालेत बाग थांबलेली आहे मुळीसाठी काय सोडावे एक स्टाफ झालेला आहे,fertilizer|irrigation,,
-1136,eval_kb,mr,general,फवारणीसाठी पाण्याचा pH किती पाहिजे,general,,
-757,eval_kb,mr,growth_regulator,घडाचे देठमध्ये चीर पडत आहे,disease|growth_regulator,,
-895,eval_kb,mr,disease,छाटणी 15 ऑक्टोंबर नंतर आहे तर दोन महिना मध्ये कोणती कामे बागेमध्ये करावीत,pruning|general,,
-934,eval_kb,mr,irrigation,"रातभर पाऊस पडत आहे, कोणता स्प्रे घेतला पाहिजे",disease|irrigation,,
-253,eval_kb,en,growth_regulator,10 september chhathi chalel ka,pruning,,
-1137,eval_kb,en,fertilizer,TIBA sobat chi feras+ magnesium sulphate chalel ka,fertilizer|growth_regulator,,
-132,eval_kb,mr,general,माल. हार्वेस्टिंग करते वेळेस मोठ्या आळी तयार होत आहे तर ते आळी होऊ नये म्हणून कोणते औषध मारावे . आळी तयार होऊ नये म्हणून कितव्या दिवशी औषध आळी साठी मारावे.,pest,,
-821,eval_kb,mr,irrigation,गरम डावरील काळी काजळी धुण्यासाठी उपाय सांगा,disease|pest,,
-790,eval_kb,mr,fertilizer,13:0:45 + chelated magnesium फवारले तर चालेल का? प्रमाण किती,fertilizer,,
-686,eval_kb,en,irrigation,pane pivli padat ahet Kay karave,disease|fertilizer|general,,
-420,eval_kb,mr,pruning,बागेला काडी अळण्यासाठी MOP टाकले तर चालेल का,fertilizer|pruning,,
-879,eval_kb,en,fertilizer,phosphorus level kashi vadhavayachi,fertilizer,,
-958,eval_kb,mr,fertilizer,क्रिमशनला शेणखत कोणत्या स्टेजला टाकले पाहिजे जेणेकरून त्याचा शंभर टक्के फायदा होईल व शेणखत हे ओले शेणखत टाकावे का कुजलेले टाकावे जेणेकरून त्याचा शंभर टक्के फायदा होईल व लवकर लागू होईल मालाला,fertilizer,,
-1130,eval_kb,en,irrigation,praman kiti vaprave lihosin Ani imamectin benzoate che,pest|disease,,
-380,eval_kb,mr,fertilizer,बागाची पाने आखली आहेत,disease|pest|general,,
-766,eval_kb,mr,irrigation,सर शेंडा स्टॉपींग चालू आहे तर आज शेंडा 14 15 16 ह्या पानावर आहे तर पावसामुळे शेंडा टॉपिंग करता आला नाही त्यामुळे एवढी वाढ झालेली आहे तर आज सात आठ पानावर शेंडा स्टॉपिंग चालू आहे तर शेंडा वाढल्यामुळे काय अडचण येऊ शकेल का कारण शेंडा मारताना आठ नऊ पाने निघत आहेत एवढा शेंडा वाढलेला आहे सलग सहा दिवस पाऊस चालू होता,pruning|growth_regulator,,
-1139,eval_kb,en,fertilizer,6BA + Antracol+ magnesium sulphate+chi.zinc mix chalel ka ani praman ky vaprave,disease|fertilizer|growth_regulator,,
-1060,eval_kb,mr,general,हा स्प्रे मध्ये बुरसी नासक चालेल का ?,disease,,
-996,eval_kb,en,fertilizer,abi 5 pane huwa hai shenda nahi aa raha hai plot main kaadi barik hai spray kya lens hai aur drip sedule follow Kiya hai lekin shenda Kam hai,growth_regulator|fertilizer|general,,
-1218,eval_kb,mr,disease,आज छाटणी करून 85 दिवस झालं दोन बोर्डो चे हात झाले तरी तळातील पानावर करपा दिसतो तरी काय उपाय योजना कराव्या?,disease,,
-181,eval_kb,mr,disease,कॅल्शिअम क्लोराइड घेतले तरी पण शॉर्टबेरीज कमी होत नाहीये,fertilizer|growth_regulator,,
-165,eval_kb,en,irrigation,kay upay Aahe ka hyala,general,,
-159,eval_kb,en,irrigation,paus chalu ahe konti favarini ghevi,disease|general,,
-756,eval_kb,mr,irrigation,काडीला मुळी सुटायला लागली आहे काय उपाय करावा,growth_regulator|general,,
-205,eval_kb,mr,pruning,गाडीवरती डिंक आल्यासारखे दिसत आहे कशाची कमतरता व काय जास्त झाले आहे त्यावरती उपायझालआहे,disease|pest,,
-500,eval_kb,mr,general,भागामध्ये तनयंत्रासाठी काय मारले पाहिजे,pest|general,,
-88,eval_kb,mr,general,"3 दिवस झाले रोज पाऊस आहे रात्री, दिवसभर कडक उन असते, schedule change करावे की आहे हे राहुद्या?",irrigation|general,,
-1148,eval_kb,mr,fertilizer,बाग एकसारखी फुटण्यासाठी ड्रीप द्वारे कोणती खते द्यावी,fertilizer|growth_regulator,,
-938,eval_kb,mr,general,रेड globe sathi जमीन कशी पाहिजे पोयट्याची नदीच्या कडे चा प्लॉट चालेल का,general,,
-594,eval_kb,mr,pest,"नंतर फुटणारी बाग अशी गॅप ने फुटते आहे व ठराविक 2झाडे अशी का झाली आहेत, मुंगी दिसत आहे यावर",pest|growth_regulator,,
-946,eval_kb,mr,disease,काडीवरती करपा भरपूर होता त्यामुळे सबकेन काही ठिकाणी फुटली नाही. तसेच काही ठिकाणी सब केन पुढील फूट 3/4पानावरती करपून गेली आहे नवीन फूट चांगली निघण्यासाठी काय करावे. तसेच काडीची जाडी खूपच कमी आहे यावर उपाय काय काडी काही ठिकाणी आळा यला लागली आहे.,disease|pruning|growth_regulator,,
-969,eval_kb,mr,fertilizer,वारसा आहे महाधन ग्रेड वन पण सोडलेले आहे 24 24 पण सोडले आहे 1919 पण सोडले आहे तरीपण शेंडा हळू चालतोय,fertilizer|growth_regulator,,
-14,eval_kb,en,general,tractor cha shayane bed fodni yantrane bed fodun gheu,pruning,,
-945,eval_kb,mr,disease,चुना +मोरचुद +sulphur +सोपं चालेल ka. आणि प्रमाण,disease|fertilizer,,
-75,eval_kb,mr,general,बागेत कल्टर या केमिकल चा वापर करणे योग का आयोग असेल तर त्याचे प्रमाण किती व किती स्प्रे घावेत,growth_regulator|fertilizer,,
-1230,eval_kb,mr,fertilizer,गोडबार छाटणी खते व औषधे लिस्ट,pruning|fertilizer|disease,,
-1091,eval_kb,en,irrigation,sir thrips Kam nahi hora hai spray konsa lena hai,pest,,
-589,eval_kb,mr,fertilizer,फ्रुटफुल पोटॅशियम सो नाईट मॅगनीज चिलेटेड एकत्र चालेल का,fertilizer,,
-38,eval_kb,mr,irrigation,हे कशामुळे होत आहे कोणता स्प्रे घ्यावा,disease|pest,,
-695,eval_kb,mr,pest,काय प्रकार आहे कुठे तरी आहे बागेत,disease|pest,,
-107,eval_kb,en,general,altra sped kay ahe,general,,
-1035,eval_kb,en,growth_regulator,"flowering purn pass zaleli nahi, parantu mani gal ani kuj disate kahi thikani, kay upay karave",disease|growth_regulator,,
-718,eval_kb,mr,pest,एक एप्रिल छाटणी आहे उडद्यासाठी स्प्रे सांगा,pruning|pest|disease,,
-358,eval_kb,mr,disease,बागेत पानं पिवळसर आहेत.डिपमधून कोणते खत देऊ?,fertilizer|disease,,
-1262,eval_kb,en,growth_regulator,fule sutanyasathi avashadha sanga,growth_regulator,,
-1151,eval_kb,mr,general,याक्ट्रा ची ड्रीचीग केले तर नाही चालनारका,pest|disease,,
-318,eval_kb,mr,growth_regulator,बागेला 100 ते 110 day मधी स्प्रे सकाळी spry 9 वाजता पाणी 200 लिटर GA(4 ग्रॅम)+6BA(2 ग्रॅम)+Stimplex(500 ml)+प्रोसेल(300 ml) असा स्प्रे टाकल्यावर काय अडचणी कॉम्बिनेशन जमेल का काय फायदा होईल स्कोरचिग काय अडचण नाही ना जमेल का असा spry व्यवस्थित उत्तर द्या,growth_regulator,,
-814,eval_kb,mr,growth_regulator,सर काडी सुपर ठेवली तर मालाला तर काही अडचण नाहीना येणार,pruning,,
-289,eval_kb,en,general,utter ka det nahi lavkar....,general,,
-827,eval_kb,mr,pest,खोडकीड नियंत्रणासाठी उपाय योजना सुचवा,pest,,
-537,eval_kb,mr,disease,हे कशा मुळे झाले आहे,disease|pest,,
-778,eval_kb,mr,fertilizer,बाग पिवळी दिसत आहे....आम्ही मिलांज मागील आठवड्यात सोडलं आहे....आज मॅग्नेशियम सल्फेट 15 केजी व बोरॉन 1 केजी सोडलं आहे द्रीपद्वारे....,fertilizer|disease,,
-779,eval_kb,en,disease,bag pivali disat aahe,fertilizer|disease,,
-700,eval_kb,en,general,krupaya kharad chatni tarik 15 april kra,pruning,,
-117,eval_kb,mr,general,1) झिरो झिरो 50 फास्ट आपटेक होईल का ? S O P फास्ट अपडेट होईल ???? 2) एसओपी 50 किलो एकरी टाकले आहे?,fertilizer,,
-1158,eval_kb,mr,disease,सबके न आज झाली आहे ब्लू कॉपर आणि सल्फर चे प्रमाण किती ही फवारणी आज घ्यायची आहे,disease,,
-291,eval_kb,mr,disease,पावसाळी वातावरणामध्ये काय स्प्रे दिला पाहिजे करपा डाऊनी येऊ नये म्हणून,disease,,
-858,eval_kb,mr,growth_regulator,काही काडीची साईज हे दाबनाएवढी आहे कोणता खात सोडावं व शेंड्याची पाने करपत आहे,fertilizer|disease|growth_regulator,,
-577,eval_kb,en,growth_regulator,sir bagemadhe karapa alela ahe krupaya upay sanga,disease,,
-26,eval_kb,mr,irrigation,"करप्या रोगाचा प्रादुर्भाव अधिक आहे, काय करावे?",disease,,
-1253,eval_kb,mr,disease,सर असं आहे सध्या पाऊस पडतो रोज,irrigation|general,,
-399,eval_kb,mr,irrigation,सर ईथ्रेल फवारणी सांगा खरड छाटणी,growth_regulator|pruning,,
-400,eval_kb,en,irrigation,nibar panavar krpa ala ahe kavreg hoty purn prt tech uttar deu nka,disease,,
-1173,eval_kb,en,general,sir mar 28 la chatni ahe tar shadul chalu Kara,general,,
-840,eval_kb,en,general,bordo madhe karathen kinwa contaf chalel ka v praman ky ghyave,disease,,
-143,eval_kb,mr,pruning,खरड छाटणी करून 113 दिवस झाले आहेत. सबके यांच्यापुढे शेंडा फुटू नये म्हणून कोणते औषध मारावे. शेंडा वाढत आहे,growth_regulator|pruning,,
-1189,eval_kb,mr,general,बाळी जास्त प्रमाणात आहे कोणती फवारणी घ्यावी,disease|pest|general,,
-322,eval_kb,mr,irrigation,या कॉम्बिनेशन मध्ये कीटकनाशक जमेल का तर कोणते घेऊ,pest|disease,,
-210,eval_kb,mr,general,शेड्युल दिसत नाही आहे,general,,
-340,eval_kb,mr,general,ओलांड्यावर मुळी दिसत आहे तर काय करावे,general,,
-655,eval_kb,mr,irrigation,रात्री पाऊस झाला आहे फवारणी घ्यावा लागेल का कोणती घ्यावी,disease|irrigation,,
-943,eval_kb,mr,irrigation,पावसामुळे भोद कडक झाले आहेत वाफसा येण्यासाठी काय करावे,irrigation,,
-552,eval_kb,mr,irrigation,उद्याचे प्रमाण जास्त आहे शेडूल प्रमाणे अल्फामैत्रीण घेतले आहे दुसरा स्प्रे सॉलोमन घेतली तर चालेल का व त्याचे प्रमाण किती घ्यावे व दुसरे कंटेंट कोणते घ्यावे त्यात,pest|disease,,
-104,eval_kb,mr,general,नमस्कार सर खाली फोटो दिलेप्रमाणे बागेची अशी कंडिशन आहे वरील खुडा जळत आहे पाऊस चालू असल्यामुळे कोणताही स्प्रे घेता येत नाही बोर्ड देऊन 15 ते 20 दिवस झालेत गर्भधारणेत कोणती अडचण येईल का काळी चांगली वजत आहे,disease|irrigation,,
-1042,eval_kb,en,fertilizer,sir mi sakali payment kela ahe 999rs cha kharad chatni sathi ajun shedule alelaa nahi,general,,
-760,eval_kb,mr,growth_regulator,सर दुसरा स्टॉप जाग्यावर थांबला आहे वाढ होईना झाली आहे 50 %शेंडा थांबला आहे व 50%शेंडा 5ते7 पानावर गेला आहे तर काय करावे थांबलेल्या शेंद्यासाठी,growth_regulator,,
-163,eval_kb,en,fertilizer,maal kadak yet aahe ky karave,general,,
-243,eval_kb,mr,disease,भुरी साठी systematic konte औषद ghave,disease,,
-353,eval_kb,mr,fertilizer,6BA कपटाप 0.52.54 औषध घेऊ शकतो का? व प्रमाण सांगा?,fertilizer|growth_regulator|disease,,
-529,eval_kb,mr,irrigation,पाऊस पडला आहे विराळणी 12.6.2025 झाली आहे,irrigation|pruning,,
-469,eval_kb,mr,irrigation,अंबा साठी पाणी किती दयावे.. फवारणी कोणती करावी,irrigation|disease|pest,,
-1061,eval_kb,mr,irrigation,सर 70 दिवस झालेत मिलिबगसाठी chloro + दरपर्ण अर्क अत्ता उलटून पालटून स्प्रे चालल का किंवा गच्च स्प्रे घेऊ तसेच प्रमाण सांग,pest|disease,,
-732,eval_kb,mr,disease,3 दिवसा पुर्वी पहिला stop झाला आहे आता कोणती खत जमिनीतून टाकणे योग्य होईल,fertilizer,,
-1113,eval_kb,mr,general,लिहोसिन चे किती हात मारले पाहिजे व किती दिवसाच्या अंताराणी प्रमाण कमी,growth_regulator,,
-1086,eval_kb,en,growth_regulator,sir stem borer screw driver se nikala hai gaav ke jagah kya lagana hai wound to heel,pest,,
-992,eval_kb,mr,irrigation,नमस्कार आज प्लॉटला सोळा दिवस झाले आहेत तरीपण अजून बाग फुटवायला दमवत आहे एकसारखे फुटलेले नाही एकसारख्या फुटी निघण्यासाठी काय करावे ड्रिप मधून काय द्यावे,pruning|growth_regulator|fertilizer,,
-614,eval_kb,mr,irrigation,सल्फयुरिक येसिड सोडण्याची पद्धत कशी असावी,fertilizer|irrigation,,
-438,eval_kb,mr,irrigation,काडी वंजण्यासाठी उपाय,disease|general,,
-295,eval_kb,mr,general,बोर्डो मारल्यानंतर किती वेळ पाऊस येऊ नये.,disease,,
-279,eval_kb,mr,fertilizer,शिरा लाल होणे आणि पान गोळा होत आहे उपाय काय आहे,disease|general,,
-383,eval_kb,en,irrigation,karpa jasta distoy,disease,,
-848,eval_kb,en,fertilizer,pivlt pana jast aahe,disease|fertilizer,,
-1257,eval_kb,mr,disease,भुरी दिसून येत आहे सर,disease,,
-906,eval_kb,en,general,plot made size dist nhi y ajun pani utrl nhi y 100 divs houn gele tri,irrigation|growth_regulator,,
-404,eval_kb,en,general,uracil 6ba mdhe alphametrin chalel ka,growth_regulator|pest,,
-907,eval_kb,en,irrigation,plot madhi pani utrtana adchan yet ahe ani burnig zali 10 . /.,irrigation|disease,,
-475,eval_kb,mr,disease,बागेत ऑल जास्त आहे तरी झिरो झिरो 50 सल्फर दिले तर चालेल का,fertilizer|disease,,
-56,eval_kb,mr,disease,कुठेतरी भुरी दिसत आहे,disease,,
-341,eval_kb,mr,general,6 ते 7 पानावर सबकेन केल्यानंतर पान देठ परिक्षणासाठी नवीन निघालेली फुटीची पाने द्यायची का जूनी द्यायचे,pruning|general,,
-213,eval_kb,mr,general,मोव्हें रो ओ डी फवारले तर चालेल का ? अपलोड + करारे फ वारले तर चालेलं का? कि ट कनाशक फवारणी केल्यानंतर कॉरचिंग येवू नये म्हणून काय कवारावे,pest|disease,,
-1197,eval_kb,mr,general,कोणते कोणते मिक्स करू शकतो ते तर सांगा माहिती तर असूदे,general,,
-886,eval_kb,en,disease,karpa Ani downy ya rogavr kaam karnare aushadh kon konty ahet list please,disease,,
-189,eval_kb,mr,disease,पानावर करपा आलाय फवारणी सांगा सर,disease,,
-173,eval_kb,mr,disease,कोवळ्या फुटीवर करपा दिसत आहे अल्फामेथ्रीन मध्ये रोको घेतले तर चालेल का?,disease|pest,,
-632,eval_kb,mr,irrigation,हा स्प्रे 300 लिटर पाण्याला कसा घेयच ते सांगा आणि गळ पण खूप कमी झाली आहे ??,general,,
-758,eval_kb,mr,growth_regulator,घड अशे होत आहे कुठेतरी,disease|general,,
-68,eval_kb,mr,general,माझ्या प्लॉट चे संपूर्ण ऑक्टोंबर चटणी चे शेड्युल ची pdf मिळेल का म्हणजे काय काय मारले व कोणते मारले नाही याची माहिती ठेवता येईल. तसेच खाते किती प्रमाणत सोडले व कधी याची नोंद ठेवता येईल कारणे तपसता येतील ok,general|fertilizer,,
-984,eval_kb,mr,pest,अळी उडद्या थ्रीपस मिक्स sprey sanga,pest|disease,,
-473,eval_kb,mr,general,uracil +झिंक +बोरान +magniz+00.50 चालेल ka.,fertilizer,,
-862,eval_kb,mr,irrigation,पाऊस भरपूर पडलेला आहे स्प्रे कोणता घ्यावा आता,disease|pest,,
-27,eval_kb,mr,general,contaf मध्ये reagent ऐवजी कोणती कीटकनाशक चालेल?,pest,,
-618,eval_kb,mr,irrigation,सल्फयुरिक ऐसिड ड्रीप ने दिल्यास काय फायदा होतो,irrigation|fertilizer,,
-1263,eval_kb,en,irrigation,dalimba shainda valata ahe sir,growth_regulator|pruning,,
-142,eval_kb,mr,irrigation,खरड छाटणी करून 128 दिवस झाले आहेत. पावसामुळे शेंड्यावरती सतत फुटी येत आहेत. फुटी काढाव्यात किंवा फुटी काढू नयेत. काय करावे ते सांगा.,pruning|growth_regulator,,
-1131,eval_kb,en,irrigation,TIBA he kitvya divasapasun vaprave Ani yache praman kiti,growth_regulator,,
-539,eval_kb,mr,disease,2 /3 पानावर बगल फुट आहे करपा दिसत आहे स्प्रे काय करावा,disease|pest|pruning,,
-352,eval_kb,mr,irrigation,6BA काबी 0.0.50 चालेल काय?तर प्रमाण सांगा?,growth_regulator|fertilizer,,
-450,eval_kb,mr,disease,नमस्कार रि कटिंग प्लॉट आहे टॉपिंगला गेला आहे टॉपिंग मारल्यानंतर सगळे शेंडे असे पिवळसर पानांवरच्या शिरा हिरव्या रंगाच्या असे दिसत आहेत असे कशामुळे झाले असेल याला उपाय काय आहे,disease|fertilizer,,
-366,eval_kb,mr,pest,काही पाणी अशा प्रकारे वाटी सारखे वरती होत आहे ही अन्नद्रव्य कमतरता आहे की कीटकांचा प्रादुर्भाव,disease|pest|fertilizer,,
-128,eval_kb,mr,growth_regulator,पावसामुळे चाळीस चा दीप झालेला नाही शॉर्टबेरी पाडण्यासाठी डीपमध्ये युरिया घ्यावा किंवा नाही पाऊस चालू होता पान थोडेफार ओली असताना दीप घेतला तर चालेल का,fertilizer|irrigation,,
-354,eval_kb,mr,irrigation,"सतत पाऊस चालू आहे बगल फुटी काढायच्या राहिल्या आहेत बगल फुटी 7,8 पानावर आलेल्या आहेत काय उपाय करावेत?",pruning|growth_regulator,,
-39,eval_kb,mr,fertilizer,सबके नंतर पाच ते सहा पाने आल्यानंतर शेंडा असा बारीक होत आहे वाढ शेंड्याची कमी आहे त्यासाठी काय करावे,growth_regulator|fertilizer,,
-800,eval_kb,mr,growth_regulator,sir घड कड्क आलेत हात लावला की मनी पडतात काय उपाय,disease|general,,
-844,eval_kb,mr,disease,डाउन व भुरी आहे का,disease,,
-1211,eval_kb,mr,growth_regulator,दिवसा पाऊस चालू राहतो रात्रीचे 7.8.9 यावेळेस उघडा राहतो बोर्ड मारला तर चालेल का,disease,,
-743,eval_kb,mr,pest,घड समाधानकारक आहेत परंतु घडामदे कडकपणा आहे तरी काय करावं,general|growth_regulator,,
-873,eval_kb,mr,general,हे कशामुळे होत आहे त्यावरती काय करावे,disease|pest,,
-285,eval_kb,mr,pruning,शेंड्याच्या डिऱ्या पूर्ण काढाव्या का शेंडा वाढवावा,pruning|growth_regulator,,
-1216,eval_kb,mr,irrigation,s.o.p सलरी कशी बनवतात,fertilizer,,
-278,eval_kb,mr,fertilizer,वरून चिलेटेड फेरस मारले का किती प्रमाण सांगा,fertilizer,,
-361,eval_kb,mr,disease,बेसाल डोस आणि पानि कीती दिले पाहीजेत रीकट आदि,fertilizer|irrigation,,
-184,eval_kb,en,general,pivlsar tipke uthlya sarkh zal ahe,disease,,
-634,test,mr,growth_regulator,आता फुगवणीसाठी ढोस सांगा,fertilizer|growth_regulator,,
-222,test,mr,growth_regulator,पेपर काढल्यावर ईतर घडांवर पण पांगत आहे कोणत औषध घ्यावे डाग पण गेले पाहिजे आणि इतर माळावर आला नाही पाहिजे,disease|pest,,
-998,test,en,growth_regulator,sir sukhsham gadh nirmiti hota hai is spray se kitne din main lena hai etherial se problem hota hai,growth_regulator,,
-209,test,mr,disease,सल्पर +pbc ने डाग येणार नाहीत ना? 0,disease|fertilizer,,
-661,test,en,growth_regulator,sir haa kaya aahe upaaya sangaa,general,,
-1008,test,mr,irrigation,72दिवस झाले आहेत प्लॉट ला पाऊस चालू आहे कोणता स्प्रे घेऊ सर मोरचु ध चुना स्प्रे घेतला आहे आता कोणता घेऊ,disease,,
-919,test,mr,growth_regulator,"95 दिवसांचा प्लॉट आहे. साईज थोडी कमी वाटत आहे. आज ड्रीप ने पाणी लावले आहे, काय द्यावे ? 13 40 13 + मॅग्नेशियम सल्फेट किंवा 13.0. 45 + मॅग्नेशियम सल्फेट, या दोन्हीपैकी कोणता डोस द्यावा?",fertilizer|growth_regulator|irrigation,,
-977,test,mr,disease,"काल पोटॅशियम schonite व combi 2 घेतले,आज लगेच बोर्डो घेतला तर चालेल का? शेवटचा घ्यायचा आहे तर कितीने घ्यावा?",fertilizer|disease,,
-448,test,mr,irrigation,नमस्कार दोन-चार दिवस झालं आभाळ येत आहे मात्र पाऊस पडत नाही आभाळामुळे शेंड्याची वाढ जास्त आहे शेंडे ही वाढ कमी करण्यासाठी कोणता स्प्रे घ्यावा,growth_regulator|disease,,
-1159,test,en,irrigation,thrip sathi kay spray ghyva,pest,,
-357,test,mr,fertilizer,मॅग्नेशियम सल्फेट बरोबर 0:52:34 चालते काय?,fertilizer,,
-65,test,mr,general,वेळेत उतार मिळत नाही,growth_regulator,,
-346,test,mr,growth_regulator,पाऊस उघडलेला आहे गर्भधारणेसाठी काय नियोजन करावे वेगळे,fertilizer|growth_regulator,,
-1149,test,mr,pest,पानाच्या खूप वाट्या झाले आहे बगल एक एक पानावर फुटत आहे कोणती फवारणी घेऊ आणि पाणी नियोजन कसे ठेवू पाने असे निस्तेज दिसत आहे. ड्रीप ने काय द्यावे,disease|irrigation|fertilizer,,
-783,test,mr,irrigation,पाणी नियोजन कसे करावे आज 96 दिवस झाले आहेत...पाऊस बंद आहे,irrigation,,
-740,test,mr,general,6 ba aani uriyasil chy favarni kadhi geychy,fertilizer|growth_regulator,,
-691,test,en,irrigation,ase prman ahe kay karave,general,,
-332,test,mr,pest,द्राक्षे बागेवर सप्रे टाकायचा आहे अळी साठी फोटो मध्ये बाटलीचा फोटो आहे तर या मध्ये कोणते बुरशीनाशक घेऊ,pest|disease,,
-1006,test,en,pruning,app main kuch nahi dikh raha,general,,
-240,test,en,growth_regulator,black Jyoti/krushna konti changli ahe lagan kiti by kiti kadi kiti theva lagti ashi thodi basic info pahije hoti,general,,
-229,test,en,disease,bhuri control hot nahi sagle parya vaparle,disease,,
-1193,test,mr,irrigation,एडीसोल फवारा घ्यावा की जमिनीतून ड्रीप ने द्यावे. प्रमाण किती घ्यावे ?,fertilizer,,
-135,test,mr,general,गोडी बार चटणी करून 17 दिवस झाले आहेत. सकाळची पाने ओली असताना औषध कोणकोणते चालते त्याची लिस्ट सांगा.,disease|pest,,
-583,test,en,growth_regulator,shenda thambla ahe vad hot nhi ky karave?,growth_regulator,,
-34,test,mr,pest,मिलीबग मुळे फुटी वाकडे निघत आहेत बागेत अशी वीस पंचवीस झाडे आहेत काय करावे?,pest|growth_regulator,,
-1222,test,mr,irrigation,Dauni जाळायला कोणता स्प्रे घेतला पाहिजे,disease,,
-625,test,mr,fertilizer,सरांनी आजचा व्हिडीओ मधे सबकेन शेंडा चालत नसल्यास ड्रीप ने 13 0 45+ मॅग्नेशिम सल्फेट देण्यास सांगितले. तसेच फवारणी च्या माध्यमातून 13 0 45+मॅग्नेशम सल्फेट चालू शकेल काय? 200पाणी प्रमाण कसे असावे,fertilizer,,
-378,test,mr,irrigation,नवीन हंडी पाने आखली आहेत,disease|general,,
-374,test,mr,irrigation,तळातील पानावर टीपके दिसत आहे,disease,,
-639,test,en,fertilizer,sir plotla 98 divas zale aahe pan det parixn madhe calcium boron magnesium level low dakhvle aahe,fertilizer,,
-246,test,mr,pest,कोणता रोग आहे व उपाय,disease,,
-650,test,mr,pruning,सबकेन केलेला काडीचा झेंडा किती पानावर मारावा आणि सरळ काडीचा शेंडा किती पानावर मारावा,pruning,,
-1067,test,mr,irrigation,2दिवस झाले पाऊस आहे काय फवारावे,disease|general,,
-1096,test,mr,irrigation,thrips भरपूर आहेत काय करावे,pest,,
-1055,test,mr,growth_regulator,हार्वेस्टिंग स्टेजला द्राक्षात इथिलीन निर्मितीसाठी काय उपाययोजना करता येतील?,growth_regulator,,
-1001,test,en,fertilizer,kadi maturity nahi huwa hai cane not matured drip aur spray se kya lena hai,fertilizer|growth_regulator,,
-489,test,mr,fertilizer,रोको आणि युरेशील आणि 00 52 34 मारल्यावर चालेल का,disease|fertilizer,,
-920,test,mr,irrigation,पर्पल पाणी किती वेळ दिले पाहिजे,irrigation,,
-880,test,en,disease,downy sathi konte fungicides ghyave,disease,,
-1140,test,mr,irrigation,व्हलांडे वर मूळ येत आहेत,general,,
-846,test,mr,pruning,किती दिवसा नंतर बागेत पुटवे निगायला सुरु होते,growth_regulator|general,,
-731,test,en,fertilizer,"size kami ahe, chunkhad jamin ahe. mal khup kadak hot ahe",fertilizer|growth_regulator,,
-1044,test,en,growth_regulator,plot 103 divsacha pani 50 taky utrle saiz sathi konta spry ghava,irrigation|growth_regulator,,
-423,test,en,general,aata calcium +magnesium+ zinc 1 gm ne marave ka,fertilizer,,
-347,test,mr,fertilizer,नमस्कार सर रिकट बागेतील ग्राप्टेड हुंडी च्या रोपाचे ओलांडयावरील फुटीची वाढ 2 -3 पानावर थांबून वाढ होत नाही.,growth_regulator,,
-454,test,mr,fertilizer,झाडावरती काही ठिकाणी असे बंद पडलेले वाटत आहेत,general,,
-534,test,mr,disease,4/5 दिवस झालेत पाऊस खूप पडला आहे आज उघडला आहे आता कोणते रोग येण्याची शक्यता आहे.आणि काय उपाय करावेत,disease,,
-532,test,en,growth_regulator,chutney Malala yogyata sugar Behtar naahi kya Sathi April jaatni Mande Kay niyojan karave,general,,
-630,test,mr,irrigation,मावा आहे कोणते औषध घावे,pest,,
-427,test,en,fertilizer,kakdila vigore+ calcium+ magnesium+ zinc+ proclaim chalte ka,pest|fertilizer,,
-348,test,mr,fertilizer,नमस्कार सर आज रीकट प्लाॅट ला 52 दिवस झालेत प्लाॅट अजून पंजा मारायल आला नाही. शेडुल नुसार सर्व खत व औषध दिले आहेत.,pruning|growth_regulator|fertilizer,,
-1127,test,mr,fertilizer,गुळ+18.46.0+13.0.45+calcium nitret+sulphur+boran yamde calcium Ani boran doni mix aslele bag ahe te chalel ka ani yache praman kiti vaprave,fertilizer,,
-232,test,mr,disease,एसएससी या 66 व्या दिवशीच्या प्लॉटवर भुरी दिसल्यामुळे आज सकाळी निसोडियम हे औषध फवारणी केले आहे या औषधामुळे भुरी काळी पडू शकते का? का ते येऊ देत नाही कशा पद्धतीने हे औषध काम करते,disease,,
-387,test,en,pruning,kharad chatni nantar bag kiti divsani fute,pruning|growth_regulator,,
-951,test,en,disease,1)bavistin+cppu +edisol +algamitz chalel ka 2)cultar spray aata kela tar chalel ka. paan karpa downy aahe kiva lihocin spray gheu shakto ka aata,disease|growth_regulator|pest,,
-1114,test,en,pest,pandra thrips disun yet aahe,pest,,
-445,test,mr,irrigation,"काही झाडांची पाने पिवळी दिसत आहेत ,कडे ची लाईन जास्त दिसत आहे , व वाट्या पण दिसत आहेत पानाच्या .",disease|general|fertilizer,,
-591,test,mr,general,ऊनाचे औषध मारले तर चालेल का,disease|pest,,
-359,test,mr,pest,शेड्युल मधे तर नाही दिले,general,,
-1069,test,en,irrigation,khod olanededhutale nahit atta dhutale tar chalela ka ani kay favarave,pruning|disease,,
-669,test,mr,general,बोर्डो मधे झिंक + मोरचुड + चुना + गुल + टिल्ट + त्यमधे कराटे टाकले तर चालेल का?,disease|pest|fertilizer,,
-830,test,mr,disease,0.52.34 या खाता बरोबर मॅग्नेशियम सल्फेट हे खत चालते का,fertilizer,,
-263,test,mr,growth_regulator,कोवळ्या फुटींवरती डावनी आला आहेत . शेंडास्टॉप केला आहेत . काडी अजून वंजायला सुरुवात झाली नाही . काडी पकवतेसाठी घड निर्माण होण्याकरिता काय करावे लागेल . पानेपण टिकली पाहिजेत . कडक घेवून गलली नाही पाहिजे . पुढील नियोजन कसे करावे लागेल ते सांगा .,disease|growth_regulator|pruning,,
-675,test,en,growth_regulator,lihocin drip dware deta yet ka sir dila tar tyacha Kay fayda aahe.,growth_regulator|irrigation,,
-1050,test,mr,irrigation,काडी आळू नाही राहीली रिग पडू राहीली काय करावे,growth_regulator|fertilizer,,
-575,test,en,disease,namaskar sir kharad chatanicha aj 39.va divas ahe mjura abhavi mi amhi doghni bagechi aradhi sabken keli ahe v aradhi baki ahe tar sabken karavi ka nahi abhali vatavaranamule garbha dharnela kahi ada hni yeil ka kadi alhela ka krupaya sanga,pruning|disease,,
-965,test,mr,general,स्प्रे कोणता दिला पाहिजे,disease|pest,,
-145,test,en,irrigation,milibag sati aale lasun Mirchi che mishran kase banvayche,pest,,
-711,test,mr,fertilizer,पानाच्या कडा पिवळ्या झाले आहेत पानाच्या वाट्या दिसत आहेत तुम्ही सांगितल्याप्रमाणे पोटॅशियम शोनाईट चे दोन हात घेतले आहेत तरीपण असे दिसत आहे काय कमी आहे,disease|fertilizer,,
-95,test,mr,general,मिलांज हे काय काम करतात,growth_regulator|pest,,
-152,test,mr,irrigation,नमस्कार सर आज प्लाॅट ला 135 दिवस झालेत. पण रमजान ईद सणामुळे व्यापारी माल कटींग करण्यास 4-5 दिवस थांबून घ्या सांगत आहेत. त्यामुळे माल चांगला कडक राहील व मालाला कलर येणार नाही .यासाठी या 4-5 दिवसात काय नियोजन करावे.,general,,
-893,test,mr,irrigation,ढगाळ वातावरणामध्ये बागेला किती वेळ पाणी द्यावे का नाही,irrigation|general,,
-216,test,mr,fertilizer,काडी जाड होत नाही काय खत द्यायचे,fertilizer|growth_regulator,,
-436,test,mr,general,पाने पिवळी पडुन कडा सुकु राहील्या,disease|fertilizer,,
-611,test,mr,fertilizer,लिहोसीन+ कोसाईड +कर्झेट +0.52.34 हा स्प्रे घेऊ का त्याचे प्रमाण सांगा. आता रोज पाऊस पडत आहे. आज डिरी व राहिलेली सबकेन केले आहे.,disease|growth_regulator|fertilizer,,
-555,test,mr,growth_regulator,खुड्यातून खूपच लहान गड पडत आहे. ऑक्टोबर छाटनीला माल निघेल का.,growth_regulator|pruning,,
-153,test,mr,disease,नमस्कार सर आज प्लाॅट 59 दिवस झालेत. टॉपिंग अवस्थेतील काही काड्यावर हा करपा दिसत आहे.,disease,,
-396,test,en,irrigation,6 ba ani uracil drip ne sodalyas tyacha gharbh dharnesati upyog hoiel ka ani plants warti kay parinam hoiel ani sodayache astil tr kitti grm sodave 6 ba & uracil / acrs,fertilizer|growth_regulator,,
-832,test,mr,pruning,खरड छाटणीनंतर 40 दिवसाचा कालावधी झालेला आहे पावसाळी वातावरण आहे जर या वातावरणामध्ये डस्टिंग केलं तर चालेल का,disease|pruning,,
-330,test,mr,general,असा सप्रे घेतला तर अडचण काय येईल,general,,
-482,test,mr,general,नमस्कार आपल्या मार्गदर्शनाने आज प्लॉट मार्केटिंग ला दिला 420 रुपये 4 किलो या दराने दिला,general,,
-258,test,en,fertilizer,altragluco chya jagevar Kay ghaye,fertilizer,,
-35,test,mr,fertilizer,द्राक्ष बेदाणा ची प्लाॅट आहे 100दिवस झाले. वरून स्प्रे 13.0.45 त्या बरोबर अलगामिटीस चालेल का.. प्रमाण काय आहे,fertilizer,,
-942,test,mr,general,अल्ट्रा ग्रो काय आहे आणि किंमत.,fertilizer,,
-818,test,mr,irrigation,95 दिवसाचे बाग आहे मिलिशबक साठी काय उपाययोजना करावी अपलोड दोन वेळा मारलेले आहे रेकॉर्ड एकदा मारलेले आहे 80 व्या दिवशी प्लेयर प्रो घेतलेली आहे,pest,,
-869,test,mr,irrigation,डीएपी व गुळ फवारल्यामुळे फॉर्च्यून आलेली आहे त्याच्यावर उपाय काय ते सांगा अंदाजे 25 झाडे असतिल,disease|fertilizer,,
-48,test,mr,irrigation,पाऊस खूप पडला आहे रात्री काय नियोजन करावे,irrigation,,
-419,test,mr,disease,डाऊनी साठी काय केले पाहिजे भुरी आणि करपा,disease,,
-1088,test,en,general,smart plus nahi available hai previous ans,disease|general,,
-1237,test,en,growth_regulator,kadi size khup lahan ahe? kay karave,growth_regulator,,
-248,test,mr,irrigation,सर दररोज मोठा पावूस पडत आहे . बागेची सबकेन करून 4/5 दिवस झालेत अश्यावेळी पावूस पडल्यानंतर दररोज कॉन्टॅक्ट बुरशीनाशक दिले पाहिजे का युऱ्यासील व 6 ba बुरशीनाशक मधून दिले तर चालेल काय,disease|fertilizer|pruning|irrigation,,
-737,test,mr,irrigation,ऊन जास्त आहेत काय करावे?,irrigation,,
-1004,test,en,general,sir drakshi bail thoda hard hai shenda marne nai hora hai . abi first shenda maara hai fertilizer kya Dena hai,fertilizer|growth_regulator|pruning,,
-771,test,mr,irrigation,सर पूर्ण प्लॉट असा झालं आहे प्रत्येक फूट जळायला लागली आहे काय करावे अजून बाग कसलीही फुटलेली नाही 22 दिवस झाले प्लॉट फुटणय काय करावे,disease|pruning,,
-767,test,mr,disease,ते काळे ठिपके पडत आहेत हे काय आहे करपा आहे का तांबेर आहे यावर काय करावे असे भरपूर प्रमाणात काळे ठिपके खालील तीन चार पानावर दिसत आहेत,disease,,
-491,test,mr,irrigation,सर आता बाग फुटत आहे कॉपर डिलीट मारू दे का कुठे आता डोळे फुगत आहेत,disease|pruning,,
-795,test,mr,general,फ्रुट फूल मिळतानाही,growth_regulator,,
-1129,test,mr,general,खालील दिलेल आपण फवारणी करू शकतो का.. आणि प्रमाण किती वापरावे,general,,
-314,test,mr,general,सुपर uptake 90 तुम्हाला या product बदल माहिती आहे का हे product कसे ahe .. result कसे आहेत कधी सोडले कितव्या दिवशी सोडले पाहिजेल याचा काय फायदा होईल एकरी किती सोडले पाहिजेल,fertilizer,,
-524,test,mr,general,"sir, edisol चे स्प्रे घेतले तर चालेल का,? काय काम करते?",fertilizer|disease,,
-gold_83,gold_heldout,mr,disease,करपा नियंत्रणासाठी उपाय योजना शेवटपर्यंत पान टिकल पाहिजे,disease|general,,
-gold_93,gold_heldout,mr,pruning,क्रिमशन चे झाड स्ट्रॉंग होण्यासाठी उपाय सांगा रिकट प्लॉट,pruning|fertilizer|growth_regulator,,
-gold_95,gold_heldout,en,fertilizer,"udya potassium schonite (pms)+ combi 2 spray ghyaycha aahe,tyache praman kiti ghyave",fertilizer,,
-gold_1,gold_heldout,mr,irrigation,चुनखडी युक्त काळ या प्रकारच्या मातीत द्राक्ष बाग लावायचे असल्यास एका एकरात किती लाल माती टाकावी किंवा लाल माती चुनखडीयुक्त जमिनीत कोणत्या प्रकारचे कार्य करते,general,,
-gold_110,gold_heldout,mr,general,युरसी व 6BA याचा एक स्प्रे शेड्युल मध्ये दिसत नाही,growth_regulator,,
-gold_17,gold_heldout,mr,pruning,गुढीपाड छाटणी अगोदर तीन दिवस फुलविक आणि सिविड एकरी किती सोडावे,fertilizer,,
-gold_38,gold_heldout,mr,irrigation,शेंडा टापिग काल झाले आहे रात्री पाऊस झाला आहे बोडोचा हात घेतला तर चालेल काय प्रमाण सांगा?,disease|pruning,,
-hi_gold_3,gold_heldout,hi,disease,"घडांमध्ये कुज (बंच रॉट) ची समस्या वाढली आहे, यावर तात्काळ काय उपाययोजना करावी?",disease,,
-gold_47,gold_heldout,en,general,date update kara 32/03/2025 kharad chatni date,general,,
-gold_107,gold_heldout,en,irrigation,abi Aisa hai stage spray konsa lena hai,general,,
-gold_55,gold_heldout,mr,pest,39 चाळीस दिवस झाले आहेत मिलीबग आहे पाहिले सगळ्या फवारण्या व 1 कन्फिंडोर ची द्रिचींग केली आहे तरी दिसत आहे,pest,,
-gold_20,gold_heldout,mr,growth_regulator,उकड्या प्रमाण जास्त होत आहे सावलीतला घड होत आहे,disease|general,,
-gold_50,gold_heldout,mr,fertilizer,बगल फुटी फुटली आहे पण वाढत नाही,growth_regulator,,
-gold_115,gold_heldout,mr,growth_regulator,शेंडा वाढण्यासाठी काय करावे,growth_regulator,,
-gold_76,gold_heldout,mr,irrigation,हे aushad फावरायला चालेल का? imadacloprid 70% WG प्रमाण किती?,pest|fertilizer,,
-gold_49,gold_heldout,mr,disease,काल मोठा पाऊस झालेला आहे आज शेंडा झालेला आहे औषध काय मारू दे,disease|general,,
-hi_gold_4,gold_heldout,hi,disease,बागेत खोड कीडा आणि खोडावर येणारा मूक बुरशीचा प्रादुर्भाव कसा ओळखायचा आणि त्यावर काय उपाय करावा?,pest|disease,,
-hi_gold_31,gold_heldout,hi,general,"अहो, यावर्षी द्राक्ष बागेत छाटणीची योग्य वेळ कोणती राहील, कारण वातावरणात सतत बदल होत आहेत?",pruning|general,,
-hi_gold_22,gold_heldout,hi,pruning,दाभ्र छाटणी (फर्स्ट प्रूनिंग) के बाद मणके (बेरीज) की एकसमान बढ़वार के लिए कौन से खाद और पानी का नियोजन करना चाहिए?,pruning|fertilizer|irrigation,,
-gold_22,gold_heldout,mr,pest,कोळ्या शेंड्यांवरती थ्रीप्सचा अटॅक भरपूर आहे कोणता स्प्रे घ्यावा लागेल काय?,pest,,
-hi_gold_24,gold_heldout,hi,pruning,घड़ की लंबी और अच्छी क्वालिटी पाने के लिए छटनी के कितने दिन बाद जिब्रेलिक एसिड (GA3) का छिड़काव करना चाहिए?,growth_regulator,,
-gold_66,gold_heldout,en,general,coside+urasil ekatra chalel ka,disease|growth_regulator,,
-hi_gold_1,gold_heldout,hi,disease,अंग्रज्या बागेत डाऊनी मिल्ड्यू (केवडा) रोगाचा प्रादुर्भाव रोखण्यासाठी फवारणीचे योग्य वेळापत्रक काय असावे?,disease,,
-gold_87,gold_heldout,mr,irrigation,टिल्ट 0/52/34 प्रोक्लेम एकत्र चालेल का प्रमाण कशे घ्यावे,disease|pest|fertilizer,,
-hi_gold_26,gold_heldout,hi,growth_regulator,अंग्रेल में मनवार (manvar) रोकने के लिए कौन सा ग्रोथ रेगुलेटर इस्तेमाल करना चाहिए और उसकी सही मात्रा क्या है?,growth_regulator,,
-gold_53,gold_heldout,mr,fertilizer,बागेत पाने पिवळी सर दिसत आहे जास्त प्रमाणात दिवस 66,disease|general,,
-gold_39,gold_heldout,en,irrigation,paus roj ratri padat aahe,irrigation|general,,
-gold_69,gold_heldout,mr,irrigation,काळी विरळणी सबकेन बगल फुटी ही सर्व काम आज काढायला चालू आहे ढगाळ वातावरण खूप जास्त आहे पाऊस येण्याची शक्यता आहे काय स्प्रे घ्यावा,disease|pruning|general,,
-gold_34,gold_heldout,mr,growth_regulator,घडाला कडक पणा आला आहे काय उपाय करावा,growth_regulator|general,,
-gold_62,gold_heldout,mr,general,70 टक्के सबकेन झाले बाकी 30% राहिलेले सबकेन करावी का सरळ काळी जाऊ द्या हो,pruning|growth_regulator,,
-gold_79,gold_heldout,mr,disease,सर पानावरती टिपके दिसायलेत काय स्प्रे घ्यावा,disease,,
-gold_99,gold_heldout,mr,disease,पाऊस झाला aahe कोणता स्प्रे घेऊ,disease|irrigation|general,,
-gold_43,gold_heldout,en,growth_regulator,paus chalu ahe garbdharnesathi adchni yeu shaktat ka drip management khate pani kse krave kadi pakvta,irrigation|fertilizer|general,,
-hi_gold_34,gold_heldout,hi,general,डिसेंबर-जानेवारीच्या कडाक्याच्या थंडीपासून द्राक्ष मण्यांचे आणि घडांचे संरक्षण कसे करावे?,disease|general,,
-gold_63,gold_heldout,mr,irrigation,काडी‌थबली ऊपाय सांगा ‌माणीकचमण 103 दिवस झाले,growth_regulator|general,,
-gold_13,gold_heldout,en,disease,"morchud,chuna,salphar yancha kram sanga",disease|fertilizer,,
-gold_97,gold_heldout,mr,irrigation,बागेची पान अशा अर्ध वाट्या गोल झाले आहेत,disease|general,,
-gold_84,gold_heldout,en,growth_regulator,karpa sathi best spray sanga,disease,,
-gold_61,gold_heldout,mr,irrigation,बागेला बोर्डाचे स्प्रे कसे द्यायचे आहेत आता बोर्ड घ्यावा म्हणतोय,disease,,
-gold_15,gold_heldout,mr,disease,संचार 40 काय काम करते,growth_regulator|disease,,
-gold_78,gold_heldout,mr,irrigation,काल रात्री पाऊस झाला आज सकाळीच 0:52:34 + किमान + टिल्ट घेतल तर आज पण पाऊस येईल आस वाटत तर ऊद्या काय फवरणी घेऊ,disease|fertilizer|irrigation,,
-hi_gold_30,gold_heldout,hi,growth_regulator,मनुक्यांच्या उत्पदानासाठी द्राक्षाच्या मण्यांची साइज एकसारखी फुगवण्यासाठी कोणत्या संजीपकाचा (growth regulator) वापर करावा?,growth_regulator,,
-hi_gold_32,gold_heldout,hi,general,द्राक्ष बागेत पांढऱ्या मुळांची वाढ चांगल्या प्रकारे व्हावी म्हणून सध्या कोणते खत वापरणे फायदेशीर ठरेल?,fertilizer,,
-gold_59,gold_heldout,mr,irrigation,बागेत 5/7ठिकाणी अशी झालेली काडी दिसत आहे,disease|general,,
-gold_30,gold_heldout,mr,disease,बगलफुट काढायचे काम चालू आहे तर काही बगल फुटिवर करपा दिसत आहे काय करावे,disease|pruning,,
-gold_72,gold_heldout,mr,irrigation,पाऊस 3/4दिवस चालू आहे पावसाचं पाणी पानावर आहे काय फवारणी घ्यायला पाहिजे,disease|irrigation,,
-gold_70,gold_heldout,en,irrigation,"tilt ,bavistin, roko chalel ka chalat asel tar praman kay",disease,,
-gold_75,gold_heldout,mr,pruning,काडी वाड कमी जास्त झाली आहे,growth_regulator|pruning,,
-gold_80,gold_heldout,mr,general,200 लिटर पाण्यासाठी आम्ही लार्क किती घालावा 115 दिवसाची बाग आहे य,pest|fertilizer,,
-gold_58,gold_heldout,mr,general,दशपर्णी अर्क काय आहे,pest|disease|general,,
+276,eval_kb,mr,irrigation,पावसाने पान लय फाटलेले आहेत माणिक चमन चे त्याला उपाय काय करावे,disease|general,disease|general,[AMBIG] Rain-torn leaves are physical damage; 'disease' only as follow-up protection spray.
+543,eval_kb,mr,irrigation,हा कोणता रोग आहे काडी जळाली आहे,disease,disease,[IMAGE] Needs photo to confirm; text alone supports disease.
+81,eval_kb,mr,fertilizer,काडीतील lignin लेव्हल वाढवण्यासाठी काय करावे ?,growth_regulator|fertilizer,fertilizer,"Dropped growth_regulator: lignin/cane hardening is nutrition (K, Ca, B). Re-add only if KB answer uses PGRs."
+389,eval_kb,en,fertilizer,sir 15-20 percent phut shenda maryla pasun khup lahan ahe Ani rahilyali stop karayla aliy so konta spray ki a drip ne konte khat dyave,fertilizer|growth_regulator|pruning,fertilizer|growth_regulator,Dropped pruning: shoot stopping is context; ask is spray + drip fertilizer.
+1203,eval_kb,mr,pruning,"बोर्डो मध्ये चि. झिंक , आणि गुळ घेण्याचा काय उद्देश असतो",fertilizer|disease,fertilizer|disease,
+501,eval_kb,mr,growth_regulator,The garden has been fertilized but the soil is not getting thick. What measures should be taken for this?........................sabkin putat nahi. सबकीं पुथन्या काय उपय्या योजना केल्या पाहीजे,fertilizer|general,fertilizer|growth_regulator,[AMBIG] Garbled/machine-translated; 'soil' probably = kaadi (cane) thickness. Low confidence - consider re-collecting.
+1229,eval_kb,mr,fertilizer,1) माझं बाग आता 90 दिवस झाले आहेत तर मी 6 ba आणि uracil चे फवारणी घेऊ का ? 2) बागेत एका बाजूला शेंडा वाढ चांगली आहे तर दुसऱ्या बाजूला शेंडा वाढ काहीच नाही . काय करावे ?,growth_regulator|pruning,growth_regulator|fertilizer,Dropped pruning (not in text). Uneven shoot growth treated as PGR + nutrition.
+89,eval_kb,mr,disease,विश्रांती काळातील कामे टाका,pruning|general,general,Rest-period task list = schedule request; pruning not named.
+1161,eval_kb,mr,fertilizer,पाऊस रोज होत आसल्याने कोनते स्प्रे घेने आवश्यक आहे व गर्भधारणेसाठी आडचन येऊ नये यासाठी,disease|growth_regulator|irrigation,disease|growth_regulator,"Dropped irrigation: rain is context, ask is spray + fruitfulness."
+955,eval_kb,mr,fertilizer,जास्त प्रमाणात पाऊस चालू आहे . त्यामुळे कुठल्याही प्रकारची फवारणी शक्य होत नाही. पाने खराब होत आहे तसेच काडी पक्वता कमी आहे काय उपाय करता येईल,disease|growth_regulator|irrigation,disease|fertilizer|irrigation,Cane maturity -> fertilizer (K); heavy rain -> water management. growth_regulator not supported by text.
+585,eval_kb,mr,general,गराचा पाऊस झालाय? पाने फाटलीत kay करावे?,disease|general,disease|general,[AMBIG] 'गराचा' likely गारांचा = hailstorm. Torn leaves = physical damage; disease is secondary.
+238,eval_kb,en,growth_regulator,sir.manay var barik kale tipke desat ahet upay sanga,disease,disease,[IMAGE] Black specks on berries could also be thrips scarring (pest); needs photo.
+616,eval_kb,mr,general,sop व mop यामध्ये फरक काय,fertilizer,fertilizer,
+1070,eval_kb,mr,fertilizer,प्लॉट सबकेन करायचा आहे पण 30% रान शेंडा चालू राहिला नाही खाली फोटो टाकलेले आहे,growth_regulator|pruning,growth_regulator|fertilizer,Shoot stalled in 30% = PGR + nutrition. Dropped pruning (subcane is context). Photos referenced but missing.
+922,eval_kb,mr,irrigation,"काही ठिकाणी आळया झाल्या आहेत, उपाय सांगा",pest,pest,
+859,eval_kb,mr,general,काय फवारावे लागेल साहेब,general,general,Too vague to assign a specific spray type; general is correct.
+86,eval_kb,mr,general,"नमस्कार सर, आपले schedule लाँग केन नुसार update करता का ?",pruning|general,general,Schedule-update request; long-cane is context. Dropped pruning.
+1022,eval_kb,mr,pruning,छाटणीला 50 दिवस झालेत बाग थांबलेली आहे मुळीसाठी काय सोडावे एक स्टाफ झालेला आहे,fertilizer|irrigation,fertilizer,'सोडावे' = apply via drip for roots. Dropped irrigation. 'स्टाफ' likely typo for 'स्टॉप'.
+1136,eval_kb,mr,general,फवारणीसाठी पाण्याचा pH किती पाहिजे,general,general,
+757,eval_kb,mr,growth_regulator,घडाचे देठमध्ये चीर पडत आहे,disease|growth_regulator,growth_regulator|fertilizer,"Rachis/stalk splitting is usually physiological (GA overuse, Ca/B). Dropped disease unless pathogen shown. [IMAGE]"
+895,eval_kb,mr,disease,छाटणी 15 ऑक्टोंबर नंतर आहे तर दोन महिना मध्ये कोणती कामे बागेमध्ये करावीत,pruning|general,pruning|general,
+934,eval_kb,mr,irrigation,"रातभर पाऊस पडत आहे, कोणता स्प्रे घेतला पाहिजे",disease|irrigation,disease,Dropped irrigation: ask is which spray.
+253,eval_kb,en,growth_regulator,10 september chhathi chalel ka,pruning,pruning,
+1137,eval_kb,en,fertilizer,TIBA sobat chi feras+ magnesium sulphate chalel ka,fertilizer|growth_regulator,fertilizer|growth_regulator,
+132,eval_kb,mr,general,माल. हार्वेस्टिंग करते वेळेस मोठ्या आळी तयार होत आहे तर ते आळी होऊ नये म्हणून कोणते औषध मारावे . आळी तयार होऊ नये म्हणून कितव्या दिवशी औषध आळी साठी मारावे.,pest,pest,
+821,eval_kb,mr,irrigation,गरम डावरील काळी काजळी धुण्यासाठी उपाय सांगा,disease|pest,disease|pest,
+790,eval_kb,mr,fertilizer,13:0:45 + chelated magnesium फवारले तर चालेल का? प्रमाण किती,fertilizer,fertilizer,
+686,eval_kb,en,irrigation,pane pivli padat ahet Kay karave,disease|fertilizer|general,fertilizer|disease,Dropped general: yellowing = nutrient or disease.
+420,eval_kb,mr,pruning,बागेला काडी अळण्यासाठी MOP टाकले तर चालेल का,fertilizer|pruning,fertilizer,'अळण्यासाठी' likely typo for वंजण्यासाठी (cane maturity). Dropped pruning.
+879,eval_kb,en,fertilizer,phosphorus level kashi vadhavayachi,fertilizer,fertilizer,
+958,eval_kb,mr,fertilizer,क्रिमशनला शेणखत कोणत्या स्टेजला टाकले पाहिजे जेणेकरून त्याचा शंभर टक्के फायदा होईल व शेणखत हे ओले शेणखत टाकावे का कुजलेले टाकावे जेणेकरून त्याचा शंभर टक्के फायदा होईल व लवकर लागू होईल मालाला,fertilizer,fertilizer,
+1130,eval_kb,en,irrigation,praman kiti vaprave lihosin Ani imamectin benzoate che,pest|disease,pest|growth_regulator,"CHANGED: Lihocin is a growth retardant, not a fungicide. Emamectin = pest."
+380,eval_kb,mr,fertilizer,बागाची पाने आखली आहेत,disease|pest|general,disease|pest|general,[AMBIG] 'आखली' unclear (आकसली = shrivelled?). Symptom diagnosis needs photo.
+766,eval_kb,mr,irrigation,सर शेंडा स्टॉपींग चालू आहे तर आज शेंडा 14 15 16 ह्या पानावर आहे तर पावसामुळे शेंडा टॉपिंग करता आला नाही त्यामुळे एवढी वाढ झालेली आहे तर आज सात आठ पानावर शेंडा स्टॉपिंग चालू आहे तर शेंडा वाढल्यामुळे काय अडचण येऊ शकेल का कारण शेंडा मारताना आठ नऊ पाने निघत आहेत एवढा शेंडा वाढलेला आहे सलग सहा दिवस पाऊस चालू होता,pruning|growth_regulator,pruning,Question is about late shoot stopping consequences. Dropped growth_regulator.
+1139,eval_kb,en,fertilizer,6BA + Antracol+ magnesium sulphate+chi.zinc mix chalel ka ani praman ky vaprave,disease|fertilizer|growth_regulator,disease|fertilizer|growth_regulator,
+1060,eval_kb,mr,general,हा स्प्रे मध्ये बुरसी नासक चालेल का ?,disease,disease,
+996,eval_kb,en,fertilizer,abi 5 pane huwa hai shenda nahi aa raha hai plot main kaadi barik hai spray kya lens hai aur drip sedule follow Kiya hai lekin shenda Kam hai,growth_regulator|fertilizer|general,growth_regulator|fertilizer,Dropped general.
+1218,eval_kb,mr,disease,आज छाटणी करून 85 दिवस झालं दोन बोर्डो चे हात झाले तरी तळातील पानावर करपा दिसतो तरी काय उपाय योजना कराव्या?,disease,disease,
+181,eval_kb,mr,disease,कॅल्शिअम क्लोराइड घेतले तरी पण शॉर्टबेरीज कमी होत नाहीये,fertilizer|growth_regulator,fertilizer|growth_regulator,
+165,eval_kb,en,irrigation,kay upay Aahe ka hyala,general,general,[IMAGE] No context; unlabelable from text. Candidate for removal.
+159,eval_kb,en,irrigation,paus chalu ahe konti favarini ghevi,disease|general,disease,Dropped general: rain + spray = disease.
+756,eval_kb,mr,irrigation,काडीला मुळी सुटायला लागली आहे काय उपाय करावा,growth_regulator|general,general,"Aerial roots on cane (humidity/rain) is not a PGR question. Same treatment as rows 340, 1140."
+205,eval_kb,mr,pruning,गाडीवरती डिंक आल्यासारखे दिसत आहे कशाची कमतरता व काय जास्त झाले आहे त्यावरती उपायझालआहे,disease|pest,fertilizer|disease,'गाडी' = typo for काडी. User asks what is deficient/excess -> fertilizer. Stem-borer exudation possible; [IMAGE].
+500,eval_kb,mr,general,भागामध्ये तनयंत्रासाठी काय मारले पाहिजे,pest|general,general,CHANGED: weed control is not 'pest'. No weed intent exists; consider adding one.
+88,eval_kb,mr,general,"3 दिवस झाले रोज पाऊस आहे रात्री, दिवसभर कडक उन असते, schedule change करावे की आहे हे राहुद्या?",irrigation|general,general,Schedule-change question; dropped irrigation.
+1148,eval_kb,mr,fertilizer,बाग एकसारखी फुटण्यासाठी ड्रीप द्वारे कोणती खते द्यावी,fertilizer|growth_regulator,fertilizer,Ask is drip fertilizer only. Dropped growth_regulator.
+938,eval_kb,mr,general,रेड globe sathi जमीन कशी पाहिजे पोयट्याची नदीच्या कडे चा प्लॉट चालेल का,general,general,
+594,eval_kb,mr,pest,"नंतर फुटणारी बाग अशी गॅप ने फुटते आहे व ठराविक 2झाडे अशी का झाली आहेत, मुंगी दिसत आहे यावर",pest|growth_regulator,pest|growth_regulator,[IMAGE] Ants suggest mealybug link; check photo.
+946,eval_kb,mr,disease,काडीवरती करपा भरपूर होता त्यामुळे सबकेन काही ठिकाणी फुटली नाही. तसेच काही ठिकाणी सब केन पुढील फूट 3/4पानावरती करपून गेली आहे नवीन फूट चांगली निघण्यासाठी काय करावे. तसेच काडीची जाडी खूपच कमी आहे यावर उपाय काय काडी काही ठिकाणी आळा यला लागली आहे.,disease|pruning|growth_regulator,disease|growth_regulator|fertilizer,Added fertilizer (thin cane). Dropped pruning (subcane is context).
+969,eval_kb,mr,fertilizer,वारसा आहे महाधन ग्रेड वन पण सोडलेले आहे 24 24 पण सोडले आहे 1919 पण सोडले आहे तरीपण शेंडा हळू चालतोय,fertilizer|growth_regulator,fertilizer|growth_regulator,
+14,eval_kb,en,general,tractor cha shayane bed fodni yantrane bed fodun gheu,pruning,general,"CHANGED: bed breaking is soil/cultural work, not pruning."
+945,eval_kb,mr,disease,चुना +मोरचुद +sulphur +सोपं चालेल ka. आणि प्रमाण,disease|fertilizer,disease,Lime + copper sulphate + sulphur + soap = fungicide mix. Dropped fertilizer.
+75,eval_kb,mr,general,बागेत कल्टर या केमिकल चा वापर करणे योग का आयोग असेल तर त्याचे प्रमाण किती व किती स्प्रे घावेत,growth_regulator|fertilizer,growth_regulator,Cultar (paclobutrazol) is a PGR. Dropped fertilizer.
+1230,eval_kb,mr,fertilizer,गोडबार छाटणी खते व औषधे लिस्ट,pruning|fertilizer|disease,general,Full schedule/list request; schedule requests treated as general.
+1091,eval_kb,en,irrigation,sir thrips Kam nahi hora hai spray konsa lena hai,pest,pest,
+589,eval_kb,mr,fertilizer,फ्रुटफुल पोटॅशियम सो नाईट मॅगनीज चिलेटेड एकत्र चालेल का,fertilizer,fertilizer,
+38,eval_kb,mr,irrigation,हे कशामुळे होत आहे कोणता स्प्रे घ्यावा,disease|pest,disease|pest,[IMAGE] Cause not determinable from text.
+695,eval_kb,mr,pest,काय प्रकार आहे कुठे तरी आहे बागेत,disease|pest,general,[IMAGE] 'What kind is this' with no symptom; cannot assign disease vs pest.
+107,eval_kb,en,general,altra sped kay ahe,general,general,[PRODUCT] Verify 'Altra Speed' against product catalog; assumed general.
+1035,eval_kb,en,growth_regulator,"flowering purn pass zaleli nahi, parantu mani gal ani kuj disate kahi thikani, kay upay karave",disease|growth_regulator,disease|growth_regulator,
+718,eval_kb,mr,pest,एक एप्रिल छाटणी आहे उडद्यासाठी स्प्रे सांगा,pruning|pest|disease,pest,Dropped pruning/disease: ask is spray for udadya (flea beetle).
+358,eval_kb,mr,disease,बागेत पानं पिवळसर आहेत.डिपमधून कोणते खत देऊ?,fertilizer|disease,fertilizer,Ask is drip fertilizer. Dropped disease.
+1262,eval_kb,en,growth_regulator,fule sutanyasathi avashadha sanga,growth_regulator,growth_regulator,
+1151,eval_kb,mr,general,याक्ट्रा ची ड्रीचीग केले तर नाही चालनारका,pest|disease,pest,"याक्ट्रा = Actara (thiamethoxam, insecticide), assumed. Dropped disease."
+318,eval_kb,mr,growth_regulator,बागेला 100 ते 110 day मधी स्प्रे सकाळी spry 9 वाजता पाणी 200 लिटर GA(4 ग्रॅम)+6BA(2 ग्रॅम)+Stimplex(500 ml)+प्रोसेल(300 ml) असा स्प्रे टाकल्यावर काय अडचणी कॉम्बिनेशन जमेल का काय फायदा होईल स्कोरचिग काय अडचण नाही ना जमेल का असा spry व्यवस्थित उत्तर द्या,growth_regulator,growth_regulator,
+814,eval_kb,mr,growth_regulator,सर काडी सुपर ठेवली तर मालाला तर काही अडचण नाहीना येणार,pruning,pruning,[AMBIG] 'काडी सुपर' unclear; assumed cane retention (pruning).
+289,eval_kb,en,general,utter ka det nahi lavkar....,general,general,[NON-QUERY] Complaint about response speed; not an agronomy question.
+827,eval_kb,mr,pest,खोडकीड नियंत्रणासाठी उपाय योजना सुचवा,pest,pest,
+537,eval_kb,mr,disease,हे कशा मुळे झाले आहे,disease|pest,disease|pest,[IMAGE] Cause not determinable from text.
+778,eval_kb,mr,fertilizer,बाग पिवळी दिसत आहे....आम्ही मिलांज मागील आठवड्यात सोडलं आहे....आज मॅग्नेशियम सल्फेट 15 केजी व बोरॉन 1 केजी सोडलं आहे द्रीपद्वारे....,fertilizer|disease,fertilizer,Dropped disease: yellowing + nutrient list applied.
+779,eval_kb,en,disease,bag pivali disat aahe,fertilizer|disease,fertilizer|disease,
+700,eval_kb,en,general,krupaya kharad chatni tarik 15 april kra,pruning,general,"CHANGED: setting pruning date for schedule is admin. Same as rows 1173, 1042, gold_47."
+117,eval_kb,mr,general,1) झिरो झिरो 50 फास्ट आपटेक होईल का ? S O P फास्ट अपडेट होईल ???? 2) एसओपी 50 किलो एकरी टाकले आहे?,fertilizer,fertilizer,
+1158,eval_kb,mr,disease,सबके न आज झाली आहे ब्लू कॉपर आणि सल्फर चे प्रमाण किती ही फवारणी आज घ्यायची आहे,disease,disease,Sulphur used here as fungicide.
+291,eval_kb,mr,disease,पावसाळी वातावरणामध्ये काय स्प्रे दिला पाहिजे करपा डाऊनी येऊ नये म्हणून,disease,disease,
+858,eval_kb,mr,growth_regulator,काही काडीची साईज हे दाबनाएवढी आहे कोणता खात सोडावं व शेंड्याची पाने करपत आहे,fertilizer|disease|growth_regulator,fertilizer|disease|growth_regulator,Leaf burn could be disease or nutrient; [IMAGE].
+577,eval_kb,en,growth_regulator,sir bagemadhe karapa alela ahe krupaya upay sanga,disease,disease,
+26,eval_kb,mr,irrigation,"करप्या रोगाचा प्रादुर्भाव अधिक आहे, काय करावे?",disease,disease,
+1253,eval_kb,mr,disease,सर असं आहे सध्या पाऊस पडतो रोज,irrigation|general,general,Truncated: no ask given. Dropped irrigation.
+399,eval_kb,mr,irrigation,सर ईथ्रेल फवारणी सांगा खरड छाटणी,growth_regulator|pruning,growth_regulator|pruning,Ethrel (ethephon) = PGR.
+400,eval_kb,en,irrigation,nibar panavar krpa ala ahe kavreg hoty purn prt tech uttar deu nka,disease,disease,User complains of repeated answer; check chatbot answer quality.
+1173,eval_kb,en,general,sir mar 28 la chatni ahe tar shadul chalu Kara,general,general,
+840,eval_kb,en,general,bordo madhe karathen kinwa contaf chalel ka v praman ky ghyave,disease,disease,
+143,eval_kb,mr,pruning,खरड छाटणी करून 113 दिवस झाले आहेत. सबके यांच्यापुढे शेंडा फुटू नये म्हणून कोणते औषध मारावे. शेंडा वाढत आहे,growth_regulator|pruning,growth_regulator,Ask is medicine to stop shoot growth. Dropped pruning.
+1189,eval_kb,mr,general,बाळी जास्त प्रमाणात आहे कोणती फवारणी घ्यावी,disease|pest|general,disease|pest|general,[AMBIG] 'बाळी' not recognised; kept as suggested. Needs expert check.
+322,eval_kb,mr,irrigation,या कॉम्बिनेशन मध्ये कीटकनाशक जमेल का तर कोणते घेऊ,pest|disease,pest|disease,[IMAGE] Combination not shown; labels assumed.
+210,eval_kb,mr,general,शेड्युल दिसत नाही आहे,general,general,App/schedule display issue; non-agronomic.
+340,eval_kb,mr,general,ओलांड्यावर मुळी दिसत आहे तर काय करावे,general,general,Aerial roots on cordon; physiological.
+655,eval_kb,mr,irrigation,रात्री पाऊस झाला आहे फवारणी घ्यावा लागेल का कोणती घ्यावी,disease|irrigation,disease,Dropped irrigation.
+943,eval_kb,mr,irrigation,पावसामुळे भोद कडक झाले आहेत वाफसा येण्यासाठी काय करावे,irrigation,irrigation,Soil moisture (vapsa) after rain.
+552,eval_kb,mr,irrigation,उद्याचे प्रमाण जास्त आहे शेडूल प्रमाणे अल्फामैत्रीण घेतले आहे दुसरा स्प्रे सॉलोमन घेतली तर चालेल का व त्याचे प्रमाण किती घ्यावे व दुसरे कंटेंट कोणते घ्यावे त्यात,pest|disease,pest|disease,Alphamethrin and Solomon are insecticides; fungicide added as second content.
+104,eval_kb,mr,general,नमस्कार सर खाली फोटो दिलेप्रमाणे बागेची अशी कंडिशन आहे वरील खुडा जळत आहे पाऊस चालू असल्यामुळे कोणताही स्प्रे घेता येत नाही बोर्ड देऊन 15 ते 20 दिवस झालेत गर्भधारणेत कोणती अडचण येईल का काळी चांगली वजत आहे,disease|irrigation,disease,Dropped irrigation; fruitfulness worry is secondary. [IMAGE]
+1042,eval_kb,en,fertilizer,sir mi sakali payment kela ahe 999rs cha kharad chatni sathi ajun shedule alelaa nahi,general,general,[NON-QUERY] Payment/schedule delivery issue.
+760,eval_kb,mr,growth_regulator,सर दुसरा स्टॉप जाग्यावर थांबला आहे वाढ होईना झाली आहे 50 %शेंडा थांबला आहे व 50%शेंडा 5ते7 पानावर गेला आहे तर काय करावे थांबलेल्या शेंद्यासाठी,growth_regulator,growth_regulator|fertilizer,"Stalled shoots = PGR + nutrition (applied consistently across rows 39, 347, 583, 969, gold_50, gold_115)."
+163,eval_kb,en,fertilizer,maal kadak yet aahe ky karave,general,growth_regulator|fertilizer,"'कडक' = hard/stiff bunch (physiological). Same treatment for 743, 800, 731, gold_34. Confirm with expert."
+243,eval_kb,mr,disease,भुरी साठी systematic konte औषद ghave,disease,disease,
+353,eval_kb,mr,fertilizer,6BA कपटाप 0.52.54 औषध घेऊ शकतो का? व प्रमाण सांगा?,fertilizer|growth_regulator|disease,fertilizer|growth_regulator|disease,
+529,eval_kb,mr,irrigation,पाऊस पडला आहे विराळणी 12.6.2025 झाली आहे,irrigation|pruning,general,[AMBIG] Truncated: no ask after thinning date. Dropped irrigation/pruning.
+469,eval_kb,mr,irrigation,अंबा साठी पाणी किती दयावे.. फवारणी कोणती करावी,irrigation|disease|pest,irrigation|disease|pest,[SCOPE] 'अंबा' may mean mango; if so out of scope for grape bot (or typo).
+1061,eval_kb,mr,irrigation,सर 70 दिवस झालेत मिलिबगसाठी chloro + दरपर्ण अर्क अत्ता उलटून पालटून स्प्रे चालल का किंवा गच्च स्प्रे घेऊ तसेच प्रमाण सांग,pest|disease,pest,Chlorpyrifos + dashparni ark = pest. Dropped disease.
+732,eval_kb,mr,disease,3 दिवसा पुर्वी पहिला stop झाला आहे आता कोणती खत जमिनीतून टाकणे योग्य होईल,fertilizer,fertilizer,
+1113,eval_kb,mr,general,लिहोसिन चे किती हात मारले पाहिजे व किती दिवसाच्या अंताराणी प्रमाण कमी,growth_regulator,growth_regulator,Lihocin = growth retardant.
+1086,eval_kb,en,growth_regulator,sir stem borer screw driver se nikala hai gaav ke jagah kya lagana hai wound to heel,pest,pest,Wound care after borer removal also touches disease; pest primary.
+992,eval_kb,mr,irrigation,नमस्कार आज प्लॉटला सोळा दिवस झाले आहेत तरीपण अजून बाग फुटवायला दमवत आहे एकसारखे फुटलेले नाही एकसारख्या फुटी निघण्यासाठी काय करावे ड्रिप मधून काय द्यावे,pruning|growth_regulator|fertilizer,fertilizer|growth_regulator,Dropped pruning (context).
+614,eval_kb,mr,irrigation,सल्फयुरिक येसिड सोडण्याची पद्धत कशी असावी,fertilizer|irrigation,fertilizer|irrigation,
+438,eval_kb,mr,irrigation,काडी वंजण्यासाठी उपाय,disease|general,fertilizer|irrigation,CHANGED: 'वंजणे' = cane maturing/hardening. Original disease|general looks wrong.
+295,eval_kb,mr,general,बोर्डो मारल्यानंतर किती वेळ पाऊस येऊ नये.,disease,disease,
+279,eval_kb,mr,fertilizer,शिरा लाल होणे आणि पान गोळा होत आहे उपाय काय आहे,disease|general,fertilizer|disease,Reddening veins + cupping: K/Mg deficiency or virus. [IMAGE]
+383,eval_kb,en,irrigation,karpa jasta distoy,disease,disease,
+848,eval_kb,en,fertilizer,pivlt pana jast aahe,disease|fertilizer,disease|fertilizer,
+1257,eval_kb,mr,disease,भुरी दिसून येत आहे सर,disease,disease,
+906,eval_kb,en,general,plot made size dist nhi y ajun pani utrl nhi y 100 divs houn gele tri,irrigation|growth_regulator,growth_regulator|fertilizer,"CHANGED: 'पाणी उतरणे' = ripening onset (veraison), not irrigation."
+404,eval_kb,en,general,uracil 6ba mdhe alphametrin chalel ka,growth_regulator|pest,growth_regulator|pest,
+907,eval_kb,en,irrigation,plot madhi pani utrtana adchan yet ahe ani burnig zali 10 . /.,irrigation|disease,disease|general,"CHANGED: 'पाणी उतरणे' = ripening, not irrigation. 'burnig' unclear. [AMBIG]"
+475,eval_kb,mr,disease,बागेत ऑल जास्त आहे तरी झिरो झिरो 50 सल्फर दिले तर चालेल का,fertilizer|disease,fertilizer|irrigation,'ऑल' read as ओल (soil moisture). Dropped disease.
+56,eval_kb,mr,disease,कुठेतरी भुरी दिसत आहे,disease,disease,
+341,eval_kb,mr,general,6 ते 7 पानावर सबकेन केल्यानंतर पान देठ परिक्षणासाठी नवीन निघालेली फुटीची पाने द्यायची का जूनी द्यायचे,pruning|general,fertilizer|general,CHANGED: petiole testing = nutrient diagnostics.
+213,eval_kb,mr,general,मोव्हें रो ओ डी फवारले तर चालेल का ? अपलोड + करारे फ वारले तर चालेलं का? कि ट कनाशक फवारणी केल्यानंतर कॉरचिंग येवू नये म्हणून काय कवारावे,pest|disease,pest|disease,[AMBIG] ASR-garbled text.
+1197,eval_kb,mr,general,कोणते कोणते मिक्स करू शकतो ते तर सांगा माहिती तर असूदे,general,general,
+886,eval_kb,en,disease,karpa Ani downy ya rogavr kaam karnare aushadh kon konty ahet list please,disease,disease,
+189,eval_kb,mr,disease,पानावर करपा आलाय फवारणी सांगा सर,disease,disease,
+173,eval_kb,mr,disease,कोवळ्या फुटीवर करपा दिसत आहे अल्फामेथ्रीन मध्ये रोको घेतले तर चालेल का?,disease|pest,disease|pest,
+632,eval_kb,mr,irrigation,हा स्प्रे 300 लिटर पाण्याला कसा घेयच ते सांगा आणि गळ पण खूप कमी झाली आहे ??,general,general,[AMBIG] Spray not specified.
+758,eval_kb,mr,growth_regulator,घड अशे होत आहे कुठेतरी,disease|general,disease|general,[IMAGE] Bunch symptom not described.
+68,eval_kb,mr,general,माझ्या प्लॉट चे संपूर्ण ऑक्टोंबर चटणी चे शेड्युल ची pdf मिळेल का म्हणजे काय काय मारले व कोणते मारले नाही याची माहिती ठेवता येईल. तसेच खाते किती प्रमाणत सोडले व कधी याची नोंद ठेवता येईल कारणे तपसता येतील ok,general|fertilizer,general,Records/PDF request. Dropped fertilizer.
+984,eval_kb,mr,pest,अळी उडद्या थ्रीपस मिक्स sprey sanga,pest|disease,pest,"Caterpillar, flea beetle, thrips are all pests. Dropped disease."
+473,eval_kb,mr,general,uracil +झिंक +बोरान +magniz+00.50 चालेल ka.,fertilizer,fertilizer|growth_regulator,Urasil treated as PGR/biostimulant (assumed).
+862,eval_kb,mr,irrigation,पाऊस भरपूर पडलेला आहे स्प्रे कोणता घ्यावा आता,disease|pest,disease,Rain spray = fungicide. Dropped pest.
+27,eval_kb,mr,general,contaf मध्ये reagent ऐवजी कोणती कीटकनाशक चालेल?,pest,pest,
+618,eval_kb,mr,irrigation,सल्फयुरिक ऐसिड ड्रीप ने दिल्यास काय फायदा होतो,irrigation|fertilizer,irrigation|fertilizer,
+1263,eval_kb,en,irrigation,dalimba shainda valata ahe sir,growth_regulator|pruning,general,"[SCOPE] Pomegranate (dalimba), not grape. Consider excluding."
+142,eval_kb,mr,irrigation,खरड छाटणी करून 128 दिवस झाले आहेत. पावसामुळे शेंड्यावरती सतत फुटी येत आहेत. फुटी काढाव्यात किंवा फुटी काढू नयेत. काय करावे ते सांगा.,pruning|growth_regulator,pruning|growth_regulator,Remove-or-keep shoots is pruning; PGR secondary.
+1131,eval_kb,en,irrigation,TIBA he kitvya divasapasun vaprave Ani yache praman kiti,growth_regulator,growth_regulator,
+539,eval_kb,mr,disease,2 /3 पानावर बगल फुट आहे करपा दिसत आहे स्प्रे काय करावा,disease|pest|pruning,disease,Dropped pest/pruning: ask is spray for karpa.
+352,eval_kb,mr,irrigation,6BA काबी 0.0.50 चालेल काय?तर प्रमाण सांगा?,growth_regulator|fertilizer,growth_regulator|fertilizer,
+450,eval_kb,mr,disease,नमस्कार रि कटिंग प्लॉट आहे टॉपिंगला गेला आहे टॉपिंग मारल्यानंतर सगळे शेंडे असे पिवळसर पानांवरच्या शिरा हिरव्या रंगाच्या असे दिसत आहेत असे कशामुळे झाले असेल याला उपाय काय आहे,disease|fertilizer,fertilizer,Interveinal chlorosis (yellow with green veins) = Fe/Mg/Zn. Dropped disease.
+366,eval_kb,mr,pest,काही पाणी अशा प्रकारे वाटी सारखे वरती होत आहे ही अन्नद्रव्य कमतरता आहे की कीटकांचा प्रादुर्भाव,disease|pest|fertilizer,fertilizer|pest,User asks nutrient vs insect. Dropped disease.
+128,eval_kb,mr,growth_regulator,पावसामुळे चाळीस चा दीप झालेला नाही शॉर्टबेरी पाडण्यासाठी डीपमध्ये युरिया घ्यावा किंवा नाही पाऊस चालू होता पान थोडेफार ओली असताना दीप घेतला तर चालेल का,fertilizer|irrigation,fertilizer|irrigation,
+354,eval_kb,mr,irrigation,"सतत पाऊस चालू आहे बगल फुटी काढायच्या राहिल्या आहेत बगल फुटी 7,8 पानावर आलेल्या आहेत काय उपाय करावेत?",pruning|growth_regulator,pruning,Ask is about uncut laterals. Dropped growth_regulator.
+39,eval_kb,mr,fertilizer,सबके नंतर पाच ते सहा पाने आल्यानंतर शेंडा असा बारीक होत आहे वाढ शेंड्याची कमी आहे त्यासाठी काय करावे,growth_regulator|fertilizer,growth_regulator|fertilizer,
+800,eval_kb,mr,growth_regulator,sir घड कड्क आलेत हात लावला की मनी पडतात काय उपाय,disease|general,growth_regulator|fertilizer,"CHANGED: 'घड कडक/मणी पडतात' = stiff rachis/berry drop (physiological), not disease."
+844,eval_kb,mr,disease,डाउन व भुरी आहे का,disease,disease,
+1211,eval_kb,mr,growth_regulator,दिवसा पाऊस चालू राहतो रात्रीचे 7.8.9 यावेळेस उघडा राहतो बोर्ड मारला तर चालेल का,disease,disease,
+743,eval_kb,mr,pest,घड समाधानकारक आहेत परंतु घडामदे कडकपणा आहे तरी काय करावं,general|growth_regulator,growth_regulator|fertilizer,Bunch hardness; see row 163.
+873,eval_kb,mr,general,हे कशामुळे होत आहे त्यावरती काय करावे,disease|pest,disease|pest,
+285,eval_kb,mr,pruning,शेंड्याच्या डिऱ्या पूर्ण काढाव्या का शेंडा वाढवावा,pruning|growth_regulator,pruning,'डिऱ्या' = tendrils; canopy work. Dropped growth_regulator.
+1216,eval_kb,mr,irrigation,s.o.p सलरी कशी बनवतात,fertilizer,fertilizer,
+278,eval_kb,mr,fertilizer,वरून चिलेटेड फेरस मारले का किती प्रमाण सांगा,fertilizer,fertilizer,
+361,eval_kb,mr,disease,बेसाल डोस आणि पानि कीती दिले पाहीजेत रीकट आदि,fertilizer|irrigation,fertilizer|irrigation,
+184,eval_kb,en,general,pivlsar tipke uthlya sarkh zal ahe,disease,disease,
+634,test,mr,growth_regulator,आता फुगवणीसाठी ढोस सांगा,fertilizer|growth_regulator,fertilizer|growth_regulator,Berry sizing dose.
+222,test,mr,growth_regulator,पेपर काढल्यावर ईतर घडांवर पण पांगत आहे कोणत औषध घ्यावे डाग पण गेले पाहिजे आणि इतर माळावर आला नाही पाहिजे,disease|pest,disease|pest,[IMAGE] Spreading disease vs pest not clear.
+998,test,en,growth_regulator,sir sukhsham gadh nirmiti hota hai is spray se kitne din main lena hai etherial se problem hota hai,growth_regulator,growth_regulator,[AMBIG] Hindi; 'etherial' = Ethrel. Meaning of 'sukhsham gadh' unclear.
+209,test,mr,disease,सल्पर +pbc ने डाग येणार नाहीत ना? 0,disease|fertilizer,disease,Dropped fertilizer: sulphur here is fungicide.
+661,test,en,growth_regulator,sir haa kaya aahe upaaya sangaa,general,general,[IMAGE] No context.
+1008,test,mr,irrigation,72दिवस झाले आहेत प्लॉट ला पाऊस चालू आहे कोणता स्प्रे घेऊ सर मोरचु ध चुना स्प्रे घेतला आहे आता कोणता घेऊ,disease,disease,
+919,test,mr,growth_regulator,"95 दिवसांचा प्लॉट आहे. साईज थोडी कमी वाटत आहे. आज ड्रीप ने पाणी लावले आहे, काय द्यावे ? 13 40 13 + मॅग्नेशियम सल्फेट किंवा 13.0. 45 + मॅग्नेशियम सल्फेट, या दोन्हीपैकी कोणता डोस द्यावा?",fertilizer|growth_regulator|irrigation,fertilizer,Ask is choice of drip dose. Dropped growth_regulator/irrigation.
+977,test,mr,disease,"काल पोटॅशियम schonite व combi 2 घेतले,आज लगेच बोर्डो घेतला तर चालेल का? शेवटचा घ्यायचा आहे तर कितीने घ्यावा?",fertilizer|disease,fertilizer|disease,
+448,test,mr,irrigation,नमस्कार दोन-चार दिवस झालं आभाळ येत आहे मात्र पाऊस पडत नाही आभाळामुळे शेंड्याची वाढ जास्त आहे शेंडे ही वाढ कमी करण्यासाठी कोणता स्प्रे घ्यावा,growth_regulator|disease,growth_regulator,Ask is spray to reduce shoot growth. Dropped disease.
+1159,test,en,irrigation,thrip sathi kay spray ghyva,pest,pest,
+357,test,mr,fertilizer,मॅग्नेशियम सल्फेट बरोबर 0:52:34 चालते काय?,fertilizer,fertilizer,
+65,test,mr,general,वेळेत उतार मिळत नाही,growth_regulator,growth_regulator,[AMBIG] 'उतार' = ripening onset; may also need fertilizer.
+346,test,mr,growth_regulator,पाऊस उघडलेला आहे गर्भधारणेसाठी काय नियोजन करावे वेगळे,fertilizer|growth_regulator,fertilizer|growth_regulator,
+1149,test,mr,pest,पानाच्या खूप वाट्या झाले आहे बगल एक एक पानावर फुटत आहे कोणती फवारणी घेऊ आणि पाणी नियोजन कसे ठेवू पाने असे निस्तेज दिसत आहे. ड्रीप ने काय द्यावे,disease|irrigation|fertilizer,disease|irrigation|fertilizer,[IMAGE] Cupping could be pest (mites/thrips).
+783,test,mr,irrigation,पाणी नियोजन कसे करावे आज 96 दिवस झाले आहेत...पाऊस बंद आहे,irrigation,irrigation,
+740,test,mr,general,6 ba aani uriyasil chy favarni kadhi geychy,fertilizer|growth_regulator,growth_regulator,6BA + urasil = PGR. Dropped fertilizer.
+691,test,en,irrigation,ase prman ahe kay karave,general,general,No context.
+332,test,mr,pest,द्राक्षे बागेवर सप्रे टाकायचा आहे अळी साठी फोटो मध्ये बाटलीचा फोटो आहे तर या मध्ये कोणते बुरशीनाशक घेऊ,pest|disease,pest|disease,
+1006,test,en,pruning,app main kuch nahi dikh raha,general,general,[NON-QUERY] App usage problem.
+240,test,en,growth_regulator,black Jyoti/krushna konti changli ahe lagan kiti by kiti kadi kiti theva lagti ashi thodi basic info pahije hoti,general,general,Variety/planting info.
+229,test,en,disease,bhuri control hot nahi sagle parya vaparle,disease,disease,
+1193,test,mr,irrigation,एडीसोल फवारा घ्यावा की जमिनीतून ड्रीप ने द्यावे. प्रमाण किती घ्यावे ?,fertilizer,fertilizer,[PRODUCT] Edisol assumed fertilizer.
+135,test,mr,general,गोडी बार चटणी करून 17 दिवस झाले आहेत. सकाळची पाने ओली असताना औषध कोणकोणते चालते त्याची लिस्ट सांगा.,disease|pest,disease|pest,
+583,test,en,growth_regulator,shenda thambla ahe vad hot nhi ky karave?,growth_regulator,growth_regulator|fertilizer,See row 760.
+34,test,mr,pest,मिलीबग मुळे फुटी वाकडे निघत आहेत बागेत अशी वीस पंचवीस झाडे आहेत काय करावे?,pest|growth_regulator,pest,Mealybug is the cause. Dropped growth_regulator.
+1222,test,mr,irrigation,Dauni जाळायला कोणता स्प्रे घेतला पाहिजे,disease,disease,
+625,test,mr,fertilizer,सरांनी आजचा व्हिडीओ मधे सबकेन शेंडा चालत नसल्यास ड्रीप ने 13 0 45+ मॅग्नेशिम सल्फेट देण्यास सांगितले. तसेच फवारणी च्या माध्यमातून 13 0 45+मॅग्नेशम सल्फेट चालू शकेल काय? 200पाणी प्रमाण कसे असावे,fertilizer,fertilizer,
+378,test,mr,irrigation,नवीन हंडी पाने आखली आहेत,disease|general,disease|general,[AMBIG] 'हंडी' unclear. See row 380.
+374,test,mr,irrigation,तळातील पानावर टीपके दिसत आहे,disease,disease,
+639,test,en,fertilizer,sir plotla 98 divas zale aahe pan det parixn madhe calcium boron magnesium level low dakhvle aahe,fertilizer,fertilizer,
+246,test,mr,pest,कोणता रोग आहे व उपाय,disease,disease,
+650,test,mr,pruning,सबकेन केलेला काडीचा झेंडा किती पानावर मारावा आणि सरळ काडीचा शेंडा किती पानावर मारावा,pruning,pruning,
+1067,test,mr,irrigation,2दिवस झाले पाऊस आहे काय फवारावे,disease|general,disease,Dropped general.
+1096,test,mr,irrigation,thrips भरपूर आहेत काय करावे,pest,pest,
+1055,test,mr,growth_regulator,हार्वेस्टिंग स्टेजला द्राक्षात इथिलीन निर्मितीसाठी काय उपाययोजना करता येतील?,growth_regulator,growth_regulator,
+1001,test,en,fertilizer,kadi maturity nahi huwa hai cane not matured drip aur spray se kya lena hai,fertilizer|growth_regulator,fertilizer,Ask is drip/spray inputs for cane maturity.
+489,test,mr,fertilizer,रोको आणि युरेशील आणि 00 52 34 मारल्यावर चालेल का,disease|fertilizer,disease|fertilizer,
+920,test,mr,irrigation,पर्पल पाणी किती वेळ दिले पाहिजे,irrigation,irrigation,
+880,test,en,disease,downy sathi konte fungicides ghyave,disease,disease,
+1140,test,mr,irrigation,व्हलांडे वर मूळ येत आहेत,general,general,
+846,test,mr,pruning,किती दिवसा नंतर बागेत पुटवे निगायला सुरु होते,growth_regulator|general,pruning,Days to budbreak after pruning. Dropped growth_regulator/general.
+731,test,en,fertilizer,"size kami ahe, chunkhad jamin ahe. mal khup kadak hot ahe",fertilizer|growth_regulator,fertilizer|growth_regulator,
+1044,test,en,growth_regulator,plot 103 divsacha pani 50 taky utrle saiz sathi konta spry ghava,irrigation|growth_regulator,growth_regulator,'पाणी उतरणे' = ripening onset. Dropped irrigation.
+423,test,en,general,aata calcium +magnesium+ zinc 1 gm ne marave ka,fertilizer,fertilizer,
+347,test,mr,fertilizer,नमस्कार सर रिकट बागेतील ग्राप्टेड हुंडी च्या रोपाचे ओलांडयावरील फुटीची वाढ 2 -3 पानावर थांबून वाढ होत नाही.,growth_regulator,growth_regulator|fertilizer,See row 760.
+454,test,mr,fertilizer,झाडावरती काही ठिकाणी असे बंद पडलेले वाटत आहेत,general,general,
+534,test,mr,disease,4/5 दिवस झालेत पाऊस खूप पडला आहे आज उघडला आहे आता कोणते रोग येण्याची शक्यता आहे.आणि काय उपाय करावेत,disease,disease,
+532,test,en,growth_regulator,chutney Malala yogyata sugar Behtar naahi kya Sathi April jaatni Mande Kay niyojan karave,general,pruning|general,[AMBIG] Garbled romanised text; about April pruning plan and fruit quality.
+630,test,mr,irrigation,मावा आहे कोणते औषध घावे,pest,pest,
+427,test,en,fertilizer,kakdila vigore+ calcium+ magnesium+ zinc+ proclaim chalte ka,pest|fertilizer,pest|fertilizer,"[SCOPE] 'kakdi' = cucumber, not grape."
+348,test,mr,fertilizer,नमस्कार सर आज रीकट प्लाॅट ला 52 दिवस झालेत प्लाॅट अजून पंजा मारायल आला नाही. शेडुल नुसार सर्व खत व औषध दिले आहेत.,pruning|growth_regulator|fertilizer,pruning|growth_regulator|fertilizer,[AMBIG] 'पंजा मारणे' unclear.
+1127,test,mr,fertilizer,गुळ+18.46.0+13.0.45+calcium nitret+sulphur+boran yamde calcium Ani boran doni mix aslele bag ahe te chalel ka ani yache praman kiti vaprave,fertilizer,fertilizer,
+232,test,mr,disease,एसएससी या 66 व्या दिवशीच्या प्लॉटवर भुरी दिसल्यामुळे आज सकाळी निसोडियम हे औषध फवारणी केले आहे या औषधामुळे भुरी काळी पडू शकते का? का ते येऊ देत नाही कशा पद्धतीने हे औषध काम करते,disease,disease,
+387,test,en,pruning,kharad chatni nantar bag kiti divsani fute,pruning|growth_regulator,pruning,Same as row 846.
+951,test,en,disease,1)bavistin+cppu +edisol +algamitz chalel ka 2)cultar spray aata kela tar chalel ka. paan karpa downy aahe kiva lihocin spray gheu shakto ka aata,disease|growth_regulator|pest,disease|growth_regulator,Dropped pest: no insecticide named. Cultar/Lihocin = PGR.
+1114,test,en,pest,pandra thrips disun yet aahe,pest,pest,
+445,test,mr,irrigation,"काही झाडांची पाने पिवळी दिसत आहेत ,कडे ची लाईन जास्त दिसत आहे , व वाट्या पण दिसत आहेत पानाच्या .",disease|general|fertilizer,fertilizer|disease,Dropped general. [IMAGE]
+591,test,mr,general,ऊनाचे औषध मारले तर चालेल का,disease|pest,general,[AMBIG] Likely sunburn protectant; not disease/pest.
+359,test,mr,pest,शेड्युल मधे तर नाही दिले,general,general,
+1069,test,en,irrigation,khod olanededhutale nahit atta dhutale tar chalela ka ani kay favarave,pruning|disease,pruning|disease,[AMBIG] Trunk/cordon washing; pruning + disease assumed.
+669,test,mr,general,बोर्डो मधे झिंक + मोरचुड + चुना + गुल + टिल्ट + त्यमधे कराटे टाकले तर चालेल का?,disease|pest|fertilizer,disease|pest|fertilizer,
+830,test,mr,disease,0.52.34 या खाता बरोबर मॅग्नेशियम सल्फेट हे खत चालते का,fertilizer,fertilizer,
+263,test,mr,growth_regulator,कोवळ्या फुटींवरती डावनी आला आहेत . शेंडास्टॉप केला आहेत . काडी अजून वंजायला सुरुवात झाली नाही . काडी पकवतेसाठी घड निर्माण होण्याकरिता काय करावे लागेल . पानेपण टिकली पाहिजेत . कडक घेवून गलली नाही पाहिजे . पुढील नियोजन कसे करावे लागेल ते सांगा .,disease|growth_regulator|pruning,disease|fertilizer|growth_regulator,Cane maturity -> fertilizer. Dropped pruning.
+675,test,en,growth_regulator,lihocin drip dware deta yet ka sir dila tar tyacha Kay fayda aahe.,growth_regulator|irrigation,growth_regulator,Lihocin via drip. Dropped irrigation.
+1050,test,mr,irrigation,काडी आळू नाही राहीली रिग पडू राहीली काय करावे,growth_regulator|fertilizer,growth_regulator|fertilizer,[AMBIG] Text unclear (ASR).
+575,test,en,disease,namaskar sir kharad chatanicha aj 39.va divas ahe mjura abhavi mi amhi doghni bagechi aradhi sabken keli ahe v aradhi baki ahe tar sabken karavi ka nahi abhali vatavaranamule garbha dharnela kahi ada hni yeil ka kadi alhela ka krupaya sanga,pruning|disease,pruning,Dropped disease. Subcane decision.
+965,test,mr,general,स्प्रे कोणता दिला पाहिजे,disease|pest,general,No context. Same as row 859.
+145,test,en,irrigation,milibag sati aale lasun Mirchi che mishran kase banvayche,pest,pest,
+711,test,mr,fertilizer,पानाच्या कडा पिवळ्या झाले आहेत पानाच्या वाट्या दिसत आहेत तुम्ही सांगितल्याप्रमाणे पोटॅशियम शोनाईट चे दोन हात घेतले आहेत तरीपण असे दिसत आहे काय कमी आहे,disease|fertilizer,fertilizer,Asks what is lacking. Dropped disease.
+95,test,mr,general,मिलांज हे काय काम करतात,growth_regulator|pest,growth_regulator|pest,[PRODUCT] Milange (see row 778 drip use) likely fertilizer; verify.
+152,test,mr,irrigation,नमस्कार सर आज प्लाॅट ला 135 दिवस झालेत. पण रमजान ईद सणामुळे व्यापारी माल कटींग करण्यास 4-5 दिवस थांबून घ्या सांगत आहेत. त्यामुळे माल चांगला कडक राहील व मालाला कलर येणार नाही .यासाठी या 4-5 दिवसात काय नियोजन करावे.,general,general,
+893,test,mr,irrigation,ढगाळ वातावरणामध्ये बागेला किती वेळ पाणी द्यावे का नाही,irrigation|general,irrigation,Dropped general.
+216,test,mr,fertilizer,काडी जाड होत नाही काय खत द्यायचे,fertilizer|growth_regulator,fertilizer,Ask is which fertilizer.
+436,test,mr,general,पाने पिवळी पडुन कडा सुकु राहील्या,disease|fertilizer,disease|fertilizer,
+611,test,mr,fertilizer,लिहोसीन+ कोसाईड +कर्झेट +0.52.34 हा स्प्रे घेऊ का त्याचे प्रमाण सांगा. आता रोज पाऊस पडत आहे. आज डिरी व राहिलेली सबकेन केले आहे.,disease|growth_regulator|fertilizer,disease|growth_regulator|fertilizer,
+555,test,mr,growth_regulator,खुड्यातून खूपच लहान गड पडत आहे. ऑक्टोबर छाटनीला माल निघेल का.,growth_regulator|pruning,growth_regulator|pruning,
+153,test,mr,disease,नमस्कार सर आज प्लाॅट 59 दिवस झालेत. टॉपिंग अवस्थेतील काही काड्यावर हा करपा दिसत आहे.,disease,disease,
+396,test,en,irrigation,6 ba ani uracil drip ne sodalyas tyacha gharbh dharnesati upyog hoiel ka ani plants warti kay parinam hoiel ani sodayache astil tr kitti grm sodave 6 ba & uracil / acrs,fertilizer|growth_regulator,fertilizer|growth_regulator,
+832,test,mr,pruning,खरड छाटणीनंतर 40 दिवसाचा कालावधी झालेला आहे पावसाळी वातावरण आहे जर या वातावरणामध्ये डस्टिंग केलं तर चालेल का,disease|pruning,disease,Dusting = fungicide. Dropped pruning.
+330,test,mr,general,असा सप्रे घेतला तर अडचण काय येईल,general,general,[IMAGE] Spray not shown.
+482,test,mr,general,नमस्कार आपल्या मार्गदर्शनाने आज प्लॉट मार्केटिंग ला दिला 420 रुपये 4 किलो या दराने दिला,general,general,[NON-QUERY] Feedback/sale price statement.
+258,test,en,fertilizer,altragluco chya jagevar Kay ghaye,fertilizer,fertilizer,[PRODUCT] Altragluco unverified.
+35,test,mr,fertilizer,द्राक्ष बेदाणा ची प्लाॅट आहे 100दिवस झाले. वरून स्प्रे 13.0.45 त्या बरोबर अलगामिटीस चालेल का.. प्रमाण काय आहे,fertilizer,fertilizer,
+942,test,mr,general,अल्ट्रा ग्रो काय आहे आणि किंमत.,fertilizer,fertilizer|general,[PRODUCT] Product info + price.
+818,test,mr,irrigation,95 दिवसाचे बाग आहे मिलिशबक साठी काय उपाययोजना करावी अपलोड दोन वेळा मारलेले आहे रेकॉर्ड एकदा मारलेले आहे 80 व्या दिवशी प्लेयर प्रो घेतलेली आहे,pest,pest,
+869,test,mr,irrigation,डीएपी व गुळ फवारल्यामुळे फॉर्च्यून आलेली आहे त्याच्यावर उपाय काय ते सांगा अंदाजे 25 झाडे असतिल,disease|fertilizer,disease|fertilizer,[AMBIG] 'फॉर्च्यून' unclear; looks like spray damage.
+48,test,mr,irrigation,पाऊस खूप पडला आहे रात्री काय नियोजन करावे,irrigation,irrigation|disease,Rain management; spray also likely.
+419,test,mr,disease,डाऊनी साठी काय केले पाहिजे भुरी आणि करपा,disease,disease,
+1088,test,en,general,smart plus nahi available hai previous ans,disease|general,disease|general,[PRODUCT] Smart Plus; depends on previous turn.
+1237,test,en,growth_regulator,kadi size khup lahan ahe? kay karave,growth_regulator,growth_regulator|fertilizer,Cane size.
+248,test,mr,irrigation,सर दररोज मोठा पावूस पडत आहे . बागेची सबकेन करून 4/5 दिवस झालेत अश्यावेळी पावूस पडल्यानंतर दररोज कॉन्टॅक्ट बुरशीनाशक दिले पाहिजे का युऱ्यासील व 6 ba बुरशीनाशक मधून दिले तर चालेल काय,disease|fertilizer|pruning|irrigation,disease|growth_regulator,Urasil/6BA = PGR. Dropped fertilizer/pruning/irrigation.
+737,test,mr,irrigation,ऊन जास्त आहेत काय करावे?,irrigation,irrigation|general,Heat stress.
+1004,test,en,general,sir drakshi bail thoda hard hai shenda marne nai hora hai . abi first shenda maara hai fertilizer kya Dena hai,fertilizer|growth_regulator|pruning,fertilizer|growth_regulator,Dropped pruning.
+771,test,mr,irrigation,सर पूर्ण प्लॉट असा झालं आहे प्रत्येक फूट जळायला लागली आहे काय करावे अजून बाग कसलीही फुटलेली नाही 22 दिवस झाले प्लॉट फुटणय काय करावे,disease|pruning,disease|growth_regulator,Shoot burn + no bud break after 22 days. Dropped pruning.
+767,test,mr,disease,ते काळे ठिपके पडत आहेत हे काय आहे करपा आहे का तांबेर आहे यावर काय करावे असे भरपूर प्रमाणात काळे ठिपके खालील तीन चार पानावर दिसत आहेत,disease,disease,
+491,test,mr,irrigation,सर आता बाग फुटत आहे कॉपर डिलीट मारू दे का कुठे आता डोळे फुगत आहेत,disease|pruning,disease,Dropped pruning.
+795,test,mr,general,फ्रुट फूल मिळतानाही,growth_regulator,fertilizer|general,[AMBIG] Truncated. Fruitful assumed nutrient.
+1129,test,mr,general,खालील दिलेल आपण फवारणी करू शकतो का.. आणि प्रमाण किती वापरावे,general,general,[IMAGE] List not shown.
+314,test,mr,general,सुपर uptake 90 तुम्हाला या product बदल माहिती आहे का हे product कसे ahe .. result कसे आहेत कधी सोडले कितव्या दिवशी सोडले पाहिजेल याचा काय फायदा होईल एकरी किती सोडले पाहिजेल,fertilizer,fertilizer,[PRODUCT] Super Uptake 90 assumed fertilizer.
+524,test,mr,general,"sir, edisol चे स्प्रे घेतले तर चालेल का,? काय काम करते?",fertilizer|disease,fertilizer,[PRODUCT] Edisol assumed fertilizer. Dropped disease.
+gold_83,gold_heldout,mr,disease,करपा नियंत्रणासाठी उपाय योजना शेवटपर्यंत पान टिकल पाहिजे,disease|general,disease,Dropped general.
+gold_93,gold_heldout,mr,pruning,क्रिमशन चे झाड स्ट्रॉंग होण्यासाठी उपाय सांगा रिकट प्लॉट,pruning|fertilizer|growth_regulator,fertilizer|growth_regulator,Recut is context. Dropped pruning.
+gold_95,gold_heldout,en,fertilizer,"udya potassium schonite (pms)+ combi 2 spray ghyaycha aahe,tyache praman kiti ghyave",fertilizer,fertilizer,
+gold_1,gold_heldout,mr,irrigation,चुनखडी युक्त काळ या प्रकारच्या मातीत द्राक्ष बाग लावायचे असल्यास एका एकरात किती लाल माती टाकावी किंवा लाल माती चुनखडीयुक्त जमिनीत कोणत्या प्रकारचे कार्य करते,general,general,Planting/soil prep.
+gold_110,gold_heldout,mr,general,युरसी व 6BA याचा एक स्प्रे शेड्युल मध्ये दिसत नाही,growth_regulator,growth_regulator|general,Schedule display issue.
+gold_17,gold_heldout,mr,pruning,गुढीपाड छाटणी अगोदर तीन दिवस फुलविक आणि सिविड एकरी किती सोडावे,fertilizer,fertilizer,
+gold_38,gold_heldout,mr,irrigation,शेंडा टापिग काल झाले आहे रात्री पाऊस झाला आहे बोडोचा हात घेतला तर चालेल काय प्रमाण सांगा?,disease|pruning,disease,Dropped pruning.
+hi_gold_3,gold_heldout,hi,disease,"घडांमध्ये कुज (बंच रॉट) ची समस्या वाढली आहे, यावर तात्काळ काय उपाययोजना करावी?",disease,disease,
+gold_47,gold_heldout,en,general,date update kara 32/03/2025 kharad chatni date,general,general,[NON-QUERY] Invalid date 32/03/2025; schedule entry.
+gold_107,gold_heldout,en,irrigation,abi Aisa hai stage spray konsa lena hai,general,general,No context.
+gold_55,gold_heldout,mr,pest,39 चाळीस दिवस झाले आहेत मिलीबग आहे पाहिले सगळ्या फवारण्या व 1 कन्फिंडोर ची द्रिचींग केली आहे तरी दिसत आहे,pest,pest,
+gold_20,gold_heldout,mr,growth_regulator,उकड्या प्रमाण जास्त होत आहे सावलीतला घड होत आहे,disease|general,disease|general,[AMBIG] 'उकड्या' unclear.
+gold_50,gold_heldout,mr,fertilizer,बगल फुटी फुटली आहे पण वाढत नाही,growth_regulator,growth_regulator|fertilizer,See row 760.
+gold_115,gold_heldout,mr,growth_regulator,शेंडा वाढण्यासाठी काय करावे,growth_regulator,growth_regulator|fertilizer,See row 760.
+gold_76,gold_heldout,mr,irrigation,हे aushad फावरायला चालेल का? imadacloprid 70% WG प्रमाण किती?,pest|fertilizer,pest,Imidacloprid = insecticide. Dropped fertilizer.
+gold_49,gold_heldout,mr,disease,काल मोठा पाऊस झालेला आहे आज शेंडा झालेला आहे औषध काय मारू दे,disease|general,disease,Dropped general.
+hi_gold_4,gold_heldout,hi,disease,बागेत खोड कीडा आणि खोडावर येणारा मूक बुरशीचा प्रादुर्भाव कसा ओळखायचा आणि त्यावर काय उपाय करावा?,pest|disease,pest|disease,[AMBIG] Text looks machine-generated.
+hi_gold_31,gold_heldout,hi,general,"अहो, यावर्षी द्राक्ष बागेत छाटणीची योग्य वेळ कोणती राहील, कारण वातावरणात सतत बदल होत आहेत?",pruning|general,pruning,Pruning timing.
+hi_gold_22,gold_heldout,hi,pruning,दाभ्र छाटणी (फर्स्ट प्रूनिंग) के बाद मणके (बेरीज) की एकसमान बढ़वार के लिए कौन से खाद और पानी का नियोजन करना चाहिए?,pruning|fertilizer|irrigation,fertilizer|irrigation,Ask is nutrition + water. Dropped pruning. 'दाभ्र' garbled.
+gold_22,gold_heldout,mr,pest,कोळ्या शेंड्यांवरती थ्रीप्सचा अटॅक भरपूर आहे कोणता स्प्रे घ्यावा लागेल काय?,pest,pest,
+hi_gold_24,gold_heldout,hi,pruning,घड़ की लंबी और अच्छी क्वालिटी पाने के लिए छटनी के कितने दिन बाद जिब्रेलिक एसिड (GA3) का छिड़काव करना चाहिए?,growth_regulator,growth_regulator,
+gold_66,gold_heldout,en,general,coside+urasil ekatra chalel ka,disease|growth_regulator,disease|growth_regulator,
+hi_gold_1,gold_heldout,hi,disease,अंग्रज्या बागेत डाऊनी मिल्ड्यू (केवडा) रोगाचा प्रादुर्भाव रोखण्यासाठी फवारणीचे योग्य वेळापत्रक काय असावे?,disease,disease,
+gold_87,gold_heldout,mr,irrigation,टिल्ट 0/52/34 प्रोक्लेम एकत्र चालेल का प्रमाण कशे घ्यावे,disease|pest|fertilizer,disease|pest|fertilizer,
+hi_gold_26,gold_heldout,hi,growth_regulator,अंग्रेल में मनवार (manvar) रोकने के लिए कौन सा ग्रोथ रेगुलेटर इस्तेमाल करना चाहिए और उसकी सही मात्रा क्या है?,growth_regulator,growth_regulator,[AMBIG] Garbled terms.
+gold_53,gold_heldout,mr,fertilizer,बागेत पाने पिवळी सर दिसत आहे जास्त प्रमाणात दिवस 66,disease|general,fertilizer|disease,"Leaf yellowing, as row 686."
+gold_39,gold_heldout,en,irrigation,paus roj ratri padat aahe,irrigation|general,general,No ask. Dropped irrigation.
+gold_69,gold_heldout,mr,irrigation,काळी विरळणी सबकेन बगल फुटी ही सर्व काम आज काढायला चालू आहे ढगाळ वातावरण खूप जास्त आहे पाऊस येण्याची शक्यता आहे काय स्प्रे घ्यावा,disease|pruning|general,disease,Dropped pruning/general.
+gold_34,gold_heldout,mr,growth_regulator,घडाला कडक पणा आला आहे काय उपाय करावा,growth_regulator|general,growth_regulator|fertilizer,See row 163.
+gold_62,gold_heldout,mr,general,70 टक्के सबकेन झाले बाकी 30% राहिलेले सबकेन करावी का सरळ काळी जाऊ द्या हो,pruning|growth_regulator,pruning,Dropped growth_regulator.
+gold_79,gold_heldout,mr,disease,सर पानावरती टिपके दिसायलेत काय स्प्रे घ्यावा,disease,disease,
+gold_99,gold_heldout,mr,disease,पाऊस झाला aahe कोणता स्प्रे घेऊ,disease|irrigation|general,disease,Dropped irrigation/general.
+gold_43,gold_heldout,en,growth_regulator,paus chalu ahe garbdharnesathi adchni yeu shaktat ka drip management khate pani kse krave kadi pakvta,irrigation|fertilizer|general,irrigation|fertilizer,Ask is drip management.
+hi_gold_34,gold_heldout,hi,general,डिसेंबर-जानेवारीच्या कडाक्याच्या थंडीपासून द्राक्ष मण्यांचे आणि घडांचे संरक्षण कसे करावे?,disease|general,general,Cold protection; dropped disease.
+gold_63,gold_heldout,mr,irrigation,काडी‌थबली ऊपाय सांगा ‌माणीकचमण 103 दिवस झाले,growth_regulator|general,growth_regulator|fertilizer,[AMBIG] 'थबली' probably stopped growth.
+gold_13,gold_heldout,en,disease,"morchud,chuna,salphar yancha kram sanga",disease|fertilizer,disease,Bordeaux mixing order. Dropped fertilizer.
+gold_97,gold_heldout,mr,irrigation,बागेची पान अशा अर्ध वाट्या गोल झाले आहेत,disease|general,disease|fertilizer,Leaf cupping; [IMAGE].
+gold_84,gold_heldout,en,growth_regulator,karpa sathi best spray sanga,disease,disease,
+gold_61,gold_heldout,mr,irrigation,बागेला बोर्डाचे स्प्रे कसे द्यायचे आहेत आता बोर्ड घ्यावा म्हणतोय,disease,disease,
+gold_15,gold_heldout,mr,disease,संचार 40 काय काम करते,growth_regulator|disease,growth_regulator|disease,[PRODUCT] 'संचार 40' unverified.
+gold_78,gold_heldout,mr,irrigation,काल रात्री पाऊस झाला आज सकाळीच 0:52:34 + किमान + टिल्ट घेतल तर आज पण पाऊस येईल आस वाटत तर ऊद्या काय फवरणी घेऊ,disease|fertilizer|irrigation,disease,Ask is tomorrow's spray. Dropped fertilizer/irrigation.
+hi_gold_30,gold_heldout,hi,growth_regulator,मनुक्यांच्या उत्पदानासाठी द्राक्षाच्या मण्यांची साइज एकसारखी फुगवण्यासाठी कोणत्या संजीपकाचा (growth regulator) वापर करावा?,growth_regulator,growth_regulator,
+hi_gold_32,gold_heldout,hi,general,द्राक्ष बागेत पांढऱ्या मुळांची वाढ चांगल्या प्रकारे व्हावी म्हणून सध्या कोणते खत वापरणे फायदेशीर ठरेल?,fertilizer,fertilizer,
+gold_59,gold_heldout,mr,irrigation,बागेत 5/7ठिकाणी अशी झालेली काडी दिसत आहे,disease|general,disease|general,[IMAGE] Cane symptom not described.
+gold_30,gold_heldout,mr,disease,बगलफुट काढायचे काम चालू आहे तर काही बगल फुटिवर करपा दिसत आहे काय करावे,disease|pruning,disease,Dropped pruning.
+gold_72,gold_heldout,mr,irrigation,पाऊस 3/4दिवस चालू आहे पावसाचं पाणी पानावर आहे काय फवारणी घ्यायला पाहिजे,disease|irrigation,disease,Dropped irrigation.
+gold_70,gold_heldout,en,irrigation,"tilt ,bavistin, roko chalel ka chalat asel tar praman kay",disease,disease,
+gold_75,gold_heldout,mr,pruning,काडी वाड कमी जास्त झाली आहे,growth_regulator|pruning,growth_regulator|fertilizer,Uneven cane growth. Dropped pruning.
+gold_80,gold_heldout,mr,general,200 लिटर पाण्यासाठी आम्ही लार्क किती घालावा 115 दिवसाची बाग आहे य,pest|fertilizer,pest|fertilizer,[PRODUCT] 'Lark' unverified.
+gold_58,gold_heldout,mr,general,दशपर्णी अर्क काय आहे,pest|disease|general,pest|general,Dashparni ark = botanical pest repellent; definition question.

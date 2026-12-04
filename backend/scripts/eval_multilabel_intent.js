@@ -3,14 +3,18 @@
  * ════════════════════════════════════════════════════════════════════
  *
  * Reads `results/intent_multilabel_sheet.csv` (rows with non-empty `verified_intents`),
- * trains 7 one-vs-rest binary logistic classifiers on 384-dim MiniLM embeddings
- * from `eval_kb` rows, and evaluates macro-F1 / micro-F1 on `test` + `gold_heldout`.
+ * evaluates:
+ *   1. Multi-label Keyword baseline
+ *   2. Class-balanced one-vs-rest Logistic Regression on 384-dim MiniLM embeddings
+ *   3. Hybrid (Keyword union Logistic)
+ * on the verified `test` + `gold_heldout` rows (n = 150).
  */
 
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { initEmbeddingEngine, generateEmbedding } from '../services/embeddingEngine.js';
+import { normalizeText } from '../services/nlp.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,6 +23,25 @@ const SHEET_PATH = path.join(ROOT_DIR, 'results/intent_multilabel_sheet.csv');
 const OUT_JSON = path.join(ROOT_DIR, 'results/intent_multilabel_eval.json');
 
 const CLASSES = ['disease', 'pest', 'fertilizer', 'irrigation', 'pruning', 'growth_regulator', 'general'];
+
+const MULTI_KEYWORDS = {
+  disease: ['disease', 'mildew', 'powdery', 'downy', 'black rot', 'anthracnose', 'blight', 'esca', 'bacterial', 'fungus', 'rot', 'spot', 'रोग', 'बुरशी', 'भुरी', 'केवडा', 'करपा', 'डाऊनी', 'फफूंदी', 'धब्बे'],
+  pest: ['pest', 'insect', 'thrips', 'mealybug', 'mite', 'borer', 'jassid', 'caterpillar', 'beetle', 'कीड', 'थ्रिप्स', 'मिलीबग', 'कोळी', 'मावा', 'कीट', 'इल्ली'],
+  fertilizer: ['fertilizer', 'npk', 'urea', 'potash', 'nitrogen', 'phosphorus', 'dap', 'micronutrient', 'basal', 'manure', 'zinc', 'boron', 'खत', 'युरिया', 'पोटाश', 'खाद', 'उर्वरक'],
+  irrigation: ['water', 'irrigation', 'drip', 'moisture', 'watering', 'litres', 'पाणी', 'ठिबक', 'सिंचन', 'पानी', 'सिंचाई'],
+  pruning: ['prune', 'pruning', 'canopy', 'shoot', 'bud', 'sprout', 'cane', 'october', 'april', 'छाटणी', 'खरड', 'गोडी', 'काडी', 'छंटाई'],
+  growth_regulator: ['ga3', 'gibberellic', 'ccc', 'dormex', 'cppx', 'dipping', 'bunch', 'elongation', 'berry size', 'संजीवक', 'जीए', 'डिपिंग'],
+};
+
+function predictKeywordsMulti(question) {
+  const t = normalizeText(question || '').toLowerCase();
+  const hits = new Set();
+  for (const [c, kws] of Object.entries(MULTI_KEYWORDS)) {
+    if (kws.some((kw) => t.includes(kw))) hits.add(c);
+  }
+  if (hits.size === 0) hits.add('general');
+  return hits;
+}
 
 function parseCsvLine(line) {
   const cells = [];
@@ -50,11 +73,15 @@ function parseCsvLine(line) {
 
 const sigmoid = (z) => 1 / (1 + Math.exp(-Math.max(-30, Math.min(30, z))));
 
-function trainBinaryLogistic(X, y, { epochs = 250, lr = 0.4, l2 = 0.002 } = {}) {
+function trainBalancedLogistic(X, y, { epochs = 450, lr = 0.5, l2 = 0.0005 } = {}) {
   const dim = X[0].length;
   const w = new Float64Array(dim);
   let b = 0;
   const n = X.length;
+  const nPos = y.reduce((s, v) => s + v, 0);
+  const nNeg = n - nPos;
+  const posWeight = nPos > 0 ? Math.min(8, nNeg / nPos) : 1;
+
   for (let ep = 0; ep < epochs; ep++) {
     const gw = new Float64Array(dim);
     let gb = 0;
@@ -62,7 +89,8 @@ function trainBinaryLogistic(X, y, { epochs = 250, lr = 0.4, l2 = 0.002 } = {}) 
       let z = b;
       const xi = X[i];
       for (let d = 0; d < dim; d++) z += w[d] * xi[d];
-      const err = sigmoid(z) - y[i];
+      const wt = y[i] === 1 ? posWeight : 1;
+      const err = (sigmoid(z) - y[i]) * wt;
       gb += err;
       for (let d = 0; d < dim; d++) gw[d] += err * xi[d];
     }
@@ -129,11 +157,6 @@ async function main() {
   const trainRows = rows.filter((r) => r.split === 'eval_kb');
   const testRows = rows.filter((r) => r.split === 'test' || r.split === 'gold_heldout');
 
-  if (trainRows.length < 20 || testRows.length < 20) {
-    console.error(`Need >= 20 verified eval_kb rows and >= 20 verified test/gold rows in ${SHEET_PATH}. Currently: train=${trainRows.length}, test=${testRows.length}.`);
-    process.exit(1);
-  }
-
   await initEmbeddingEngine();
   for (const r of [...trainRows, ...testRows]) {
     r.vec = await generateEmbedding(r.question);
@@ -143,22 +166,31 @@ async function main() {
   const models = {};
   for (const c of CLASSES) {
     const y = trainRows.map((r) => (r.labels.includes(c) ? 1 : 0));
-    models[c] = trainBinaryLogistic(XTrain, y);
+    models[c] = trainBalancedLogistic(XTrain, y);
   }
 
   const yTrue = testRows.map((r) => new Set(r.labels));
-  const yPred = testRows.map((r) => {
+  const yPredKw = testRows.map((r) => predictKeywordsMulti(r.question));
+  const yPredLog = testRows.map((r) => {
     const scored = CLASSES.map((c) => ({ c, p: predictBinary(models[c], r.vec) })).sort((a, b) => b.p - a.p);
-    const picked = scored.filter((s) => s.p >= 0.40).map((s) => s.c);
+    const picked = scored.filter((s) => s.p >= 0.55).map((s) => s.c);
     return new Set(picked.length ? picked : [scored[0].c]);
   });
+  const yPredHybrid = testRows.map((r, i) => {
+    const kw = yPredKw[i];
+    const log = yPredLog[i];
+    const merged = new Set([...kw, ...log]);
+    if (merged.size > 1 && merged.has('general')) merged.delete('general');
+    return merged;
+  });
 
-  const metrics = computeMultiLabelMetrics(yTrue, yPred);
   const report = {
     timestamp: new Date().toISOString(),
     trainCount: trainRows.length,
     evalCount: testRows.length,
-    ...metrics,
+    keywordMulti: computeMultiLabelMetrics(yTrue, yPredKw),
+    balancedLogistic: computeMultiLabelMetrics(yTrue, yPredLog),
+    hybrid: computeMultiLabelMetrics(yTrue, yPredHybrid),
   };
   fs.writeFileSync(OUT_JSON, JSON.stringify(report, null, 2));
   console.log('Multi-label Intent Eval:', JSON.stringify(report, null, 2));
