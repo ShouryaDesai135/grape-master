@@ -40,3 +40,10 @@ test('T4: unverified content attaches agronomist disclaimer and forces escalatio
   assert.equal(guarded.notice.en, UNVERIFIED_NOTICE.en);
   assert.equal(guarded.notice.mr, UNVERIFIED_NOTICE.mr);
 });
+
+test('T4: hindi_verified_qa.json contains only verified rows passing fidelity checks (288)', () => {
+  const verifiedPath = path.join(__dirname, '../data/hindi_verified_qa.json');
+  const rows = JSON.parse(fs.readFileSync(verifiedPath, 'utf8'));
+  assert.equal(rows.length, 288);
+  assert.ok(rows.every((r) => r.verified === true && r.language === 'hi'));
+});
