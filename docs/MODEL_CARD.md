@@ -18,7 +18,8 @@
 ## 3. Quality & Safety Gates
 - **Image Format & Dimensions**: Magic-byte validation via `sharp` (`>= 16x16px`, allowed: JPEG, PNG, WEBP, GIF, HEIF, TIFF, AVIF).
 - **Blur & Exposure Gate**: Discrete 4-neighbor Laplacian variance (`BLUR_VARIANCE_MIN=35`) and mean brightness bounds (`[12, 248]`) reject blurry/dark/overexposed uploads before inference.
-- **Subject Gate**: Non-crop images (`other` >= 0.50) are rejected; berries/pests/soil bypass the leaf-only CNN and route to expert triage + clarifying questions.
+- **Fail-Closed Subject Gate**: If CLIP is unavailable or errors, `analyzeImage()` returns `{ unavailable: true, reason: 'subject_gate_unavailable' }` with no disease label; chat falls back to text-only guidance and queues for expert review. Non-crop images (`other` >= 0.50) are rejected; berries/pests/soil bypass the leaf-only CNN and route to expert triage + clarifying questions.
+- **Bounded Queue & Backpressure**: Optional `VisionWorkerPool` (`USE_VISION_WORKER=true`) caps waiting jobs (`VISION_MAX_WAITING=4`) and returns HTTP `429 { error: 'busy', retryAfterSec }` on overflow; default runtime uses inline inference per T8 benchmark.
 - **Uncertainty Calibration**: Predictions with top-1 probability `< 0.60`, top-1 minus top-2 margin `< 0.15`, or normalized Shannon entropy `> 0.78` are flagged as uncertain and routed to the expert review queue.
 
 ## 4. Privacy & Governance

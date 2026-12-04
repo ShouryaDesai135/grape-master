@@ -60,10 +60,9 @@
                             │  REST /api/admin/*
                             ▼
 ┌─────────────────────────────────────────────────────────────┐
-│          Admin Portal  (Next.js 16  :3000)                  │
-│   • Live metrics   • Review queue   • Retrain trigger       │
-│   • Export dataset  • Revoke approvals                      │
-│   Location: D:\Downloads\grape-master-admin                 │
+│          Integrated Admin Portal  (React + Vite  :5173/admin)│
+│   • Live metrics   • Review queue   • Farmers registry       │
+│   • Export dataset  • Retrain sync  • Audit logs            │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -83,7 +82,7 @@
 | 8 | Confidence calibration with auto-escalation queue | ✅ Done |
 | 9 | Expert-in-the-Loop Admin Review & revoke workflow | ✅ Done |
 | 10 | Retrain pipeline — export approved data, re-embed | ✅ Done |
-| 11 | Admin dashboard (live SQLite integration, Next.js) | ✅ Done |
+| 11 | Admin dashboard (live SQLite integration, `/admin`) | ✅ Done |
 | 12 | Full production API gateway (health, ready, auth, chat) | ✅ Done |
 
 ---
@@ -270,13 +269,9 @@ npm run dev
 # → http://localhost:5173
 ```
 
-### 3 — Admin Portal (Next.js)
-
 ```bash
-cd D:\Downloads\grape-master-admin
-npm install
-npm run dev
-# → http://localhost:3000
+# Integrated Admin Portal is served at http://localhost:5173/admin
+# (No separate frontend server required)
 ```
 
 Default admin credentials are set via environment variables (see below). On first start the backend seeds the admin account from `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH`.
@@ -295,17 +290,11 @@ Default admin credentials are set via environment variables (see below). On firs
 | `PORT` | ❌ | `5000` | Express server port |
 | `NODE_ENV` | ❌ | `development` | Set to `production` for prod |
 
-### Farmer Frontend (`frontend/.env`)
+### Farmer & Admin Frontend (`frontend/.env`)
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `VITE_API_URL` | ❌ | `http://localhost:5000` | Backend base URL |
-
-### Admin Portal (`D:\Downloads\grape-master-admin\.env.local`)
-
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `NEXT_PUBLIC_API_URL` | ❌ | `http://localhost:5000` | Backend base URL |
 
 ---
 
@@ -328,10 +317,21 @@ All numbers below are auto-generated from raw experiment outputs in `results/*.j
 
 - **Group-Aware Splits ([docs/evaluation_protocol.md](docs/evaluation_protocol.md)):** 1,275 Q&A pairs clustered at cosine > 0.95 into 1,266 clusters (`eval_kb`: 893, `dev`: 191, `test`: 191, `gold_heldout`: 118).
 - **KB Cleaning & Hindi Expansion ([docs/data_and_hindi.md](docs/data_and_hindi.md)):** 893 → 857 cleaned `eval_kb` rows (36 topic mismatches dropped); 319 machine-translated Hindi Q&A pairs (`288` passed number/unit/chemical fidelity checks, `verified: false`) + 35 independent Hindi gold questions.
-- **Intent Classification Gate ([docs/intent_eval.md](docs/intent_eval.md)):** Keyword classifier (`0.2866` macro-F1 on `test`) outperformed raw embedding centroids (`0.1667`), so keyword-first routing is enforced in production.
-- **Confidence Calibration ([docs/calibration.md](docs/calibration.md)):** Refitting logistic coefficients on `dev` improved `test` Brier score (`0.2423 → 0.2342`) and ECE (`0.1363 → 0.1333`).
-- **Worker-Pool Concurrency ([docs/performance.md](docs/performance.md)):** Offloading TF.js CNN inference to a 2-worker `worker_threads` pool reduced `conc=20` image p95 latency from `163.10s` to `65.46s` (`2.49×` faster) while keeping text RAG p95 at `247.76 ms`.
-- **Governance & API Docs:** [docs/MODEL_CARD.md](docs/MODEL_CARD.md) · [docs/openapi.yaml](docs/openapi.yaml)
+- **Intent Classification Gate ([docs/intent_eval.md](docs/intent_eval.md)):** Keyword classifier (`0.2866` macro-F1 on `test`, `0.2752` on `gold`) outperformed raw embedding centroids (`0.1528`), so keyword-first routing is kept and intent classification is documented as a known limitation.
+- **Confidence Calibration ([docs/calibration.md](docs/calibration.md)):** Refitting logistic coefficients on `dev` gave no statistically significant improvement (paired Brier diff CI `[-0.0219, 0.0045]`, paired ECE diff CI `[-0.0634, 0.0467]`); default coefficients are kept as **routing-grade** scores, and image fusion weights (`0.45 / 0.35 / 0.20`) are heuristic.
+- **Performance Benchmark ([docs/performance.md](docs/performance.md)):** 3-config CLIP+CNN benchmark (`inline`, `pool_1`, `pool_2`): `pool_2` cut `conc=20` image p95 (`97.96s → 44.41s`) but increased `conc=20` text p95 (`311.72ms → 530.74ms`) and RSS (`792.5MB → 1207.1MB`), so inline default is kept with bounded HTTP 429 queue support.
+- **Governance, Privacy & API Docs:** [docs/MODEL_CARD.md](docs/MODEL_CARD.md) · [docs/openapi.yaml](docs/openapi.yaml) · [docs/privacy_controls.md](docs/privacy_controls.md)
+
+---
+
+## Known Limitations
+
+- **Leaf CNN (`model/evaluation_results/classification_report.txt`):** Overall test accuracy **82%**, macro-F1 **0.84** (`n = 2,091`), with weak **`esca` recall of 0.56** (`292 / 684` `esca` test images predicted as `leaf_blight`).
+- **Intent Classification:** Keyword macro-F1 is **0.2866** (`test`) / **0.2752** (`gold`); embedding centroids did not reach the `0.60` adoption gate.
+- **Confidence Calibration:** Default logistic scores have **ECE 0.1363** on `test` (`routing-grade`, not well calibrated); image+text fusion weights (`0.45 / 0.35 / 0.20`) are heuristic pending a labelled 100-case paired dataset.
+- **Image Inference Latency:** CLIP + pure-JS TF.js CNN takes **~16.5–16.9 s** p95 at `conc=1` and **~98.0 s** p95 at `conc=20` inline.
+- **Hindi KB Status:** `backend/data/hindi_qa_draft.json` (`319` pairs, `288` passed fidelity checks, all `verified: false`) is **excluded from production ingestion** pending agronomist review.
+- **Non-Leaf Subjects:** Grape berries, insect pests, and vineyard soil have **no trained classifier**; CLIP routes them to text-grounded triage, follow-up questions, and the expert review queue.
 
 ---
 
@@ -340,31 +340,19 @@ All numbers below are auto-generated from raw experiment outputs in `results/*.j
 All tests run offline (models are locally cached):
 
 ```bash
-# Unit 1 — NLP pipeline (8 tests)
-node --test backend/tests/nlp.test.js
-
-# Unit 3 — Vision engine + retrain pipeline (4 tests, ~27s for model load)
-node --test backend/tests/vision_and_retrain.test.js
-
-# Unit 4 — API gateway integration (1 suite)
-node --test backend/tests/api_gateway.test.js
+# Offline backend test suite (20 tests, no internet required)
+cd backend && HF_HUB_OFFLINE=1 npm test
 
 # Frontend production build (verify no compile errors)
-npm run build --prefix frontend
-
-# Admin portal production build
-npm run build --prefix "D:\Downloads\grape-master-admin"
+cd frontend && npm run build
 ```
 
 Expected results:
 
 | Suite | Tests | Status |
 |-------|-------|--------|
-| `nlp.test.js` | 8/8 | ✅ PASS |
-| `vision_and_retrain.test.js` | 4/4 | ✅ PASS |
-| `api_gateway.test.js` | 1/1 | ✅ PASS |
+| `npm test` (`nlp`, `api_gateway`, `security_and_quality`, `vision_gate`, `kb_safety`, `vision_pool`) | 20/20 | ✅ PASS |
 | Frontend Vite build | — | ✅ Exit 0 |
-| Admin Next.js build | 12/12 static pages | ✅ Exit 0 |
 
 ---
 
@@ -374,57 +362,45 @@ Expected results:
 grape-master/
 ├── backend/
 │   ├── config/
-│   │   └── languages.js          # Multilingual language registry (en/mr/hi + slots for kn/gu/te)
+│   │   └── languages.js          # Multilingual language registry (en/mr/hi)
 │   ├── data/
-│   │   ├── grape_dataset.json    # 7-disease knowledge base (3 languages × 7 diseases + 14 FAQs)
-│   │   └── farmer_qa_cleaned.json # 150 real-world Maharashtra farmer Q&A pairs
+│   │   ├── grape_dataset.json    # 7-disease knowledge base
+│   │   ├── farmer_qa_cleaned.json # 1,275 Maharashtra farmer Q&A pairs
+│   │   └── expert_verified_qa.json # Admin-approved corrections
 │   ├── middleware/
-│   │   └── authMiddleware.js     # JWT auth (checks decoded.type === 'farmer' | 'admin')
+│   │   └── authMiddleware.js     # JWT auth (farmer / admin)
 │   ├── scripts/
-│   │   ├── preprocess_dataset.js # One-time: embed knowledge base → SQLite
-│   │   ├── eval_rag.js           # RAG benchmark: Recall@3, MRR, latency
-│   │   └── retrain_pipeline.js   # Export approved data, re-embed, rebuild DB
+│   │   ├── phase0_split.js .. phase4_benchmark.js # Reproducible evaluation scripts
+│   │   ├── retention.js          # 180-day message/image retention cleanup
+│   │   └── retrain_pipeline.js   # Export approved data, re-embed (CNN manual)
 │   ├── services/
-│   │   ├── nlp.js                # NLP pipeline (spell-check, PII, Devanagari, grammar)
-│   │   ├── ragAdvisoryEngine.js  # Multilingual RAG (MiniLM-L12-v2 + SQLite cosine search)
-│   │   ├── visionEngine.js       # CLIP subject gate + 7-class CNN inference
-│   │   └── llmSynthesizer.js     # Response synthesis + confidence scoring
-│   ├── tests/
-│   │   ├── nlp.test.js
-│   │   ├── vision_and_retrain.test.js
-│   │   └── api_gateway.test.js
+│   │   ├── nlp.js                # Spell-check, PII scrub, Devanagari, intent
+│   │   ├── ragAdvisoryEngine.js  # Multilingual RAG + unverified guard
+│   │   ├── visionEngine.js       # Fail-closed CLIP gate + 7-class CNN + blur gate
+│   │   ├── visionPool.js         # Bounded worker_threads pool + 429 VisionBusyError
+│   │   └── llmSynthesizer.js     # Gemini/Groq synthesis + circuit breaker
+│   ├── tests/                    # 6 test suites (20 offline tests)
 │   ├── database.js               # SQLite schema + all DB operations
-│   ├── server.js                 # Express app — all routes + middleware
-│   └── grape_master.db           # SQLite database (created by preprocess_dataset.js)
+│   └── server.js                 # Express API gateway
 │
-├── frontend/                     # React + Vite farmer-facing app
-│   ├── src/
-│   │   ├── components/
-│   │   │   └── ChatInterface.jsx # Main chat UI (multilingual, image upload)
-│   │   └── utils/
-│   │       └── api.js            # Axios client + all API call helpers
-│   └── vite.config.js
+├── frontend/
+│   └── client/
+│       └── src/
+│           ├── App.tsx           # Integrated Farmer Chat + Admin Dashboard (/admin)
+│           └── lib/              # api.ts, firebase.ts, i18n.ts (126 keys en/hi/mr)
 │
+├── docs/                         # Generated evaluation reports, MODEL_CARD, openapi.yaml
+├── results/                      # Raw JSON outputs from evaluation scripts
 └── README.md                     # This file
-
-D:\Downloads\grape-master-admin\  # Admin portal (separate Next.js 16 app)
-├── src/
-│   ├── app/
-│   │   ├── page.tsx              # Main dashboard (live metrics, review queue, retrain)
-│   │   └── globals.css           # Layout fix: sidebar pinned, main scrollable
-│   └── lib/
-│       └── api.ts                # Typed API client for all /api/admin/* endpoints
-└── next.config.js
 ```
 
 ---
 
 ## Notes
 
-- **Offline-capable**: All ML models (`MiniLM-L12-v2`, `clip-vit-base-patch32`, TF.js CNN) are cached locally in `backend/node_modules/@xenova/transformers/.cache/` — no internet required at runtime.
-- **Admin JWT**: Stored as `gm_admin_token` in `localStorage` by the Next.js admin portal. Farmer JWTs use a separate key.
+- **Offline-capable**: All ML models (`MiniLM-L12-v2`, `clip-vit-base-patch32`, TF.js CNN) are cached locally — no internet required at runtime (`HF_HUB_OFFLINE=1`).
+- **Admin JWT**: Stored in `localStorage` under `token` / `user` for the integrated `/admin` workspace.
 - **Devanagari regex**: Uses `(?=\s|[?!।]|$)` lookaheads instead of `\b` — standard `\b` does not match Devanagari word boundaries.
-- **Vite chunk size warning** (857 kB): Advisory only — transformers.js bundles are large but tree-shaken. No action needed for the current stage.
 
 ---
 

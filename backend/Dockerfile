@@ -12,7 +12,9 @@ COPY data ./data
 COPY model ./model
 
 WORKDIR /app/backend
-RUN mkdir -p uploads
+RUN mkdir -p uploads data && chown -R node:node /app
+
+USER node
 
 ENV NODE_ENV=production
 ENV PORT=5000
