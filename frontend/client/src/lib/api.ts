@@ -89,6 +89,17 @@ export async function translateTexts(texts: string[], targetLanguage: string) {
   return res.data as { success: boolean; translations: string[]; language: string };
 }
 
+export async function checkNlpSpelling(text: string, language?: string) {
+  const res = await api.post('/api/nlp/check', { text, language });
+  return res.data as {
+    success: boolean;
+    original: string;
+    corrected: string;
+    hasChanges: boolean;
+    corrections: Array<{ original: string; corrected: string; type: string }>;
+  };
+}
+
 export async function updateConversationLanguage(conversationId: string, language: string) {
   const res = await api.patch(`/api/conversations/${conversationId}/language`, { language });
   return res.data;
