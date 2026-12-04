@@ -78,6 +78,44 @@ export function isSubjectGateReady() {
   return isClipReady;
 }
 
+/**
+ * Result when CLIP or the leaf CNN cannot produce a real diagnosis.
+ * prediction and predictionKey stay null so no disease label is emitted.
+ */
+export function visionUnavailable(reason) {
+  return {
+    unavailable: true,
+    reason,
+    subjectType: null,
+    subjectLabel: null,
+    subjectConfidence: null,
+    prediction: null,
+    predictionKey: null,
+    confidence: null,
+    alternatives: [],
+    uncertain: true,
+    notLeaf: false,
+    needsFollowUp: true,
+    modelVersion: MODEL_VERSION,
+    isMock: false,
+  };
+}
+
+/**
+ * Fail closed: a disease label is allowed only after a successful subject gate
+ * and a loaded CNN. Mock diagnoses are refused in production.
+ */
+export function resolveDiagnosisGate({ clipReady, clipFailed = false, cnnReady, allowMock = false, nodeEnv = 'development' }) {
+  if (!clipReady || clipFailed) {
+    return { action: 'unavailable', reason: 'subject_gate_unavailable' };
+  }
+  if (!cnnReady) {
+    if (allowMock === true && nodeEnv !== 'production') return { action: 'mock' };
+    return { action: 'unavailable', reason: 'cnn_unavailable' };
+  }
+  return { action: 'diagnose' };
+}
+
 function cleanLayerConfig(config) {
   if (!config || typeof config !== 'object') return config;
   if (Array.isArray(config)) return config.map(cleanLayerConfig);
@@ -251,7 +289,7 @@ export async function initVisionEngine() {
  */
 export async function classifyImageSubject(imagePath) {
   if (!isClipReady || !clipClassifier) {
-    return { subjectType: 'grape_leaf', subjectLabel: 'Grape Leaf', subjectConfidence: 1.0, scores: [] };
+    throw new Error('subject_gate_unavailable');
   }
   const labels = CLIP_SUBJECT_PROMPTS.map((s) => s.prompt);
   // Decode with root sharp (0.35.x) into RawImage so @xenova/transformers never loads a second libvips DLL on Windows
@@ -312,14 +350,24 @@ export async function analyzeImage(imagePath) {
     };
   }
 
-  // 1. Run CLIP Subject Gate when available
-  let subject = { subjectType: 'grape_leaf', subjectLabel: 'Grape Leaf', subjectConfidence: 1.0, scores: [] };
-  if (isClipReady && clipClassifier) {
-    try {
-      subject = await classifyImageSubject(imagePath);
-    } catch (err) {
-      console.warn('⚠️ CLIP subject check failed, falling back to CNN:', err.message);
-    }
+  // 1. Subject gate must succeed before any disease label. A load or runtime
+  // failure answers from text only (see chat route) and is queued for review.
+  const gate = resolveDiagnosisGate({
+    clipReady: Boolean(isClipReady && clipClassifier),
+    cnnReady: Boolean(isReady && cnnModel),
+    allowMock: ALLOW_MOCK,
+    nodeEnv: process.env.NODE_ENV || 'development',
+  });
+  if (gate.action === 'unavailable' && gate.reason === 'subject_gate_unavailable') {
+    return visionUnavailable(gate.reason);
+  }
+
+  let subject;
+  try {
+    subject = await classifyImageSubject(imagePath);
+  } catch (err) {
+    console.warn('⚠️ CLIP subject check failed; refusing a diagnosis:', err.message);
+    return visionUnavailable('subject_gate_unavailable');
   }
 
   // 2. Non-crop / unrelated object rejected before CNN
@@ -359,25 +407,31 @@ export async function analyzeImage(imagePath) {
     };
   }
 
-  // 4. Leaf photo: run the 7-class Leaf CNN
-  if (!isReady || !cnnModel) {
-    if (ALLOW_MOCK && process.env.NODE_ENV !== 'production') {
-      return {
-        subjectType: 'grape_leaf',
-        subjectLabel: 'Grape Leaf',
-        subjectConfidence: 0.95,
-        prediction: 'Powdery Mildew',
-        predictionKey: 'powdery_mildew',
-        confidence: 0.88,
-        alternatives: [{ label: 'Powdery Mildew', confidence: 0.88 }, { label: 'Healthy', confidence: 0.07 }],
-        uncertain: false,
-        notLeaf: false,
-        needsFollowUp: false,
-        modelVersion: 'mock',
-        isMock: true,
-      };
-    }
-    return null;
+  // 4. Leaf photo: run the 7-class Leaf CNN only when the gate allows it
+  const leafGate = resolveDiagnosisGate({
+    clipReady: true,
+    cnnReady: Boolean(isReady && cnnModel),
+    allowMock: ALLOW_MOCK,
+    nodeEnv: process.env.NODE_ENV || 'development',
+  });
+  if (leafGate.action === 'mock') {
+    return {
+      subjectType: 'grape_leaf',
+      subjectLabel: 'Grape Leaf',
+      subjectConfidence: subject.subjectConfidence,
+      prediction: 'Powdery Mildew',
+      predictionKey: 'powdery_mildew',
+      confidence: 0.88,
+      alternatives: [{ label: 'Powdery Mildew', confidence: 0.88 }, { label: 'Healthy', confidence: 0.07 }],
+      uncertain: false,
+      notLeaf: false,
+      needsFollowUp: false,
+      modelVersion: 'mock',
+      isMock: true,
+    };
+  }
+  if (leafGate.action !== 'diagnose') {
+    return visionUnavailable(leafGate.reason || 'cnn_unavailable');
   }
 
   let tensor;
