@@ -130,25 +130,43 @@ async function main() {
   }
 
   const lines = ['id,split,language,original_category,question,suggested_intents,verified_intents,notes'];
-  for (const row of allRows) {
-    let suggested = suggestOffline(row.question, row.original_category);
-    if (llmFn) {
+  const suggestedList = allRows.map((row) => suggestOffline(row.question, row.original_category));
+
+  if (llmFn) {
+    const BATCH = 25;
+    for (let start = 0; start < allRows.length; start += BATCH) {
+      const slice = allRows.slice(start, start + BATCH);
+      const numbered = slice.map((r, idx) => `${idx + 1}. ${String(r.question).replace(/\s+/g, ' ').slice(0, 180)}`).join('\n');
+      const prompt = `Tag each grape farming question with 1 to 3 applicable intents from [${VALID_INTENTS.join(', ')}]. Output ONLY one line per item formatted as "<num>: <intent1>|<intent2>" (no extra text).\n\n${numbered}\n\nTags:`;
       try {
-        const prompt = `Tag this grape farming question with 1 to 3 applicable intents from [${VALID_INTENTS.join(', ')}]. Output ONLY pipe-separated intent names (e.g. disease|fertilizer).\nQuestion: ${row.question}\nIntents:`;
-        const raw = (await llmFn(prompt)).trim().toLowerCase();
-        const parsed = raw.split(/[|,\s]+/).filter((x) => VALID_INTENTS.includes(x));
-        if (parsed.length) suggested = [...new Set(parsed)].join('|');
-      } catch {
-        // Keep offline suggestion on LLM error
+        const raw = await llmFn(prompt);
+        for (const line of raw.split(/\r?\n/)) {
+          const m = line.match(/^\s*(\d+)\s*[:.-]\s*(.+)$/);
+          if (!m) continue;
+          const idx = Number(m[1]) - 1;
+          if (idx < 0 || idx >= slice.length) continue;
+          const parsed = m[2]
+            .toLowerCase()
+            .split(/[|,\s]+/)
+            .filter((x) => VALID_INTENTS.includes(x));
+          if (parsed.length) suggestedList[start + idx] = [...new Set(parsed)].join('|');
+        }
+        console.log(`Tagged batch ${start + 1}-${start + slice.length}/${allRows.length}`);
+      } catch (err) {
+        console.warn(`Batch ${start + 1}-${start + slice.length} kept offline draft: ${err.message}`);
       }
     }
+  }
+
+  for (let i = 0; i < allRows.length; i++) {
+    const row = allRows[i];
     lines.push([
       csvCell(row.id),
       csvCell(row.split),
       csvCell(row.language),
       csvCell(row.original_category),
       csvCell(row.question),
-      csvCell(suggested),
+      csvCell(suggestedList[i]),
       '',
       '',
     ].join(','));
