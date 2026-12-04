@@ -45,7 +45,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { verifyFirebaseToken, getConversations, getConversationMessages, sendChatMessage, submitFeedback, getAdminMetrics, getReviewQueue, submitReviewAction, translateTexts, updateConversationLanguage, updateLanguagePreference, getAdminFarmers, exportRetrainingDataset, triggerAdminRetrain, fetchImageUrl, getAuthMe, acceptConsent, exportMyData, deleteMyAccount } from "./lib/api";
+import { verifyFirebaseToken, getConversations, getConversationMessages, sendChatMessage, submitFeedback, getAdminMetrics, getReviewQueue, submitReviewAction, translateTexts, updateConversationLanguage, updateLanguagePreference, getAdminFarmers, exportRetrainingDataset, triggerAdminRetrain, fetchImageUrl, getAuthMe, acceptConsent, exportMyData, deleteMyAccount, checkNlpSpelling } from "./lib/api";
 import { signInWithGoogle, signInWithEmail, signUpWithEmail } from "./lib/firebase";
 import { translations, LANG_OPTIONS, LANG_DISPLAY, type LangCode } from "./lib/i18n";
 
@@ -608,8 +608,9 @@ function ChatPage({ id: routeId }: { id?: string }) {
   useEffect(() => { setId(routeId); }, [routeId]);
 
   const isNew = id === "new" || !id;
-  const [messages, setMessages] = useState<Array<{ id?: string; role: "user" | "bot"; text: string; imageUrl?: string; hasImage?: boolean; confidence?: number; flagged?: boolean }>>([]);
+  const [messages, setMessages] = useState<Array<{ id?: string; role: "user" | "bot"; text: string; imageUrl?: string; hasImage?: boolean; confidence?: number; flagged?: boolean; correctedNote?: string }>>([]);
   const [draft, setDraft] = useState("");
+  const [nlpSuggestion, setNlpSuggestion] = useState<{ corrected: string; corrections: any[] } | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [attachmentName, setAttachmentName] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -678,6 +679,28 @@ function ChatPage({ id: routeId }: { id?: string }) {
     setLangBanner(`${t("langSwitchBanner")} ${LANG_DISPLAY[targetLang]}`);
   };
 
+  useEffect(() => {
+    const trimmed = draft.trim();
+    if (trimmed.length < 3) {
+      setNlpSuggestion(null);
+      return;
+    }
+    let active = true;
+    const timer = setTimeout(() => {
+      checkNlpSpelling(trimmed, lang)
+        .then((res) => {
+          if (!active) return;
+          if (res?.hasChanges && res.corrected && res.corrected.toLowerCase() !== trimmed.toLowerCase()) {
+            setNlpSuggestion({ corrected: res.corrected, corrections: res.corrections || [] });
+          } else {
+            setNlpSuggestion(null);
+          }
+        })
+        .catch(() => { if (active) setNlpSuggestion(null); });
+    }, 300);
+    return () => { active = false; clearTimeout(timer); };
+  }, [draft, lang]);
+
   const sendMessage = async (text = draft) => {
     if (!text.trim() && !imageFile) return;
 
@@ -686,6 +709,7 @@ function ChatPage({ id: routeId }: { id?: string }) {
     
     setMessages((current) => [...current, { role: "user", text: userText, imageUrl: tempImageUrl }]);
     setDraft("");
+    setNlpSuggestion(null);
     setLoading(true);
     setLangBanner(null);
 
@@ -726,7 +750,8 @@ function ChatPage({ id: routeId }: { id?: string }) {
           role: "bot",
           text: response.answer || response.text || "No response received.",
           confidence: response.confidence ? Math.round(response.confidence * 100) : 85,
-          flagged: response.isFlagged || response.flagged
+          flagged: response.isFlagged || response.flagged,
+          correctedNote: response.hasNlpChanges && response.correctedQuery ? response.correctedQuery : undefined,
         }
       ]);
 
@@ -749,12 +774,12 @@ function ChatPage({ id: routeId }: { id?: string }) {
     }
   };
 
-  return <AppShell><div className="chat-page"><div className="chat-topbar"><Link href="/home" className="back-link"><ArrowLeft size={18} /> <span>{t('back')}</span></Link><div className="chat-title"><span className="chat-title-icon"><Leaf size={15} /></span><div><strong>{title}</strong><small>{t('online')}</small></div></div><div className="chat-topbar-actions"><LanguageSwitcher conversationId={!isNew && id ? id : undefined} onTranslateMessages={translateBotMessages} /><ChatActionsMenu onClear={() => setMessages([])} messages={messages} /></div></div>{(langBanner || translating) && <div className="lang-switch-banner"><Globe size={14} /> {translating ? t("translating") : langBanner}</div>}<div className="chat-thread" ref={threadRef}>{messages.length === 0 ? <div className="chat-empty"><span className="empty-sprout"><Sprout size={25} /></span><p className="eyebrow">{t('yourFarmQuestions')}</p><h2>{t('whatToExplore')}</h2><p>{t('describeVineyard')}</p><div className="suggestion-grid"><button onClick={() => sendMessage(t('spotMildew'))}><Leaf size={16} /> {t('spotMildew')} <ArrowUpRight size={14} /></button><button onClick={() => sendMessage(t('planIrrigation'))}><Sprout size={16} /> {t('planIrrigation')} <ArrowUpRight size={14} /></button><button onClick={() => sendMessage(t('preparePruning'))}><ScissorsIcon /> {t('preparePruning')} <ArrowUpRight size={14} /></button></div></div> : <>{messages.map((message, index) => <MessageBubble key={`${message.role}-${index}`} message={message} feedback={message.id ? feedbackMap[message.id] || null : null} setFeedback={(val) => handleFeedback(message.id, val || undefined)} />)}{loading && <div className="typing-note"><span className="online-dot" /> {t('analyzing')}</div>}</>}</div><div className="composer-wrap">{attachmentName && <div className="attachment-preview"><span><ImagePlus size={15} /> {attachmentName}</span><button onClick={() => { setImageFile(null); setAttachmentName(null); }}><X size={14} /></button></div>}<div className="composer"><textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder={t('askPlaceholder')} rows={1} /><input ref={fileRef} type="file" accept="image/*" className="hidden-input" onChange={(event) => { const f = event.target.files?.[0]; if (f) { setImageFile(f); setAttachmentName(f.name); } }} /><button className="composer-icon" onClick={() => fileRef.current?.click()} aria-label="Attach image"><Paperclip size={18} /></button><button className={cn("send-btn", (draft.trim() || imageFile) && "ready")} onClick={() => sendMessage()} aria-label="Send message"><Send size={17} /></button></div><div className="composer-footer"><span><ShieldCheck size={13} /> {t('aiGuidance')}</span><span>{t('pressEnter')}</span></div></div></div></AppShell>;
+  return <AppShell><div className="chat-page"><div className="chat-topbar"><Link href="/home" className="back-link"><ArrowLeft size={18} /> <span>{t('back')}</span></Link><div className="chat-title"><span className="chat-title-icon"><Leaf size={15} /></span><div><strong>{title}</strong><small>{t('online')}</small></div></div><div className="chat-topbar-actions"><LanguageSwitcher conversationId={!isNew && id ? id : undefined} onTranslateMessages={translateBotMessages} /><ChatActionsMenu onClear={() => setMessages([])} messages={messages} /></div></div>{(langBanner || translating) && <div className="lang-switch-banner"><Globe size={14} /> {translating ? t("translating") : langBanner}</div>}<div className="chat-thread" ref={threadRef}>{messages.length === 0 ? <div className="chat-empty"><span className="empty-sprout"><Sprout size={25} /></span><p className="eyebrow">{t('yourFarmQuestions')}</p><h2>{t('whatToExplore')}</h2><p>{t('describeVineyard')}</p><div className="suggestion-grid"><button onClick={() => sendMessage(t('spotMildew'))}><Leaf size={16} /> {t('spotMildew')} <ArrowUpRight size={14} /></button><button onClick={() => sendMessage(t('planIrrigation'))}><Sprout size={16} /> {t('planIrrigation')} <ArrowUpRight size={14} /></button><button onClick={() => sendMessage(t('preparePruning'))}><ScissorsIcon /> {t('preparePruning')} <ArrowUpRight size={14} /></button></div></div> : <>{messages.map((message, index) => <MessageBubble key={`${message.role}-${index}`} message={message} feedback={message.id ? feedbackMap[message.id] || null : null} setFeedback={(val) => handleFeedback(message.id, val || undefined)} />)}{loading && <div className="typing-note"><span className="online-dot" /> {t('analyzing')}</div>}</>}</div><div className="composer-wrap">{attachmentName && <div className="attachment-preview"><span><ImagePlus size={15} /> {attachmentName}</span><button onClick={() => { setImageFile(null); setAttachmentName(null); }}><X size={14} /></button></div>}{nlpSuggestion && <div className="nlp-suggestion-bar" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '7px 12px', marginBottom: 8, borderRadius: 10, background: '#f0fdf4', border: '1px solid #bbf7d0', fontSize: 12, color: '#166534' }}><span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}><Sparkles size={13} style={{ display: 'inline', marginRight: 6, verticalAlign: '-2px' }} />{t('didYouMean')} <strong>{nlpSuggestion.corrected}</strong></span><span style={{ display: 'flex', gap: 6, flexShrink: 0 }}><button type="button" onClick={() => { setDraft(nlpSuggestion.corrected); setNlpSuggestion(null); }} style={{ background: '#176b4d', color: '#fff', border: 0, borderRadius: 6, padding: '3px 10px', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>{t('applySuggestion')}</button><button type="button" aria-label="Dismiss suggestion" onClick={() => setNlpSuggestion(null)} style={{ background: 'transparent', border: 0, color: '#6b7280', cursor: 'pointer', padding: '2px 4px' }}><X size={13} /></button></span></div>}<div className="composer"><textarea value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder={t('askPlaceholder')} rows={1} /><input ref={fileRef} type="file" accept="image/*" className="hidden-input" onChange={(event) => { const f = event.target.files?.[0]; if (f) { setImageFile(f); setAttachmentName(f.name); } }} /><button className="composer-icon" onClick={() => fileRef.current?.click()} aria-label="Attach image"><Paperclip size={18} /></button><button className={cn("send-btn", (draft.trim() || imageFile) && "ready")} onClick={() => sendMessage()} aria-label="Send message"><Send size={17} /></button></div><div className="composer-footer"><span><ShieldCheck size={13} /> {t('aiGuidance')}</span><span>{t('pressEnter')}</span></div></div></div></AppShell>;
 }
 
 function ScissorsIcon() { return <span className="scissors-icon">✂</span>; }
 
-function MessageBubble({ message, feedback, setFeedback }: { message: { id?: string; role: "user" | "bot"; text: string; imageUrl?: string; hasImage?: boolean; confidence?: number; flagged?: boolean }; feedback: number | null; setFeedback: (value: number | null) => void }) {
+function MessageBubble({ message, feedback, setFeedback }: { message: { id?: string; role: "user" | "bot"; text: string; imageUrl?: string; hasImage?: boolean; confidence?: number; flagged?: boolean; correctedNote?: string }; feedback: number | null; setFeedback: (value: number | null) => void }) {
   const { t } = useContext(LanguageContext);
   const [authImageUrl, setAuthImageUrl] = useState<string | null>(null);
 
@@ -780,7 +805,7 @@ function MessageBubble({ message, feedback, setFeedback }: { message: { id?: str
   const resolvedImageUrl = message.imageUrl || authImageUrl;
 
   if (message.role === "user") return <div className="message-row user-row"><div className="user-message">{resolvedImageUrl && <img src={resolvedImageUrl} alt="Uploaded" className="message-image" style={{ maxWidth: '200px', borderRadius: '8px', marginBottom: '8px' }} />}<p>{message.text}</p><small>{t('justNow')}</small></div></div>;
-  return <div className="message-row bot-row"><div className="bot-avatar"><Bot size={17} /></div><div className="bot-message"><p>{message.text}</p>{message.flagged && <div className="flagged-note"><ShieldCheck size={14} /> {t('flaggedNote')}</div>}{message.confidence && <div className="message-bottom"><span className={cn("confidence-badge", message.confidence >= 80 ? "high" : "medium")}>{message.confidence}% {t('confidenceBadge')}</span><span className="feedback-actions"><button className={feedback === 1 ? "selected" : ""} onClick={() => setFeedback(feedback === 1 ? null : 1)}><ThumbsUp size={14} /> {t('helpful')}</button><button className={feedback === -1 ? "selected negative" : ""} onClick={() => setFeedback(feedback === -1 ? null : -1)}><ThumbsDown size={14} /> {t('notQuite')}</button></span></div>}</div></div>;
+  return <div className="message-row bot-row"><div className="bot-avatar"><Bot size={17} /></div><div className="bot-message">{message.correctedNote && <div style={{ fontSize: 11, color: '#4b5563', marginBottom: 6, fontStyle: 'italic' }}>{t('searchedAs')} {message.correctedNote}</div>}<p>{message.text}</p>{message.flagged && <div className="flagged-note"><ShieldCheck size={14} /> {t('flaggedNote')}</div>}{message.confidence && <div className="message-bottom"><span className={cn("confidence-badge", message.confidence >= 80 ? "high" : "medium")}>{message.confidence}% {t('confidenceBadge')}</span><span className="feedback-actions"><button className={feedback === 1 ? "selected" : ""} onClick={() => setFeedback(feedback === 1 ? null : 1)}><ThumbsUp size={14} /> {t('helpful')}</button><button className={feedback === -1 ? "selected negative" : ""} onClick={() => setFeedback(feedback === -1 ? null : -1)}><ThumbsDown size={14} /> {t('notQuite')}</button></span></div>}</div></div>;
 }
 
 function ProfilePage() {

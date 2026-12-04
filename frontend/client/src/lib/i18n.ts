@@ -154,6 +154,9 @@ const en = {
   deleteAccount: 'Delete account',
   deleteAccountConfirm: 'Permanently delete your account, conversations, and uploaded crop photos? This cannot be undone.',
   serverBusyRetry: 'Server is busy analyzing crop photos. Retrying automatically…',
+  didYouMean: 'Did you mean:',
+  applySuggestion: 'Apply',
+  searchedAs: 'Auto-corrected:',
 };
 
 const hi: typeof en = {
@@ -284,6 +287,9 @@ const hi: typeof en = {
   deleteAccount: 'खाता हटाएं',
   deleteAccountConfirm: 'क्या आप अपना खाता, बातचीत और अपलोड की गई फसल की तस्वीरें स्थायी रूप से हटाना चाहते हैं? इसे वापस नहीं लाया जा सकता।',
   serverBusyRetry: 'सर्वर अभी फसल के फोटो जाँचने में व्यस्त है। थोड़ी देर में पुनः प्रयास हो रहा है…',
+  didYouMean: 'क्या आपका मतलब है:',
+  applySuggestion: 'लागू करें',
+  searchedAs: 'सुधारा गया:',
 };
 
 const mr: typeof en = {
@@ -414,6 +420,9 @@ const mr: typeof en = {
   deleteAccount: 'खाते हटवा',
   deleteAccountConfirm: 'तुमचे खाते, संभाषणे आणि अपलोड केलेले फोटो कायमचे हटवायचे का? ही कृती परत घेता येणार नाही.',
   serverBusyRetry: 'सर्व्हर सध्या पिकांचे फोटो तपासण्यात व्यस्त आहे. पुन्हा प्रयत्न करत आहे…',
+  didYouMean: 'तुम्हाला हे म्हणायचे आहे का:',
+  applySuggestion: 'लागू करा',
+  searchedAs: 'दुरुस्त केले:',
 };
 
 export const translations: Record<LangCode, Record<string, string>> = { en, hi, mr };
