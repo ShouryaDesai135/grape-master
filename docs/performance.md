@@ -1,15 +1,16 @@
-# Phase 4 — Performance & Worker Pool Benchmark (T10)
+# Phase D (T8) — 3-Config Performance Benchmark (CLIP ON)
 
-*Auto-generated from `results/phase4_performance.json` on 2026-12-01T12:44:05.325Z.*
+*Auto-generated from `results/phase4_performance.json` on 2026-12-04T13:36:51.721Z.*
 
+- **CLIP Subject Gate:** **ON** (`Xenova/clip-vit-base-patch32` + 7-class TF.js CNN)
 - **Hardware:** 12th Gen Intel(R) Core(TM) i5-12500H (16 cores, 15.7 GB RAM)
-- **Workload:** 70% text RAG / 30% image analysis (stubbed LLM), 3 runs per concurrency level
-- **Pool config:** 2 warm `worker_threads` passing file paths over IPC
+- **Workload:** 70% text RAG / 30% CLIP+CNN image analysis (stubbed LLM), 3 runs per concurrency level
+- **Decision:** **KEEP bounded 429 queue; review inline vs pool tradeoff per T8 gate.**
 
-## Before (In-Process) vs. After (`worker_threads` Pool)
-| Concurrency | Text p95 (Before) | Text p95 (After) | Image p95 (Before) | Image p95 (After) | Overall p50/p99 (Before) | Overall p50/p99 (After) | Peak RSS (After) |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 29.19 ms | 28.38 ms | 13537.86 ms | 12500.36 ms | 23.43 / 13537.86 ms | 23.21 / 12500.36 ms | 593.5 MB |
-| 5 | 45.11 ms | 51.82 ms | 41165.37 ms | 22394.2 ms | 38.79 / 41165.37 ms | 46.35 / 22394.2 ms | 570.8 MB |
-| 10 | 124.7 ms | 156.08 ms | 80488.97 ms | 33795.64 ms | 112.06 / 80488.97 ms | 119.44 / 33795.64 ms | 581.4 MB |
-| 20 | 261.02 ms | 247.76 ms | 163101.18 ms | 65459.93 ms | 235.53 / 163101.18 ms | 127.09 / 65459.93 ms | 605.2 MB |
+## Inline vs. Pool(1) vs. Pool(2) (Mean ± Half-Range across 3 runs)
+| Conc | Text p95 (Inline) | Text p95 (Pool 1) | Text p95 (Pool 2) | Image p95 (Inline) | Image p95 (Pool 1) | Image p95 (Pool 2) | 429 Rate (Pool 2) | Peak RSS (Pool 2) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 60.04±23.32 ms | 38.16±2.52 ms | 41.05±10.89 ms | 16861.42±152.97 ms | 17979.01±166.54 ms | 16473.4±307.73 ms | 0% | 1295.57 MB |
+| 5 | 72.88±20.06 ms | 77.15±23.31 ms | 72.23±18.02 ms | 46940.09±2742.01 ms | 53812.7±787.9 ms | 33773.19±717.38 ms | 0% | 1201.96 MB |
+| 10 | 150.49±63.58 ms | 234.59±21.51 ms | 225.93±35.1 ms | 47748.4±1692.31 ms | 53585.59±298.53 ms | 32827.48±347.93 ms | 0% | 1207.34 MB |
+| 20 | 311.72±21.6 ms | 524.27±19.44 ms | 530.74±14.83 ms | 97958.14±373.93 ms | 87677.49±3001.91 ms | 44408.55±9290.01 ms | 0% | 1207.14 MB |
