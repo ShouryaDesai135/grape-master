@@ -14,7 +14,10 @@
  */
 
 import * as tf from '@tensorflow/tfjs';
+import ortPkg from 'onnxruntime-node';
 import { pipeline, env, RawImage } from '@xenova/transformers';
+
+const ort = ortPkg.InferenceSession ? ortPkg : ortPkg.default;
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -42,6 +45,7 @@ const ENABLE_CLIP_GATE = process.env.ENABLE_CLIP_GATE !== 'false';
 const ALLOW_MOCK = process.env.ALLOW_MOCK_VISION === 'true';
 
 const MODEL_DIR = path.join(__dirname, '../../model/output/tfjs_model');
+const ONNX_MODEL_PATH = path.join(__dirname, '../../model/output/grape_master_cnn.onnx');
 
 // Classes exactly as defined in CNN training (alphabetical order)
 export const LEAF_CLASSES = [
@@ -66,6 +70,7 @@ const PROMPT_TO_SUBJECT = new Map(CLIP_SUBJECT_PROMPTS.map((s) => [s.prompt, s])
 const ALLOWED_FORMATS = new Set(['jpeg', 'png', 'webp', 'gif', 'heif', 'tiff', 'avif']);
 
 let cnnModel = null;
+let ortSession = null;
 let clipClassifier = null;
 let isReady = false;
 let isClipReady = false;
@@ -257,15 +262,22 @@ export async function checkImageQuality(imagePath) {
  */
 export async function initVisionEngine() {
   try {
-    const modelJsonPath = path.join(MODEL_DIR, 'model.json');
-    if (!fs.existsSync(modelJsonPath)) {
-      console.warn('⚠️ CNN model.json not found. Vision Engine running without leaf CNN.');
-    } else if (!isReady) {
-      console.log('⏳ Loading custom 7-class CNN Vision Model from disk...');
-      cnnModel = await tf.loadLayersModel(createLocalModelLoader(modelJsonPath));
-      cnnModel.predict(tf.zeros([1, 224, 224, 3])).dispose();
+    if (process.env.USE_ONNX_CNN !== 'false' && fs.existsSync(ONNX_MODEL_PATH)) {
+      console.log('⏳ Loading custom 7-class CNN Vision Model (ONNX Runtime)...');
+      ortSession = await ort.InferenceSession.create(ONNX_MODEL_PATH);
       isReady = true;
-      console.log('✅ CNN Vision Model loaded successfully.');
+      console.log('✅ ONNX CNN Vision Model loaded successfully.');
+    } else {
+      const modelJsonPath = path.join(MODEL_DIR, 'model.json');
+      if (!fs.existsSync(modelJsonPath)) {
+        console.warn('⚠️ CNN model.json not found. Vision Engine running without leaf CNN.');
+      } else if (!isReady) {
+        console.log('⏳ Loading custom 7-class CNN Vision Model from disk...');
+        cnnModel = await tf.loadLayersModel(createLocalModelLoader(modelJsonPath));
+        cnnModel.predict(tf.zeros([1, 224, 224, 3])).dispose();
+        isReady = true;
+        console.log('✅ CNN Vision Model loaded successfully.');
+      }
     }
   } catch (error) {
     console.error('❌ Failed to load CNN model:', error);
@@ -410,7 +422,7 @@ export async function analyzeImage(imagePath) {
   // 4. Leaf photo: run the 7-class Leaf CNN only when the gate allows it
   const leafGate = resolveDiagnosisGate({
     clipReady: true,
-    cnnReady: Boolean(isReady && cnnModel),
+    cnnReady: Boolean(isReady && (ortSession || cnnModel)),
     allowMock: ALLOW_MOCK,
     nodeEnv: process.env.NODE_ENV || 'development',
   });
@@ -436,21 +448,41 @@ export async function analyzeImage(imagePath) {
 
   let tensor;
   try {
-    const { data, info } = await sharp(imagePath, { failOn: 'none' })
-      .rotate()
-      .removeAlpha()
-      .toColourspace('srgb')
-      .raw()
-      .toBuffer({ resolveWithObject: true });
+    let probs;
+    if (ortSession) {
+      const { data } = await sharp(imagePath, { failOn: 'none' })
+        .rotate()
+        .removeAlpha()
+        .toColourspace('srgb')
+        .resize(224, 224, { fit: 'fill' })
+        .raw()
+        .toBuffer({ resolveWithObject: true });
 
-    const rgbData = new Float32Array(info.width * info.height * 3);
-    for (let i = 0; i < rgbData.length; i++) rgbData[i] = data[i] / 255.0;
+      const rgbData = new Float32Array(224 * 224 * 3);
+      for (let i = 0; i < rgbData.length; i++) rgbData[i] = data[i] / 255.0;
 
-    tensor = tf.tensor3d(rgbData, [info.height, info.width, 3])
-      .resizeBilinear([224, 224])
-      .expandDims(0);
+      const inputName = ortSession.inputNames[0];
+      const outputName = ortSession.outputNames[0];
+      const inputTensor = new ort.Tensor('float32', rgbData, [1, 224, 224, 3]);
+      const outMap = await ortSession.run({ [inputName]: inputTensor });
+      probs = Array.from(outMap[outputName].data);
+    } else {
+      const { data, info } = await sharp(imagePath, { failOn: 'none' })
+        .rotate()
+        .removeAlpha()
+        .toColourspace('srgb')
+        .raw()
+        .toBuffer({ resolveWithObject: true });
 
-    let probs = Array.from(await cnnModel.predict(tensor).data());
+      const rgbData = new Float32Array(info.width * info.height * 3);
+      for (let i = 0; i < rgbData.length; i++) rgbData[i] = data[i] / 255.0;
+
+      tensor = tf.tensor3d(rgbData, [info.height, info.width, 3])
+        .resizeBilinear([224, 224])
+        .expandDims(0);
+
+      probs = Array.from(await cnnModel.predict(tensor).data());
+    }
 
     if (CNN_TEMPERATURE !== 1) {
       const scaled = probs.map((p) => Math.pow(Math.max(p, 1e-12), 1 / CNN_TEMPERATURE));

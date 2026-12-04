@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-04T15:26:01.251Z",
+  "imagesTested": 20,
+  "top1ParityMatches": 20,
+  "top1ParityPct": 100,
+  "maxProbabilityDiff": 0.000001609,
+  "tfjsCnnAvgMs": 10806.5,
+  "onnxCnnAvgMs": 25.5,
+  "fullAnalyzeImageOnnxPlusClipAvgMs": 108.5,
+  "speedupFactor": 423.8
+}
