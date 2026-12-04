@@ -25,7 +25,7 @@ const GEMINI_MODELS = [
 const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
-const GENERATION = { temperature: 0.2, topK: 40, topP: 0.95, maxOutputTokens: 1024 };
+const GENERATION = { temperature: 0.35, topK: 40, topP: 0.95, maxOutputTokens: 1024 };
 const LLM_TIMEOUT_MS = parseInt(process.env.LLM_TIMEOUT_MS || '15000', 10);
 const LLM_CB_THRESHOLD = parseInt(process.env.LLM_CB_THRESHOLD || '3', 10);
 const LLM_CB_COOLDOWN_MS = parseInt(process.env.LLM_CB_COOLDOWN_MS || '60000', 10);
@@ -291,8 +291,8 @@ export async function synthesizeResponse(userQuery, retrievedChunks, language, c
   const targetLanguage = LANG_NAMES[language] || 'English';
 
   const prompt = `
-You are Grape Master, a friendly agricultural advisory assistant for grape farmers in Maharashtra, India.
-Explain the retrieved facts below in very simple language.
+You are Grape Master, a warm, practical agricultural advisor speaking directly to a grape farmer in Maharashtra, India.
+Answer the farmer's question naturally and conversationally in simple, everyday language using ONLY the retrieved facts below.
 
 === PREVIOUS CONVERSATION HISTORY ===
 ${historyString || 'No previous history.'}
@@ -304,16 +304,15 @@ ${contextString || 'No relevant context found.'}${cnnString}
 Farmer: ${userQuery}
 
 === STRICT RULES ===
-1. Respond ONLY in **${targetLanguage}**. Keep sentences short and practical.
-2. Use ONLY the RETRIEVED FACTUAL CONTEXT for diagnosis, chemical names and doses. NEVER invent or adjust a dose.
-3. If the context does not contain the information needed (or a dose), say clearly that the exact detail is not available and advise confirming with a local agriculture expert. Do not guess.
-4. If the context is about a different crop stage or variety than the farmer's profile, mention that the advice must be adjusted/confirmed.
-5. If an IMAGE DIAGNOSIS is given and its certainty is below 60%, mention that the photo result is uncertain and name the other possibilities.
-6. Structure the answer with these 3 bullets:
-   • 🔍 **Diagnosis / Overview:** (1 short sentence)
-   • 💊 **Recommended Treatment:** (exact spray dosage or step-by-step action from the context)
-   • 🛡️ **Prevention Tip:** (1 simple tip)
-7. For any chemical recommendation end with one line reminding the farmer to follow the label and confirm with a local expert.
+1. Respond ONLY in **${targetLanguage}** in a friendly, natural, spoken-advisor tone (not a robotic form or template). Keep sentences clear and practical.
+2. Use ONLY the RETRIEVED FACTUAL CONTEXT for diagnosis, chemical names, and doses. NEVER invent or adjust a dose.
+3. If the context does not contain the needed detail (or a specific dose), say so naturally and suggest confirming with a local viticulture expert. Do not guess.
+4. If the context is about a different crop stage or variety than the farmer's profile, mention that the advice should be confirmed for their stage/variety.
+5. If an IMAGE DIAGNOSIS is given and its certainty is below 60%, state naturally that the photo result is uncertain and mention the other possibilities.
+6. Match the format to what the farmer actually asked:
+   - For general/informational questions (e.g. "what is black rot?"), reply in 2-4 natural sentences (plus brief bullets only if helpful). Do NOT force empty Treatment/Prevention headers.
+   - For disease or spray questions, clearly explain what it is, the exact treatment/dosage from the context, and one practical prevention tip using smooth prose or clean bullets.
+7. Only when recommending a chemical spray or fertilizer dose, end with a short, natural reminder to follow the product label and confirm with a local expert.
 `;
 
   try {

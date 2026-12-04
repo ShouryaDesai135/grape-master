@@ -73,7 +73,7 @@
 | # | Feature | Status |
 |---|---------|--------|
 | 1 | 7-class grape leaf CNN diagnosis | ✅ Done |
-| 2 | Multilingual RAG (en/mr/hi) with 1,425 embedded chunks | ✅ Done |
+| 2 | Multilingual RAG (en/mr/hi) with 1,704 embedded chunks | ✅ Done |
 | 3 | Damerau-Levenshtein spell correction (Indic-aware) | ✅ Done |
 | 4 | Devanagari phonetic normalization & grammar rules | ✅ Done |
 | 5 | PII scrubbing (phone, Aadhaar, email) | ✅ Done |
@@ -166,7 +166,7 @@ CLIP Subject Gate  (Xenova/clip-vit-base-patch32)
 **Confidence Routing:**
 - Multimodal (image + text): `0.45 × cnnConf + 0.35 × ragConf + 0.20 × keywordScore`
 - Text-only: `0.60 × ragConf + 0.40 × keywordScore`
-- Score < `0.75` **or** negative farmer feedback → auto-queue to `review_queue`
+- Score < `0.60` **or** negative farmer feedback → auto-queue to `review_queue`
 
 **Retrain Pipeline** (`backend/scripts/retrain_pipeline.js`):
 1. Exports admin-approved review items as labeled training data
@@ -183,7 +183,7 @@ CLIP Subject Gate  (Xenova/clip-vit-base-patch32)
 |-----------|--------|
 | Embedding model | `Xenova/paraphrase-multilingual-MiniLM-L12-v2` (384-dim) |
 | Vector store | SQLite (`grape_master.db`, `embeddings` table) |
-| Chunk count | 1,425 chunks |
+| Chunk count | 1,704 chunks |
 | Similarity | Cosine similarity (manual dot-product, no external DB) |
 | Knowledge sources | `grape_dataset.json` (7 diseases × 3 languages + 14 FAQs) + `farmer_qa_cleaned.json` (150 real-world Q&A pairs) |
 | Top-K retrieval | K=3 |
@@ -340,7 +340,7 @@ All numbers below are auto-generated from raw experiment outputs in `results/*.j
 All tests run offline (models are locally cached):
 
 ```bash
-# Offline backend test suite (20 tests, no internet required)
+# Offline backend test suite (21 tests, no internet required)
 cd backend && HF_HUB_OFFLINE=1 npm test
 
 # Frontend production build (verify no compile errors)
@@ -351,7 +351,7 @@ Expected results:
 
 | Suite | Tests | Status |
 |-------|-------|--------|
-| `npm test` (`nlp`, `api_gateway`, `security_and_quality`, `vision_gate`, `kb_safety`, `vision_pool`) | 20/20 | ✅ PASS |
+| `npm test` (`nlp`, `api_gateway`, `security_and_quality`, `vision_gate`, `kb_safety`, `vision_pool`) | 21/21 | ✅ PASS |
 | Frontend Vite build | — | ✅ Exit 0 |
 
 ---
