@@ -329,7 +329,7 @@ All numbers below are auto-generated from raw experiment outputs in `results/*.j
 - **Leaf CNN (`model/evaluation_results/classification_report.txt`):** Overall test accuracy **82%**, macro-F1 **0.84** (`n = 2,091`), with weak **`esca` recall of 0.56** (`292 / 684` `esca` test images predicted as `leaf_blight`).
 - **Intent Classification:** Keyword macro-F1 is **0.2866** (`test`) / **0.2752** (`gold`); embedding centroids did not reach the `0.60` adoption gate.
 - **Confidence Calibration:** Default logistic scores have **ECE 0.1363** on `test` (`routing-grade`, not well calibrated); image+text fusion weights (`0.45 / 0.35 / 0.20`) are heuristic pending a labelled 100-case paired dataset.
-- **Image Inference Latency:** CLIP + pure-JS TF.js CNN takes **~16.5–16.9 s** p95 at `conc=1` and **~98.0 s** p95 at `conc=20` inline.
+- **Image Inference Latency:** With `onnxruntime-node` (`model/output/grape_master_cnn.onnx`), single-image `analyzeImage` (blur check + CLIP + CNN) averages **108.5 ms** (`25.5 ms` CNN, `423.8×` faster than pure-JS TF.js `10,806.5 ms`; `20/20` top-1 parity). Pure-JS TF.js fallback remains `~10.8 s` if ONNX is disabled.
 - **Hindi KB Status:** `backend/data/hindi_qa_draft.json` (`319` pairs, `288` passed fidelity checks, all `verified: false`) is **excluded from production ingestion** pending agronomist review.
 - **Non-Leaf Subjects:** Grape berries, insect pests, and vineyard soil have **no trained classifier**; CLIP routes them to text-grounded triage, follow-up questions, and the expert review queue.
 
