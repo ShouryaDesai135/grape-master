@@ -126,6 +126,10 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
   const queryVector = effectiveQuery ? await generateEmbedding(effectiveQuery) : null;
   const intentResult = await classifyIntent(cleanQuery || effectiveQuery, queryVector);
 
+  const coverageBaseQuery = isLeafDiagnosis
+    ? `${String(cnnResult.prediction).replace(/_/g, ' ')} ${cleanQuery || ''}`.trim()
+    : (cleanQuery || effectiveQuery);
+
   // 4. Hybrid retrieval
   let chunks = [];
   let features = { vec: 0, coverage: 0, margin: 0, bm25: 0 };
@@ -133,7 +137,7 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
     ({ chunks, features } = hybridSearch(queryVector, {
       topK: 3,
       queryText: effectiveQuery,
-      coverageQueryText: cleanQuery || effectiveQuery,
+      coverageQueryText: coverageBaseQuery,
       language,
       context: { variety: farmerContext.variety, stage: farmerContext.pruningType },
     }));
