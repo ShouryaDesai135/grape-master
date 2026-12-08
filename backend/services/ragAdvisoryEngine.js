@@ -146,8 +146,15 @@ export async function processRagQuery(userQuery, conversationContext = [], cnnRe
   }
 
   // 5. Confidence
-  const ragConfidence = chunks.length ? retrievalConfidence(features) : 0;
-  const keywordMatchScore = features.coverage;
+  const rawRagConfidence = chunks.length ? retrievalConfidence(features) : 0;
+  // Rare domain terms (e.g. "esca", "CPPU") can have low MiniLM cosine similarity despite an exact BM25 hit.
+  const bm25Floor = (features.bm25 >= 0.80 && features.coverage >= 0.50)
+    ? (0.55 * features.bm25 + 0.25 * features.coverage)
+    : 0;
+  const ragConfidence = Math.max(rawRagConfidence, bm25Floor);
+  const keywordMatchScore = features.bm25 >= 0.80
+    ? Math.max(features.coverage, 0.5 * features.coverage + 0.5 * features.bm25)
+    : features.coverage;
   const imageConfidence = !visionUnavailable && cnnResult && cnnResult.confidence != null ? cnnResult.confidence : null;
 
   let finalConfidence = (WEIGHT_TEXT_RAG * ragConfidence) + (WEIGHT_TEXT_KEYWORD * keywordMatchScore);
