@@ -550,8 +550,7 @@ export function getPendingReviews(limit = 50) {
           WHERE conversation_id = m.conversation_id
             AND sender = 'farmer'
             AND created_at <= m.created_at
-            AND image_path IS NOT NULL
-          ORDER BY created_at DESC
+          ORDER BY created_at DESC, rowid DESC
           LIMIT 1
         )
       ) as image_path,
@@ -562,8 +561,7 @@ export function getPendingReviews(limit = 50) {
           WHERE conversation_id = m.conversation_id
             AND sender = 'farmer'
             AND created_at <= m.created_at
-            AND image_path IS NOT NULL
-          ORDER BY created_at DESC
+          ORDER BY created_at DESC, rowid DESC
           LIMIT 1
         )
       END as farmer_message_id,
@@ -901,8 +899,7 @@ export function exportRetrainingDataset() {
           WHERE conversation_id = m.conversation_id
             AND sender = 'farmer'
             AND created_at <= m.created_at
-            AND image_path IS NOT NULL
-          ORDER BY created_at DESC
+          ORDER BY created_at DESC, rowid DESC
           LIMIT 1
         )
       ) as image_path,
@@ -913,8 +910,7 @@ export function exportRetrainingDataset() {
           WHERE conversation_id = m.conversation_id
             AND sender = 'farmer'
             AND created_at <= m.created_at
-            AND image_path IS NOT NULL
-          ORDER BY created_at DESC
+          ORDER BY created_at DESC, rowid DESC
           LIMIT 1
         )
       END as farmer_message_id,
