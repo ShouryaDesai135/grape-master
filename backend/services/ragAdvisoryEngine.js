@@ -68,10 +68,12 @@ export function applyUnverifiedGuard({
  * Rule-based follow-up resolution: very short messages ("what dose?", "organic option?")
  * inherit the topic of the last farmer turn. LLM rewrite is tried first when available.
  */
+const STANDALONE_TOPIC = /(black\s*rot|downy|powdery|mildew|esca|blight|bacterial|bhuri|davni|kevda|karpa|भुरी|डाऊनी|केवडा|करपा|फफूंदी)/i;
+
 async function resolveFollowUp(query, conversationContext) {
   if (!conversationContext.length) return query;
-  const shortQuery = tokenize(query).length <= 4;
-  if (!shortQuery) return query;
+  const tokens = tokenize(query);
+  if (tokens.length > 4 || STANDALONE_TOPIC.test(query)) return query;
 
   const llmRewrite = await rewriteFollowUp(query, conversationContext);
   if (llmRewrite) return llmRewrite;
