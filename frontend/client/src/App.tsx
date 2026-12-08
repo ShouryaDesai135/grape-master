@@ -779,6 +779,32 @@ function ChatPage({ id: routeId }: { id?: string }) {
 
 function ScissorsIcon() { return <span className="scissors-icon">✂</span>; }
 
+const PII_DISPLAY_RE = /(\[PHONE_REDACTED\]|\[ID_REDACTED\]|\[EMAIL_REDACTED\]|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b|(?:\+?91[\s-]?)?[6-9]\d{9}\b)/g;
+
+function renderBlurredPii(text: string) {
+  const parts = String(text || "").split(PII_DISPLAY_RE);
+  return parts.map((part, idx) => {
+    if (!part) return null;
+    if (idx % 2 === 1) {
+      const display =
+        part === "[PHONE_REDACTED]" ? "9876543210" :
+        part === "[ID_REDACTED]" ? "0000 0000 0000" :
+        part === "[EMAIL_REDACTED]" ? "user@example.com" :
+        part;
+      return (
+        <span
+          key={idx}
+          title="Privacy masked"
+          style={{ filter: "blur(5px)", userSelect: "none", WebkitUserSelect: "none", display: "inline-block", padding: "0 2px" }}
+        >
+          {display}
+        </span>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
 function MessageBubble({ message, feedback, setFeedback }: { message: { id?: string; role: "user" | "bot"; text: string; imageUrl?: string; hasImage?: boolean; confidence?: number; flagged?: boolean; correctedNote?: string }; feedback: number | null; setFeedback: (value: number | null) => void }) {
   const { t } = useContext(LanguageContext);
   const [authImageUrl, setAuthImageUrl] = useState<string | null>(null);
@@ -804,8 +830,8 @@ function MessageBubble({ message, feedback, setFeedback }: { message: { id?: str
 
   const resolvedImageUrl = message.imageUrl || authImageUrl;
 
-  if (message.role === "user") return <div className="message-row user-row"><div className="user-message">{resolvedImageUrl && <img src={resolvedImageUrl} alt="Uploaded" className="message-image" style={{ maxWidth: '200px', borderRadius: '8px', marginBottom: '8px' }} />}<p>{message.text}</p><small>{t('justNow')}</small></div></div>;
-  return <div className="message-row bot-row"><div className="bot-avatar"><Bot size={17} /></div><div className="bot-message">{message.correctedNote && <div style={{ fontSize: 11, color: '#4b5563', marginBottom: 6, fontStyle: 'italic' }}>{t('searchedAs')} {message.correctedNote}</div>}<p>{message.text}</p>{message.flagged && <div className="flagged-note"><ShieldCheck size={14} /> {t('flaggedNote')}</div>}{message.confidence && <div className="message-bottom"><span className={cn("confidence-badge", message.confidence >= 80 ? "high" : "medium")}>{message.confidence}% {t('confidenceBadge')}</span><span className="feedback-actions"><button className={feedback === 1 ? "selected" : ""} onClick={() => setFeedback(feedback === 1 ? null : 1)}><ThumbsUp size={14} /> {t('helpful')}</button><button className={feedback === -1 ? "selected negative" : ""} onClick={() => setFeedback(feedback === -1 ? null : -1)}><ThumbsDown size={14} /> {t('notQuite')}</button></span></div>}</div></div>;
+  if (message.role === "user") return <div className="message-row user-row"><div className="user-message">{resolvedImageUrl && <img src={resolvedImageUrl} alt="Uploaded" className="message-image" style={{ maxWidth: '200px', borderRadius: '8px', marginBottom: '8px' }} />}<p>{renderBlurredPii(message.text)}</p><small>{t('justNow')}</small></div></div>;
+  return <div className="message-row bot-row"><div className="bot-avatar"><Bot size={17} /></div><div className="bot-message">{message.correctedNote && <div style={{ fontSize: 11, color: '#4b5563', marginBottom: 6, fontStyle: 'italic' }}>{t('searchedAs')} {renderBlurredPii(message.correctedNote)}</div>}<p>{renderBlurredPii(message.text)}</p>{message.flagged && <div className="flagged-note"><ShieldCheck size={14} /> {t('flaggedNote')}</div>}{message.confidence && <div className="message-bottom"><span className={cn("confidence-badge", message.confidence >= 80 ? "high" : "medium")}>{message.confidence}% {t('confidenceBadge')}</span><span className="feedback-actions"><button className={feedback === 1 ? "selected" : ""} onClick={() => setFeedback(feedback === 1 ? null : 1)}><ThumbsUp size={14} /> {t('helpful')}</button><button className={feedback === -1 ? "selected negative" : ""} onClick={() => setFeedback(feedback === -1 ? null : -1)}><ThumbsDown size={14} /> {t('notQuite')}</button></span></div>}</div></div>;
 }
 
 function ProfilePage() {
