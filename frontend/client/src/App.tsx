@@ -379,10 +379,30 @@ function ChatActionsMenu({ onClear, messages }: { onClear: () => void; messages:
   );
 }
 
+function usePwaInstall() {
+  const [promptEvent, setPromptEvent] = useState<any>(null);
+  useEffect(() => {
+    const handler = (e: any) => {
+      e.preventDefault();
+      setPromptEvent(e);
+    };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+  const install = async () => {
+    if (!promptEvent) return;
+    promptEvent.prompt();
+    await promptEvent.userChoice;
+    setPromptEvent(null);
+  };
+  return { canInstall: Boolean(promptEvent), install };
+}
+
 function AppShell({ children }: { children: ReactNode }) {
   const [location, navigate] = useLocation();
   const [mobileMenu, setMobileMenu] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const { canInstall, install } = usePwaInstall();
   const [consentRequired, setConsentRequired] = useState(false);
   const [consentSaving, setConsentSaving] = useState(false);
   const [isOffline, setIsOffline] = useState(() => (typeof navigator !== "undefined" ? !navigator.onLine : false));
@@ -447,10 +467,10 @@ function AppShell({ children }: { children: ReactNode }) {
             return <Link key={item.href} href={item.href} onClick={() => setMobileMenu(false)} className={cn("sidebar-link", active === item.href && "active")}><Icon size={17} /><span>{t(item.labelKey)}</span></Link>;
           })}
           <p className="eyebrow nav-label nav-label-spaced">{t('tools')}</p>
-          {user.type === "admin" ? (
-            <Link href="/admin" onClick={() => setMobileMenu(false)} className="sidebar-link"><BarChart3 size={17} /><span>{t('farmInsights')}</span><span className="pro-badge">PRO</span></Link>
-          ) : (
-            <Link href="/admin/login" onClick={() => setMobileMenu(false)} className="sidebar-link"><ShieldCheck size={17} /><span>Admin Portal</span><span className="pro-badge" style={{ background: '#e0ece4', color: '#176b4d' }}>STAFF</span></Link>
+          {canInstall && (
+            <button className="sidebar-link sidebar-button" onClick={install} style={{ color: '#176b4d', fontWeight: 600 }}>
+              <Download size={17} /><span>Install App</span>
+            </button>
           )}
           <button className="sidebar-link sidebar-button" onClick={() => setHelpOpen(true)}><CircleHelp size={17} /><span>{t('helpCenter')}</span></button>
         </nav>
@@ -877,8 +897,9 @@ function ProfilePage() {
 
 function Toggle({ on, onClick }: { on?: boolean; onClick?: () => void }) { return <button className={cn("toggle", on && "on")} onClick={onClick} aria-pressed={on}><span /></button>; }
 
-function AuthPage({ mode }: { mode: "login" | "register" }) {
+function AuthPage({ mode, defaultRole = "farmer" }: { mode: "login" | "register"; defaultRole?: "farmer" | "admin" }) {
   const [, navigate] = useLocation();
+  const [role, setRole] = useState<"farmer" | "admin">(defaultRole);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -886,7 +907,8 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
   const { lang, setLang, t } = useContext(LanguageContext);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const register = mode === "register";
+  const isAdminRole = role === "admin";
+  const register = mode === "register" && !isAdminRole;
 
   const handleGoogleSignIn = async () => {
     setError("");
@@ -916,6 +938,22 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
     setError("");
     setLoading(true);
     try {
+      if (isAdminRole) {
+        const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+        const res = await fetch(apiUrl + "/api/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email.trim(), password })
+        }).then(r => r.json());
+        if (res.success) {
+          localStorage.setItem("token", res.token);
+          localStorage.setItem("user", JSON.stringify({ ...res.admin, type: "admin" }));
+          navigate("/admin");
+        } else {
+          setError(res.error || "Admin login failed.");
+        }
+        return;
+      }
       const { idToken } = register
         ? await signUpWithEmail(email, password)
         : await signInWithEmail(email, password);
@@ -938,12 +976,12 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
     }
   };
 
-  return <div className="auth-page" lang={lang}><div className="auth-visual"><div className="auth-visual-noise" /><div className="auth-visual-geometry"><span className="geometry-ring ring-one" /><span className="geometry-ring ring-two" /><span className="geometry-block block-one" /><span className="geometry-block block-two" /><span className="geometry-line geometry-line-one" /><span className="geometry-line geometry-line-two" /></div><div className="auth-brand"><Brand light /></div><div className="auth-visual-copy"><p className="eyebrow light-eyebrow"><span className="pulse-dot light" /> {t("builtForField")}</p><h1>{t("authHeroTitle")}<br /><em>{t("authHeroEm")}</em></h1><p>{t("authHeroBody")}</p></div><div className="auth-quote"><span>“</span><p>{t("authQuote")}</p><small>{t("authQuoteAuthor")}</small></div></div><div className="auth-form-side"><div className="auth-form-wrap"><div className="auth-mobile-brand"><Brand /></div><div className="auth-lang-row"><LanguageSwitcher /></div><div className="auth-heading"><span className="auth-heading-icon"><Sprout size={18} /></span><p className="eyebrow">{register ? t("startFieldNotes") : t("welcomeBackFarm")}</p><h2>{register ? t("createAccount") : t("welcomeBack")}</h2><p>{register ? t("authRegisterSub") : t("authLoginSub")}</p></div>        <form onSubmit={submit} className="auth-form">
+  return <div className="auth-page" lang={lang}><div className="auth-visual"><div className="auth-visual-noise" /><div className="auth-visual-geometry"><span className="geometry-ring ring-one" /><span className="geometry-ring ring-two" /><span className="geometry-block block-one" /><span className="geometry-block block-two" /><span className="geometry-line geometry-line-one" /><span className="geometry-line geometry-line-two" /></div><div className="auth-brand"><Brand light /></div><div className="auth-visual-copy"><p className="eyebrow light-eyebrow"><span className="pulse-dot light" /> {t("builtForField")}</p><h1>{t("authHeroTitle")}<br /><em>{t("authHeroEm")}</em></h1><p>{t("authHeroBody")}</p></div><div className="auth-quote"><span>“</span><p>{t("authQuote")}</p><small>{t("authQuoteAuthor")}</small></div></div><div className="auth-form-side"><div className="auth-form-wrap"><div className="auth-mobile-brand"><Brand /></div><div className="auth-lang-row"><LanguageSwitcher /></div><div style={{ display: 'flex', gap: 6, background: '#f1f5f9', padding: 4, borderRadius: 10, marginBottom: 18 }}><button type="button" onClick={() => { setRole("farmer"); setError(""); }} style={{ flex: 1, padding: '7px 12px', borderRadius: 8, border: 0, cursor: 'pointer', fontSize: 12, fontWeight: 600, background: !isAdminRole ? '#ffffff' : 'transparent', color: !isAdminRole ? '#176b4d' : '#64748b', boxShadow: !isAdminRole ? '0 1px 3px rgba(0,0,0,0.08)' : 'none' }}>Farmer</button><button type="button" onClick={() => { setRole("admin"); setError(""); }} style={{ flex: 1, padding: '7px 12px', borderRadius: 8, border: 0, cursor: 'pointer', fontSize: 12, fontWeight: 600, background: isAdminRole ? '#ffffff' : 'transparent', color: isAdminRole ? '#176b4d' : '#64748b', boxShadow: isAdminRole ? '0 1px 3px rgba(0,0,0,0.08)' : 'none' }}>Admin / Expert</button></div><div className="auth-heading"><span className="auth-heading-icon">{isAdminRole ? <ShieldCheck size={18} /> : <Sprout size={18} />}</span><p className="eyebrow">{isAdminRole ? "Staff Portal" : register ? t("startFieldNotes") : t("welcomeBackFarm")}</p><h2>{isAdminRole ? "Admin Sign In" : register ? t("createAccount") : t("welcomeBack")}</h2><p>{isAdminRole ? "Viticulture agronomy review & model telemetry workspace." : register ? t("authRegisterSub") : t("authLoginSub")}</p></div>        <form onSubmit={submit} className="auth-form">
           {register && <label>{t("fullName")}<input required minLength={2} value={name} onChange={e => setName(e.target.value)} placeholder="Ramesh Salunkhe" /></label>}
-          <label>{t("emailAddress")}<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></label>
+          <label>{isAdminRole ? "Work Email" : t("emailAddress")}<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={isAdminRole ? "admin@grapemaster.ai" : "you@example.com"} /></label>
           <label>{t("password")}
             <div className="password-input">
-              <input required minLength={8} type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("passwordPlaceholder")} />
+              <input required minLength={isAdminRole ? 1 : 8} type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("passwordPlaceholder")} />
               <button type="button" onClick={() => setShowPassword(!showPassword)}>{showPassword ? t("hide") : t("show")}</button>
             </div>
             {register && <span className="field-hint">{t("passwordHint")}</span>}
@@ -955,8 +993,8 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
             </div>
           </div>}
           {error && <p className="form-error">{error}</p>}
-          <button className="primary-btn auth-submit" disabled={loading}>{loading ? <span className="spinner" /> : register ? t("createAccountBtn") : t("signIn")}<ArrowUpRight size={16} /></button>
-        </form><div className="auth-divider"><span>{t("orContinue")}</span></div><button type="button" className="google-btn" onClick={handleGoogleSignIn} disabled={loading}><span className="google-g">G</span> {t("continueGoogle")}</button><p className="auth-switch">{register ? t("alreadyHave") : t("dontHave")} <Link href={register ? "/auth/login" : "/auth/register"}>{register ? t("signIn") : t("createOne")}</Link></p><p className="auth-terms">{t("termsAgree")} <a href="#terms">{t("terms")}</a> {t("and")} <a href="#privacy">{t("privacy")}</a>.</p></div></div></div>;
+          <button className="primary-btn auth-submit" disabled={loading}>{loading ? <span className="spinner" /> : isAdminRole ? "Sign in to Admin Dashboard" : register ? t("createAccountBtn") : t("signIn")}<ArrowUpRight size={16} /></button>
+        </form>{!isAdminRole && <><div className="auth-divider"><span>{t("orContinue")}</span></div><button type="button" className="google-btn" onClick={handleGoogleSignIn} disabled={loading}><span className="google-g">G</span> {t("continueGoogle")}</button><p className="auth-switch">{register ? t("alreadyHave") : t("dontHave")} <Link href={register ? "/auth/login" : "/auth/register"}>{register ? t("signIn") : t("createOne")}</Link></p></>}<p className="auth-terms">{t("termsAgree")} <a href="#terms">{t("terms")}</a> {t("and")} <a href="#privacy">{t("privacy")}</a>.</p></div></div></div>;
 }
 
 function SplashPage() {
@@ -976,7 +1014,7 @@ function AdminLayout({ children, title, subtitle, pendingCount = 0, onRefresh, l
 
   useEffect(() => {
     if (user.type !== "admin") {
-      navigate("/admin/login");
+      navigate("/auth/login");
     }
   }, [user.type, navigate]);
 
@@ -992,7 +1030,7 @@ function AdminLayout({ children, title, subtitle, pendingCount = 0, onRefresh, l
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    navigate("/admin/login");
+    navigate("/auth/login");
   };
 
   const handleRetrain = async () => {
@@ -1025,7 +1063,6 @@ function AdminLayout({ children, title, subtitle, pendingCount = 0, onRefresh, l
       <div className="admin-sidebar-foot">
         <div className="admin-status"><span /> Live SQLite connected</div>
         <button onClick={handleLogout} className="back-to-farmer" style={{ border: 0, background: 'none', cursor: 'pointer', color: '#b91c1c', marginBottom: 6 }}><LogOut size={15} /> Sign out</button>
-        <Link href="/home" className="back-to-farmer"><ArrowLeft size={15} /> Farmer view</Link>
       </div>
     </aside>
     <main className="admin-main">
@@ -1515,53 +1552,7 @@ function friendlyFirebaseError(code: string): string {
 }
 
 function AdminLogin() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [, navigate] = useLocation();
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    try {
-      const res = await fetch(import.meta.env.VITE_API_URL + "/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password })
-      }).then(r => r.json());
-      if (res.success) {
-        localStorage.setItem("token", res.token);
-        localStorage.setItem("user", JSON.stringify({ ...res.admin, type: 'admin' }));
-        navigate("/admin");
-      } else {
-        setError(res.error || "Login failed");
-      }
-    } catch (err) {
-      setError("Network error — please make sure backend server is running on port 5000");
-    }
-    setLoading(false);
-  };
-
-  return <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', background: '#f7f8f2' }}>
-    <div className="auth-form-wrap" style={{ maxWidth: '420px', width: '100%', margin: '0 auto', padding: '32px 28px', background: '#ffffff', borderRadius: '16px', boxShadow: '0 8px 30px rgba(0,0,0,0.06)', border: '1px solid #e6ece3' }}>
-      <div className="auth-heading">
-        <span className="auth-heading-icon" style={{ background: '#e7f0eb', color: '#176b4d' }}><ShieldCheck size={20} /></span>
-        <h2>Admin Portal</h2>
-        <p>Viticulture agronomy review & model telemetry workspace.</p>
-      </div>
-
-      <form onSubmit={submit} className="auth-form">
-        <label>Work Email<input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Enter admin email" autoComplete="email" /></label>
-        <label>Password<input required type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" autoComplete="current-password" /></label>
-        {error && <p className="form-error">{error}</p>}
-        <button className="primary-btn auth-submit" disabled={loading} style={{ background: '#176b4d' }}>{loading ? <span className="spinner" /> : "Sign in to Admin Dashboard"}</button>
-      </form>
-
-      <Link href="/home" className="text-btn" style={{ marginTop: '16px', justifyContent: 'center' }}><ArrowLeft size={14} /> Back to farmer view</Link>
-    </div>
-  </div>;
+  return <AuthPage mode="login" defaultRole="admin" />;
 }
 
 function App() {
