@@ -6,13 +6,12 @@ WORKDIR /app
 COPY backend/package*.json ./backend/
 RUN cd backend && npm ci --omit=dev
 
-# Copy backend source, knowledge base data, and trained TF.js model
+# Copy backend source and trained models (KB lives in backend/data)
 COPY backend ./backend
-COPY data ./data
 COPY model ./model
 
 WORKDIR /app/backend
-RUN mkdir -p uploads data && chown -R node:node /app
+RUN mkdir -p uploads db && chown -R node:node /app
 
 USER node
 
