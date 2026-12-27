@@ -64,11 +64,19 @@ export function authenticateFarmer(req, res, next) {
     });
   }
 
+  const farmer = findFarmerById(decoded.id);
+  if (!farmer) {
+    return res.status(401).json({
+      success: false,
+      error: 'Account not found or deleted. Please log in again.'
+    });
+  }
+
   // Attach user info to request for downstream handlers
   req.user = {
     id: decoded.id,
     type: 'farmer',
-    email: decoded.email
+    email: farmer.email || decoded.email
   };
 
   next();
@@ -139,6 +147,13 @@ export function authenticateAny(req, res, next) {
     return res.status(401).json({
       success: false,
       error: 'Invalid or expired session. Please log in again.'
+    });
+  }
+
+  if (decoded.type === 'farmer' && !findFarmerById(decoded.id)) {
+    return res.status(401).json({
+      success: false,
+      error: 'Account not found or deleted. Please log in again.'
     });
   }
 

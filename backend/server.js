@@ -48,7 +48,7 @@ import {
   recordAuditLog,
   getAuditLogs,
 } from './database.js';
-import { verifyFirebaseToken, adminLogin } from './services/authService.js';
+import { verifyFirebaseToken, adminLogin, verifyToken } from './services/authService.js';
 import { authenticateFarmer, authenticateAdmin, authenticateAny } from './middleware/authMiddleware.js';
 import { initEmbeddingEngine, isEmbeddingReady, EMBEDDING_MODEL } from './services/embeddingEngine.js';
 import { ingestPlaceholderData, embedAndStore } from './services/dataIngestion.js';
@@ -121,7 +121,7 @@ app.use((req, res, next) => {
 
   res.on('finish', () => {
     const durationMs = Date.now() - start;
-    const routePath = req.route?.path ? `${req.baseUrl || ''}${req.route.path}` : req.path;
+    const routePath = req.route?.path ? `${req.baseUrl || ''}${req.route.path}` : 'UNMATCHED';
     const key = `${req.method}|${routePath}|${res.statusCode}`;
     metricsStore.requestsTotal.set(key, (metricsStore.requestsTotal.get(key) || 0) + 1);
     metricsStore.durationMsSum += durationMs;
@@ -190,7 +190,16 @@ app.get('/ready', (_req, res) => {
   });
 });
 
-app.get('/metrics', (_req, res) => {
+app.get('/metrics', (req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    const authHeader = req.headers.authorization || '';
+    const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+    const validMetricsToken = process.env.METRICS_TOKEN && bearer === process.env.METRICS_TOKEN;
+    const decoded = bearer ? verifyToken(bearer) : null;
+    if (!validMetricsToken && decoded?.type !== 'admin') {
+      return res.status(401).json({ success: false, error: 'Metrics access requires admin or metrics token.' });
+    }
+  }
   const llm = getLLMInfo();
   const mem = process.memoryUsage();
   const lines = [
@@ -246,20 +255,21 @@ app.post('/api/admin/login', authLimiter, async (req, res) => {
 app.get('/api/auth/me', authenticateAny, (req, res) => {
   if (req.user.type === 'farmer') {
     const farmer = findFarmerById(req.user.id);
-    if (farmer) {
-      return res.json({
-        success: true,
-        user: {
-          ...req.user,
-          preferredLanguage: farmer.preferred_language,
-          region: farmer.region,
-          variety: farmer.variety,
-          pruningType: farmer.pruning_type,
-          pruningDate: farmer.pruning_date,
-          consentGiven: Boolean(farmer.consent_given),
-        },
-      });
+    if (!farmer) {
+      return res.status(401).json({ success: false, error: 'Account not found or deleted.' });
     }
+    return res.json({
+      success: true,
+      user: {
+        ...req.user,
+        preferredLanguage: farmer.preferred_language,
+        region: farmer.region,
+        variety: farmer.variety,
+        pruningType: farmer.pruning_type,
+        pruningDate: farmer.pruning_date,
+        consentGiven: Boolean(farmer.consent_given),
+      },
+    });
   }
   res.json({ success: true, user: req.user });
 });
@@ -431,36 +441,16 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
       }
     }
 
-    // 1. Resolve or Create Conversation
+    // 1. Validate existing conversation ownership before running vision or persisting
     if (convoId) {
       convo = getConversationById(convoId);
       if (!convo || convo.farmer_id !== req.user.id) {
         if (imagePath) { try { fs.unlinkSync(imagePath); } catch { /* ignore */ } }
         return res.status(403).json({ success: false, error: 'Invalid conversation' });
       }
-    } else {
-      convoId = uuidv4();
-      createConversation({
-        id: convoId,
-        farmerId: req.user.id,
-        title: text ? scrubPii(text).substring(0, 40) : 'Image Diagnosis',
-        language: preferredLang,
-      });
-      convo = getConversationById(convoId);
     }
 
-    // 2. Save Farmer's Message (PII-scrubbed for privacy compliance)
-    const safeText = scrubPii(text || '');
-    const farmerMsgId = uuidv4();
-    insertMessage({
-      id: farmerMsgId,
-      conversationId: convoId,
-      sender: 'farmer',
-      content: safeText,
-      imagePath,
-    });
-
-    // 3. Image Analysis (CLIP Subject Gate + 7-class Leaf CNN via worker pool when enabled)
+    // 2. Image Analysis BEFORE persisting conversation/message (prevents duplicates on 429 retry)
     if (imagePath) {
       try {
         // T8 Decision: inline default (lower conc=20 text p95 & ~415MB lower RSS than pool_2);
@@ -470,6 +460,7 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
           ? await getVisionPool().analyzeImage(imagePath)
           : await analyzeImage(imagePath);
       } catch (err) {
+        try { fs.unlinkSync(imagePath); } catch { /* ignore */ }
         if (err instanceof VisionBusyError || err?.code === 'busy') {
           const retryAfterSec = err.retryAfterSec || 5;
           res.setHeader('Retry-After', String(retryAfterSec));
@@ -483,6 +474,28 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
         throw err;
       }
     }
+
+    // 3. Create conversation if new & save Farmer's Message (PII-scrubbed for privacy compliance)
+    if (!convoId) {
+      convoId = uuidv4();
+      createConversation({
+        id: convoId,
+        farmerId: req.user.id,
+        title: text ? scrubPii(text).substring(0, 40) : 'Image Diagnosis',
+        language: preferredLang,
+      });
+      convo = getConversationById(convoId);
+    }
+
+    const safeText = scrubPii(text || '');
+    const farmerMsgId = uuidv4();
+    insertMessage({
+      id: farmerMsgId,
+      conversationId: convoId,
+      sender: 'farmer',
+      content: safeText,
+      imagePath,
+    });
 
     // 4. Build Farmer Vineyard Context from profile (farmer already loaded in consent gate)
     let daysAfterPruning = null;
@@ -555,12 +568,24 @@ app.post('/api/chat', authenticateFarmer, upload.single('image'), async (req, re
 });
 
 app.post('/api/feedback', authenticateFarmer, (req, res) => {
-  const { messageId, rating, comment } = req.body;
+  const { messageId, rating, comment, feedbackText } = req.body || {};
   const numericRating = parseInt(rating, 10);
   if (![-1, 1].includes(numericRating)) {
     return res.status(400).json({ success: false, error: 'Rating must be 1 or -1' });
   }
-  insertFeedback({ messageId, farmerId: req.user.id, rating: numericRating, comment: comment || null });
+  const msg = messageId ? getMessageById(messageId) : null;
+  if (!msg) {
+    return res.status(404).json({ success: false, error: 'Message not found' });
+  }
+  const convo = getConversationById(msg.conversation_id);
+  if (!convo || convo.farmer_id !== req.user.id) {
+    return res.status(403).json({ success: false, error: 'Access denied for this message' });
+  }
+  const finalComment = typeof comment === 'string'
+    ? comment
+    : (typeof feedbackText === 'string' ? feedbackText : null);
+
+  insertFeedback({ messageId, farmerId: req.user.id, rating: numericRating, comment: finalComment });
 
   if (numericRating === -1) {
     addToReviewQueue({ messageId });
