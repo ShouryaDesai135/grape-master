@@ -40,7 +40,7 @@
 │  │  (nlp.js)        │   │  (ragAdvisoryEngine.js)      │   │
 │  │                  │   │  Xenova MiniLM-L12-v2        │   │
 │  │ • Damerau-       │   │  ➜ SQLite vector search      │   │
-│  │   Levenshtein    │   │    (1,425 chunks, 384-dim)   │   │
+│  │   Levenshtein    │   │    (1,704 chunks, 384-dim)   │   │
 │  │ • Devanagari     │   │  ➜ Confidence calibration    │   │
 │  │   phonetics      │   │  ➜ Auto-escalation queue     │   │
 │  │ • PII scrub      │   └──────────────────────────────┘   │
@@ -145,7 +145,7 @@ Uploaded Image
 CLIP Subject Gate  (Xenova/clip-vit-base-patch32)
      │
      ├── grape_leaf ──────────────────────────────────────────────►  7-class CNN
-     │                                                               (TF.js model)
+     │                                                               (ONNX / TF.js)
      │                                                               Classes:
      │                                                               • bacterial_rot
      │                                                               • black_rot
@@ -308,7 +308,7 @@ Measured on `backend/data/farmer_qa_cleaned.json` (150 Q&A pairs) via `node back
 | MRR (Mean Reciprocal Rank) | **0.903** |
 | Average Retrieval Latency | **11 ms** |
 | Helpfulness Score | **96.8%** |
-| Embedding Chunks | 1,425 |
+| Embedding Chunks | 1,704 |
 | Embedding Dimensions | 384 |
 
 ### Reproducible Evaluation Suite (Phases 0–4)
@@ -388,7 +388,7 @@ grape-master/
 │   └── client/
 │       └── src/
 │           ├── App.tsx           # Integrated Farmer Chat + Admin Dashboard (/admin)
-│           └── lib/              # api.ts, firebase.ts, i18n.ts (126 keys en/hi/mr)
+│           └── lib/              # api.ts, firebase.ts, i18n.ts (130+ keys en/hi/mr)
 │
 ├── docs/                         # Generated evaluation reports, MODEL_CARD, openapi.yaml
 ├── results/                      # Raw JSON outputs from evaluation scripts
